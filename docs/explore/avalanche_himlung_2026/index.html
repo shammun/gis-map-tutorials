@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Himlung Himal: 3-D layers</title>
+<style>body{margin:0;background:#f2f5f7;color:#1d2b3a;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+.wrap{max-width:1280px;margin:0 auto;padding:16px}
+h1{font-size:1.5rem;margin:.2em 0}
+p{color:#607080;line-height:1.45}
+input[type=radio]{position:absolute;opacity:0}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.bar label{border:2px solid #a9b7c2;border-radius:999px;padding:8px 14px;cursor:pointer;font-size:.95rem;background:#fbfcfc}
+.stage{position:relative;aspect-ratio:16/9;background:#f2f5f7;border-radius:10px;overflow:hidden}
+.sw{display:inline-block;width:.9em;height:.9em;border-radius:2px;margin:0 .25em 0 .5em;vertical-align:-.08em}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+.cred{font-size:.8rem;color:#607080}
+.note{font-size:.9rem}
+#l-terrain:checked~#v-wide:checked~.stage .wide-terrain{display:block}
+#l-slope:checked~#v-wide:checked~.stage .wide-slope{display:block}
+#l-snow:checked~#v-wide:checked~.stage .wide-snow{display:block}
+#l-before:checked~#v-wide:checked~.stage .wide-before{display:block}
+#l-after:checked~#v-wide:checked~.stage .wide-after{display:block}
+#l-terrain:checked~#v-main:checked~.stage .main-terrain{display:block}
+#l-slope:checked~#v-main:checked~.stage .main-slope{display:block}
+#l-snow:checked~#v-main:checked~.stage .main-snow{display:block}
+#l-before:checked~#v-main:checked~.stage .main-before{display:block}
+#l-after:checked~#v-main:checked~.stage .main-after{display:block}
+#l-terrain:checked~#v-close:checked~.stage .close-terrain{display:block}
+#l-slope:checked~#v-close:checked~.stage .close-slope{display:block}
+#l-snow:checked~#v-close:checked~.stage .close-snow{display:block}
+#l-before:checked~#v-close:checked~.stage .close-before{display:block}
+#l-after:checked~#v-close:checked~.stage .close-after{display:block}
+#l-terrain:checked~.bar label[for=l-terrain]{background:#1d2b3a;color:#f2f5f7;border-color:#1d2b3a}
+#l-terrain:focus-visible~.bar label[for=l-terrain]{outline:3px solid #c8102e}
+#l-slope:checked~.bar label[for=l-slope]{background:#1d2b3a;color:#f2f5f7;border-color:#1d2b3a}
+#l-slope:focus-visible~.bar label[for=l-slope]{outline:3px solid #c8102e}
+#l-snow:checked~.bar label[for=l-snow]{background:#1d2b3a;color:#f2f5f7;border-color:#1d2b3a}
+#l-snow:focus-visible~.bar label[for=l-snow]{outline:3px solid #c8102e}
+#l-before:checked~.bar label[for=l-before]{background:#1d2b3a;color:#f2f5f7;border-color:#1d2b3a}
+#l-before:focus-visible~.bar label[for=l-before]{outline:3px solid #c8102e}
+#l-after:checked~.bar label[for=l-after]{background:#1d2b3a;color:#f2f5f7;border-color:#1d2b3a}
+#l-after:focus-visible~.bar label[for=l-after]{outline:3px solid #c8102e}
+#v-wide:checked~.bar label[for=v-wide]{background:#c8102e;color:#fff;border-color:#c8102e}
+#v-wide:focus-visible~.bar label[for=v-wide]{outline:3px solid #1d2b3a}
+#v-main:checked~.bar label[for=v-main]{background:#c8102e;color:#fff;border-color:#c8102e}
+#v-main:focus-visible~.bar label[for=v-main]{outline:3px solid #1d2b3a}
+#v-close:checked~.bar label[for=v-close]{background:#c8102e;color:#fff;border-color:#c8102e}
+#v-close:focus-visible~.bar label[for=v-close]{outline:3px solid #1d2b3a}</style></head><body><div class="wrap">
+<h1>Himlung Himal, Nepal: the mountain in 3-D</h1>
+<p class="note">Choose a layer and a view. Every picture is made in Python from open data (3-D terrain · vertical ×1 (true scale)).</p>
+<input type="radio" name="layer" id="l-terrain">
+<input type="radio" name="layer" id="l-slope" checked>
+<input type="radio" name="layer" id="l-snow">
+<input type="radio" name="layer" id="l-before">
+<input type="radio" name="layer" id="l-after">
+<input type="radio" name="view" id="v-wide">
+<input type="radio" name="view" id="v-main" checked>
+<input type="radio" name="view" id="v-close">
+<div class="bar" aria-label="layer"><label for="l-terrain">Shaded relief</label><label for="l-slope">Slope 30° to 45°</label><label for="l-snow">Estimated new snow</label><label for="l-before">Sentinel-2 before</label><label for="l-after">Sentinel-2 after</label></div>
+<div class="bar" aria-label="view"><label for="v-wide">From afar</label><label for="v-main">The valley</label><label for="v-close">Close to the point</label></div>
+<div class="stage"><img class="wide-terrain" src="wide_terrain.jpg" loading="lazy" alt="Shaded relief, from afar"><img class="wide-slope" src="wide_slope.jpg" loading="lazy" alt="Slope 30° to 45°, from afar"><img class="wide-snow" src="wide_snow.jpg" loading="lazy" alt="Estimated new snow, from afar"><img class="wide-before" src="wide_before.jpg" loading="lazy" alt="Sentinel-2 before, from afar"><img class="wide-after" src="wide_after.jpg" loading="lazy" alt="Sentinel-2 after, from afar"><img class="main-terrain" src="main_terrain.jpg" loading="lazy" alt="Shaded relief, the valley"><img class="main-slope" src="main_slope.jpg" loading="lazy" alt="Slope 30° to 45°, the valley"><img class="main-snow" src="main_snow.jpg" loading="lazy" alt="Estimated new snow, the valley"><img class="main-before" src="main_before.jpg" loading="lazy" alt="Sentinel-2 before, the valley"><img class="main-after" src="main_after.jpg" loading="lazy" alt="Sentinel-2 after, the valley"><img class="close-terrain" src="close_terrain.jpg" loading="lazy" alt="Shaded relief, close to the point"><img class="close-slope" src="close_slope.jpg" loading="lazy" alt="Slope 30° to 45°, close to the point"><img class="close-snow" src="close_snow.jpg" loading="lazy" alt="Estimated new snow, close to the point"><img class="close-before" src="close_before.jpg" loading="lazy" alt="Sentinel-2 before, close to the point"><img class="close-after" src="close_after.jpg" loading="lazy" alt="Sentinel-2 after, close to the point"></div>
+<p class="note"><b>Slope 30° to 45°</b>:<span class="sw" style="background:#f2c14e"></span>30° to 35°<span class="sw" style="background:#e8862e"></span>35° to 40°<span class="sw" style="background:#c8102e"></span>40° to 45°. Where slab avalanches can start: it shows where release is possible, not where it happened.<br><b>Estimated new snow</b>: precipitation of the GFS analysis from 22 September to 28 September 2026, counted as snow where the air at the ground is at or below 1 °C (fixed lapse rate of 6.5 °C per km). One model cell is about 27 km wide: an estimate.<br><b>Sentinel-2</b>: true colour, 12 August 2026 and 1 October 2026.</p>
+<p class="cred"><b>Map created by Shammunul Islam</b><br>Copernicus DEM GLO-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA<br>Sentinel-2: contains modified Copernicus Sentinel data 2026 · weather: NOAA GFS analysis via dynamical.org (CC BY 4.0) · names: © OpenStreetMap contributors, ODbL</p>
+</div></body></html>

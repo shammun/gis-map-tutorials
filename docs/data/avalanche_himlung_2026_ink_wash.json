@@ -1,0 +1,12 @@
+{
+ "preset": "himlung_2026",
+ "theme": "ink_wash",
+ "poster": "python -m gismaps.avalanche make --preset himlung_2026 --theme ink_wash --outputs poster --size FULL",
+ "film": "python -m gismaps.avalanche make --preset himlung_2026 --theme ink_wash --outputs video,gif --size FULL --scenes mountain,storm,slope",
+ "files": [
+  "poster",
+  "video",
+  "gif"
+ ],
+ "note": "the variant film is a shorter cut (the mountain, the storm, the slopes) at 1920 x 1080, 30 frames a second, from the same 30-m heights as the default film, so its numbers are the same; drop --scenes for the whole film in this look"
+}

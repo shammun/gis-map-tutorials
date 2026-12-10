@@ -1,0 +1,131 @@
+{
+ "command": "python -m gismaps.avalanche make --preset himlung_2026 --outputs poster,video,gif,page --size FULL",
+ "mode": "FULL",
+ "outputs": [
+  "poster",
+  "video",
+  "gif",
+  "page"
+ ],
+ "spec": {
+  "name": "Himlung Himal",
+  "lat": 28.7723,
+  "lon": 84.4218,
+  "event_day": "2026-09-27",
+  "country": "Nepal",
+  "elevation": 7126.0,
+  "point": [
+   28.7713,
+   84.3389
+  ],
+  "point_label": "Himlung base camp",
+  "days_before": 5,
+  "days_after": 1,
+  "box_km": [
+   30.0,
+   24.0
+  ],
+  "theme": "nordic_light",
+  "vertical": 1.0,
+  "region_vertical": 10.0,
+  "tz_hours": 5.75,
+  "tz_name": "Nepal time",
+  "key": "himlung_2026",
+  "facts": {
+   "headline": "Himlung Himal base camp, 27 September 2026",
+   "lines": [
+    "An avalanche buried the base camp of Himlung Himal (7,126 m), Manang district, early on Sunday 27 September 2026, after days of heavy rain and snowfall. One report dates it 26 September.",
+    "Sixteen Nepali expedition workers were buried: mountain guides, kitchen and support staff preparing camps and ropes for the autumn season. Foreign climbers had not yet arrived.",
+    "Fifteen bodies were recovered by 1 October. One worker was still missing in the latest reports found.",
+    "Rescuers of the Nepal National Mountain Guide Association dug through more than four metres of snow."
+   ],
+   "remembrance": "In memory of the fifteen who died and the one still missing.",
+   "sources": [
+    "The Kathmandu Post, 28 Sep and 1 Oct 2026",
+    "The Himalayan Times, 1 Oct 2026",
+    "Associated Press, 28 Sep 2026",
+    "Al Jazeera with AFP and Reuters, 2 Oct 2026"
+   ],
+   "source_links": [
+    [
+     "The Kathmandu Post, 1 Oct 2026",
+     "https://kathmandupost.com/gandaki-province/2026/10/01/eight-more-bodies-recovered-from-himlung-avalanche-as-death-toll-reaches-15"
+    ],
+    [
+     "The Kathmandu Post, 28 Sep 2026",
+     "https://kathmandupost.com/national/2026/09/28/rescuers-search-for-14-missing-after-himlung-avalanche"
+    ],
+    [
+     "The Himalayan Times, 1 Oct 2026",
+     "https://thehimalayantimes.com/nepal/update-himlung-avalanche-death-toll-rises-to-15-one-person-still-missing"
+    ],
+    [
+     "Associated Press, 28 Sep 2026",
+     "https://ny1.com/nyc/all-boroughs/ap-top-news/2026/09/28/rescue-teams-search-nepal-mountain-for-12-swept-by-avalanche"
+    ],
+    [
+     "Al Jazeera with AFP and Reuters, 2 Oct 2026",
+     "https://www.aljazeera.com/news/2026/10/2/nepal-avalanche-kills-at-least-15-expedition-workers"
+    ]
+   ],
+   "position_note": "The camp's position is the point named \"Himlung Base Camp\" in OpenStreetMap; the reports give no coordinates."
+  },
+  "labels": [],
+  "path": true,
+  "s2_ids": [
+   "S2C_45RTM_20260812_0_L2A",
+   "S2C_45RTM_20261001_0_L2A"
+  ],
+  "s2_dates": [],
+  "background": "",
+  "palette": "",
+  "chart": "bars",
+  "title": "Himlung Himal, Nepal",
+  "subtitle": "The avalanche at base camp, 27 September 2026 \u00b7 mapped from open data"
+ },
+ "numbers": {
+  "summit_m": 7126,
+  "point_m": 4832,
+  "steep_band_share": 0.345,
+  "grid": [
+   800,
+   1000
+  ],
+  "grid_step_m": 30.0,
+  "vertical": 1.0,
+  "precip_mm": 323.8,
+  "snow_mm": 322.6,
+  "model_ground_m": 4981,
+  "weather_days": [
+   "2026-09-22",
+   "2026-09-28"
+  ],
+  "s2_before": "S2C_45RTM_20260812_0_L2A",
+  "s2_after": "S2C_45RTM_20261001_0_L2A",
+  "snow_before": 0.323,
+  "snow_after": 0.933,
+  "line_drop_m": 401,
+  "line_length_m": 915,
+  "line_start_slope": 30.2
+ },
+ "data": {
+  "heights": "Copernicus DEM GLO-30 (2021 release), AWS Open Data bucket copernicus-dem-30m",
+  "regional relief": "ETOPO 2022 v1, 60 arc-seconds (NOAA NCEI)",
+  "weather": "NOAA GFS analysis, dynamical.org store v0.1.0, hourly, 0.25 degrees",
+  "satellite": "Sentinel-2 L2A, Earth Search STAC v1 (Element 84)",
+  "names": "OpenStreetMap (Overpass API)",
+  "borders": "Natural Earth; geoBoundaries (NPL ADM2, Public Domain)"
+ },
+ "packages": {
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "pillow": "13.0.0",
+  "matplotlib": "3.11.2",
+  "rasterio": "1.5.2",
+  "pystac-client": "0.9.1",
+  "xarray": "2026.9.0",
+  "zarr": "3.4.2",
+  "icechunk": "2.3.1"
+ },
+ "notes": []
+}

@@ -442,7 +442,11 @@ def extra_tiles() -> str:
             print(f"docs/tiles/{f.name}: not read ({err})")
             continue
         for t in items if isinstance(items, list) else items.get("tiles", []):
-            if not (DOCS / t.get("img", "")).is_file():
+            # the SITE_TILES spelling (link / thumbnail / subtitle) is read too
+            t = dict(t, href=t.get("href") or t.get("link"), img=t.get("img") or t.get("thumbnail", ""),
+                     sub=t.get("sub") or t.get("subtitle", ""), kicker=t.get("kicker") or str(t.get("kind", "")).capitalize(),
+                     id=t.get("id") or t.get("key", ""))
+            if not t["href"] or not (DOCS / t["img"]).is_file():
                 print(f"docs/tiles/{f.name}: tile {t.get('title')!r} skipped (no picture {t.get('img')!r})")
                 continue
             out.append(tile(t["href"], t["img"], t["title"], t.get("sub", ""), t.get("kicker", ""), ident=t.get("id", "")))

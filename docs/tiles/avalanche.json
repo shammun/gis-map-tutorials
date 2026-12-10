@@ -1,0 +1,72 @@
+{
+ "note": "Tile of the mountain film explorer and its presets for the portfolio grid; thumbnail and link are relative to docs/.",
+ "tiles": [
+  {
+   "kind": "explorer",
+   "key": "avalanche",
+   "title": "Mountain film explorer",
+   "subtitle": "A mountain, a storm and the slopes where avalanches start: a 45-second 3-D film, poster, GIF and layer page, made in Python.",
+   "thumbnail": "media/explore/avalanche_himlung_2026_thumb.jpg",
+   "link": "explore-avalanche.html",
+   "colab": "https://colab.research.google.com/github/shammun/gis-map-tutorials/blob/main/tutorials/explorers/12_avalanche_custom_colab.ipynb",
+   "colab_reproduce": "https://colab.research.google.com/github/shammun/gis-map-tutorials/blob/main/tutorials/explorers/12_avalanche_colab.ipynb",
+   "cli": "python -m gismaps.avalanche make --place <name> --date <YYYY-MM-DD> --point <lat,lon> --outputs poster,video,gif,page",
+   "chooser": {
+    "preset": [
+     "himlung_2026"
+    ],
+    "place": "a mountain by name, or lat / lon",
+    "date": "the event day, since May 2021",
+    "days_before": "2 to 10",
+    "point": "lat, lon and a label",
+    "radius_km": "6 to 40",
+    "s2_dates": "auto, or a day before and a day after",
+    "layers": [
+     "terrain",
+     "precip",
+     "snow",
+     "slope",
+     "satellite",
+     "labels"
+    ],
+    "vertical": "0.5 to 3",
+    "orientation": [
+     "landscape",
+     "portrait"
+    ],
+    "theme": [
+     "nordic_light",
+     "ink_wash",
+     "paper_atlas",
+     "pastel_morning",
+     "sand_terracotta",
+     "mono_newspaper",
+     "classic_dark"
+    ],
+    "outputs": [
+     "poster",
+     "video",
+     "gif",
+     "page"
+    ],
+    "size": [
+     "FAST",
+     "FULL"
+    ],
+    "presets": [
+     "item-explore-avalanche-himlung_2026.html"
+    ]
+   }
+  }
+ ],
+ "items": [
+  {
+   "href": "item-explore-avalanche-himlung_2026.html",
+   "img": "media/explore/avalanche_himlung_2026_thumb.jpg",
+   "title": "Himlung Himal, Nepal",
+   "sub": "27 September 2026 \u00b7 the storm and the slopes around base camp",
+   "kicker": "Mountain film",
+   "id": "item-explore-avalanche-himlung_2026"
+  }
+ ]
+}

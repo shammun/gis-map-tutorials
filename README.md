@@ -348,3 +348,33 @@ notebooks have a first-time guide). Data credits: Esri | Impact Observatory (CC 
 modified Copernicus Sentinel data; JRC Global Surface Water (EC JRC/Google); Copernicus DEM; Natural Earth;
 geoBoundaries.
 <!-- landcover explorer: end -->
+
+<!-- avalanche explorer: start -->
+## Mountain film explorer: a mountain, a storm and the slopes where avalanches start
+
+A 45-second 3-D film, a poster, a GIF and a page of 3-D pictures with layer buttons for **any mountain and span of
+days** (since May 2021), made in Python from free data without a key: Copernicus DEM GLO-30, Sentinel-2, the NOAA GFS
+analysis (dynamical.org) and OpenStreetMap. The 3-D terrain is drawn by a small numpy renderer
+(`gismaps/avalanche/render3d.py`): no graphics card, no JavaScript in the film.
+
+```
+pip install git+https://github.com/shammun/gis-map-tutorials rasterio==1.5.2 pystac-client==0.9.1 icechunk==2.3.1 zarr==3.4.2 pydap==3.5.11
+python -m gismaps.avalanche list
+python -m gismaps.avalanche make --preset himlung_2026 --outputs poster,video,gif,page --size FULL --workers 4
+python -m gismaps.avalanche make --place "Mont Blanc" --date 2024-12-22 --point 45.9237,6.8694 --point-label Chamonix --outputs poster,video
+```
+
+* Preset `himlung_2026`: the avalanche that buried the base camp of Himlung Himal, Nepal, on 27 September 2026. The
+  facts on the closing card are quoted from news reports and listed with their sources on
+  [the film's page](https://shammun.github.io/gis-map-tutorials/item-explore-avalanche-himlung_2026.html).
+* Reproduce this: [`tutorials/explorers/12_avalanche.ipynb`](tutorials/explorers/12_avalanche.ipynb) ·
+  [Open in Colab](https://colab.research.google.com/github/shammun/gis-map-tutorials/blob/main/tutorials/explorers/12_avalanche_colab.ipynb). Make your own (a form for every option, three worked examples):
+  [`12_avalanche_custom.ipynb`](tutorials/explorers/12_avalanche_custom.ipynb) · [Open in Colab](https://colab.research.google.com/github/shammun/gis-map-tutorials/blob/main/tutorials/explorers/12_avalanche_custom_colab.ipynb) ·
+  chooser: [explore-avalanche](https://shammun.github.io/gis-map-tutorials/explore-avalanche.html).
+* A slope map shows where an avalanche can start, never where one did. The snowfall is an estimate from a weather model
+  with 27-km cells. Lines drawn from the elevation model are marked as illustrations on every picture.
+* Credits: Copernicus DEM GLO-30 (produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and
+  Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved) · contains modified
+  Copernicus Sentinel data · NOAA GFS via dynamical.org (CC BY 4.0) · ETOPO 2022 (NOAA NCEI) · © OpenStreetMap
+  contributors, ODbL · Natural Earth · geoBoundaries (per layer). Map created by Shammunul Islam.
+<!-- avalanche explorer: end -->

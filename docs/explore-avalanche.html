@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mountain film explorer · GIS map tutorials</title>
+<meta name="description" content="A 3-D film, a poster, a GIF and a layer page for any mountain and span of days, made in Python from free data.">
+<meta name="author" content="Shammunul Islam">
+<meta property="og:title" content="Mountain film explorer · GIS map tutorials">
+<meta property="og:description" content="A 3-D film, a poster, a GIF and a layer page for any mountain and span of days, made in Python from free data.">
+<meta property="og:image" content="https://shammun.github.io/gis-map-tutorials/media/explore/avalanche_himlung_2026_poster_800.jpg">
+<style>
+:root{--bg:#0b1020;--bg2:#0e1528;--panel:#111a30;--line:#24304f;--ink:#f1ede4;--soft:#d9d4c7;--muted:#9aa3b8;
+--amber:#f2b33d;--orange:#e8833a;--teal:#2aa198;--serif:Georgia,"DejaVu Serif","Times New Roman",serif;
+--sans:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,"DejaVu Sans",sans-serif;
+--mono:Consolas,"SFMono-Regular",Menlo,"DejaVu Sans Mono",monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;
+-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+img,video{max-width:100%;height:auto}
+a{color:var(--amber);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+nav{position:sticky;top:0;z-index:1000;background:rgba(11,16,32,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:6px;min-height:48px}
+nav .brand{font-family:var(--serif);font-weight:bold;font-size:17px;color:var(--ink);white-space:nowrap;padding:12px 8px 12px 0}
+nav .links{display:flex;gap:2px;margin-left:auto;min-width:0;font-size:15px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+nav .links::-webkit-scrollbar{display:none}
+nav .links a{color:var(--muted);padding:13px 10px;display:inline-block}
+nav .links a:hover{color:var(--ink);text-decoration:none}
+header.hero{padding:44px 0 36px;border-bottom:1px solid var(--line);
+background:radial-gradient(1100px 420px at 78% -10%,rgba(242,179,61,.13),transparent 60%),
+radial-gradient(900px 380px at 8% 0%,rgba(42,161,152,.10),transparent 60%)}
+.eyebrow{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+h1{font-family:var(--serif);font-size:clamp(34px,6.2vw,72px);line-height:1.06;margin:0 0 18px;font-weight:bold;letter-spacing:-.01em}
+h1 em{color:var(--orange);font-style:italic}
+.lede{font-family:var(--serif);font-style:italic;font-size:clamp(18px,2.1vw,24px);color:var(--soft);max-width:860px;margin:0 0 16px}
+.intro{max-width:820px;color:var(--soft);margin:0 0 12px}
+.stats{display:flex;flex-wrap:wrap;gap:12px 26px;margin:24px 0 0;padding:0;list-style:none;color:var(--muted);font-size:15px}
+.stats b{display:block;font-family:var(--serif);font-size:28px;color:var(--amber);font-weight:bold;line-height:1.1}
+section{padding:44px 0 10px}
+section h2{font-family:var(--serif);font-size:clamp(26px,3.6vw,42px);margin:0 0 10px;line-height:1.15}
+section .sub{color:var(--soft);max-width:840px;margin:0 0 12px}
+.strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;margin:20px 0 4px}
+.strip a{display:block;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel);aspect-ratio:16/10;min-height:44px}
+.strip img{width:100%;height:100%;object-fit:cover;display:block}
+.card{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;padding:30px 0;border-top:1px solid var(--line)}
+.card>div{min-width:0}
+.media figure{margin:0 0 14px}
+.media img.poster,.media video{width:100%;display:block;border-radius:10px;border:1px solid var(--line);background:#05070d}
+.media figcaption{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.media .under{display:flex;flex-wrap:wrap;gap:0 4px;font-size:14.5px}
+.media .under a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px 0 0}
+.card.portrait .media{max-width:520px}
+.kicker{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin:2px 0 8px}
+.card h3{font-family:var(--serif);font-size:clamp(24px,2.7vw,34px);line-height:1.15;margin:0 0 12px}
+.card p.what{color:var(--soft);margin:0 0 16px}
+.card h4{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:18px 0 8px;font-weight:600}
+ul.data{margin:0;padding:0;list-style:none;font-size:15px;color:var(--soft)}
+ul.data li{padding:0 0 8px}
+ul.data .lic{display:block;color:var(--muted);font-size:14px}
+ol.steps{margin:0;padding:0 0 0 22px;color:var(--soft);font-size:15.5px}
+ol.steps li{padding:0 0 7px}
+ol.steps li::marker{color:var(--teal);font-weight:700}
+p.tools{font-size:15px;color:var(--soft);margin:0}
+p.note{font-size:15px;color:var(--ink);background:#1b2440;border-left:4px solid var(--orange);padding:10px 12px;border-radius:4px;margin:14px 0 0}
+ul.credits{margin:0;padding:0;list-style:none;font-size:14px;color:var(--muted)}
+ul.credits li.author{color:var(--ink);font-weight:600;font-size:15px}
+pre{background:#070b17;border:1px solid var(--line);border-radius:8px;padding:12px 14px;overflow-x:auto;font-size:13.5px;
+line-height:1.5;color:#dfe6f5;font-family:var(--mono);margin:8px 0 0;max-width:100%;-webkit-overflow-scrolling:touch}
+code{font-family:var(--mono);font-size:.92em;color:#e9dfc6;overflow-wrap:anywhere}
+pre code{overflow-wrap:normal}
+details{border:1px solid var(--line);border-radius:8px;margin:14px 0 0;background:var(--panel)}
+details summary{cursor:pointer;min-height:44px;display:flex;flex-wrap:wrap;align-items:center;padding:8px 14px;font-size:15px;color:var(--ink);list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"▸";color:var(--amber);margin-right:10px}
+details[open] summary::before{content:"▾"}
+details pre{margin:0;border:0;border-top:1px solid var(--line);border-radius:0 0 8px 8px;max-height:70vh;overflow:auto}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border-radius:999px;
+border:1px solid var(--line);color:var(--ink);font-size:15px;background:var(--panel);font-family:var(--sans);cursor:pointer}
+.btn:hover{border-color:var(--amber);text-decoration:none;background:#16213d}
+.btn.primary{background:var(--amber);border-color:var(--amber);color:#1a1405;font-weight:700;font-size:16px;width:100%;min-height:52px}
+.btn.primary:hover{background:#ffc655}
+.tut{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:20px 0 0}
+.tut article{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:16px 16px 6px}
+.tut .n{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+.tut h3{font-family:var(--serif);font-size:20px;margin:4px 0 6px;line-height:1.25}
+.tut p{font-size:15px;color:var(--soft);margin:0 0 4px}
+.tut .l{display:flex;flex-wrap:wrap;gap:0 6px;font-size:15px}
+.tut .l a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px 0 0}
+.two{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.two>div{min-width:0}
+.two h3{font-family:var(--serif);font-size:21px;margin:0 0 8px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin-top:8px;min-width:560px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase}
+td{color:var(--soft)}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+#citymap{width:100%;height:60vh;min-height:320px;border-radius:10px;border:1px solid var(--line);background:#0e1528;margin:12px 0;z-index:1}
+.form{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:14px 0 0}
+.form label{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block;margin:0 0 4px}
+.form select,.form input[type=text]{width:100%;min-height:46px;border-radius:8px;border:1px solid var(--line);background:#070b17;
+color:var(--ink);font-size:16px;padding:0 12px;font-family:var(--sans)}
+.row{display:flex;gap:8px}
+.row input{flex:1;min-width:0}
+.checks{display:flex;flex-wrap:wrap;gap:6px 18px}
+.checks label{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:16px;text-transform:none;letter-spacing:0;color:var(--ink);margin:0}
+.checks input{width:22px;height:22px;accent-color:var(--amber)}
+#chosen{font-size:17px;color:var(--ink);margin:10px 0 0;font-weight:600}
+footer{margin-top:44px;border-top:1px solid var(--line);background:var(--bg2);padding:32px 0 48px;color:var(--muted);font-size:15px}
+footer p{max-width:900px;margin:0 0 10px}
+footer strong{color:var(--ink)}
+@media (min-width:720px){
+ .wrap{padding:0 28px}
+ body{font-size:17px}
+ header.hero{padding:76px 0 52px}
+ section{padding:64px 0 20px}
+ .card{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:36px;padding:42px 0;align-items:start}
+ .card.portrait{grid-template-columns:minmax(0,.8fr) minmax(0,1fr)}
+ .card.portrait .media{max-width:none}
+ .media{position:sticky;top:64px}
+ .btn.primary{width:auto}
+ .tut{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+ .two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .strip{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+ .form{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .form .wide{grid-column:1 / -1}
+ table{min-width:0}
+}
+
+.xnav{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.xnav a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:999px;color:var(--ink);font-size:15px;background:var(--panel)}
+.xnav a.on{border-color:var(--amber);color:var(--amber)}
+.xmap{width:100%;height:56vh;min-height:320px;max-height:620px;border-radius:10px;border:1px solid var(--line);background:#0e1528;margin:12px 0;z-index:1}
+.xmap .leaflet-bar a,.xmap.leaflet-touch .leaflet-bar a{width:44px !important;height:44px !important;line-height:44px !important;font-size:22px}
+.xlist{max-height:320px;overflow-y:auto;border:1px solid var(--line);border-radius:10px;margin-top:10px;background:var(--bg2)}
+.xlist button{display:flex;gap:8px;justify-content:space-between;align-items:center;width:100%;min-height:46px;padding:6px 12px;background:none;border:0;
+border-bottom:1px solid var(--line);color:var(--ink);font-size:15.5px;text-align:left;cursor:pointer;font-family:var(--sans)}
+.xlist button.on{background:rgba(242,179,61,.16)}
+.xlist button span.m{color:var(--muted);font-size:13.5px;white-space:nowrap}
+.xform{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:14px 0 0}
+.xform>div{min-width:0}
+.xform label.t{display:block;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
+.xform select,.xform input[type=text],.xform input[type=number],.xform input[type=date]{width:100%;min-height:46px;border-radius:8px;border:1px solid var(--line);
+background:#070b17;color:var(--ink);font-size:16px;padding:0 12px;font-family:var(--sans)}
+.xform input[type=range]{width:100%;min-height:44px;accent-color:var(--amber)}
+.ticks{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.ticks label{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);font-size:15.5px;cursor:pointer}
+.ticks input{width:20px;height:20px;accent-color:var(--amber)}
+.xsay{font-size:17px;color:var(--ink);margin:10px 0 0;font-weight:600;min-height:28px}
+h4.s{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:22px 0 0}
+.pgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:18px}
+.pcard{display:block;border:1px solid var(--line);border-radius:12px;background:var(--bg2);overflow:hidden;min-width:0;color:var(--ink)}
+.pcard:hover{border-color:var(--amber);text-decoration:none}
+.pcard img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;background:#05070d}
+.pcard.tall img{aspect-ratio:4/5;object-position:50% 30%}
+.pcard .b{padding:12px 14px 14px}
+.pcard h3{font-family:var(--serif);font-size:20px;margin:0 0 4px}
+.pcard p{margin:0;color:var(--soft);font-size:15px}
+.pcard .k{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin:0 0 4px}
+.crumbs{font-size:14.5px;color:var(--muted);padding:14px 0 0;display:flex;flex-wrap:wrap;gap:0 8px;align-items:center}
+.crumbs a{display:inline-flex;align-items:center;min-height:44px;color:var(--amber)}
+@media (min-width:720px){.xform{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.xform .wide{grid-column:1 / -1}.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1000px){.pgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.pgrid.four{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+.facts li{margin:0 0 10px}
+#variants{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+.looks{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.look{display:block;border:2px solid var(--line);border-radius:10px;overflow:hidden;cursor:pointer;background:var(--panel);min-height:44px}
+.look input{position:absolute;opacity:0}
+.look img{display:block;width:100%;height:auto}
+.look span{display:block;padding:6px 8px;font-size:13.5px;color:var(--soft);font-family:var(--mono)}
+.look:has(input:checked){border-color:var(--amber)}
+.look:has(input:checked) span{color:var(--amber)}
+.look:has(input:focus-visible){outline:3px solid var(--teal)}
+.quiet{color:var(--muted);font-size:14.5px}
+pre{white-space:pre-wrap;word-break:break-word}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="brand" href="index.html">GIS map tutorials</a>
+<div class="links"><a href="index.html">Home</a><a href="explore-avalanche.html">Mountain film</a><a href="https://github.com/shammun/gis-map-tutorials" target="_blank" rel="noopener">GitHub</a></div></div></nav>
+<div class="wrap"><div class="crumbs"><a href="index.html">Gallery</a><span>›</span><span>Mountain film explorer</span></div></div>
+<main><section><div class="wrap">
+<h1 style="font-size:clamp(30px,5vw,54px)">Mountain film explorer</h1>
+<p class="sub">A mountain, a storm and the slopes where avalanches start, as a short 3-D film made in Python: the globe, the region with the storm's rain and snow adding up, the mountain with its peaks, the estimated snowfall hour by hour, the 30° to 45° slope band, and a Sentinel-2 before-and-after swipe. Also a poster, a GIF and a page of 3-D pictures with layer buttons. Free data, no key. Choose a place and a day; this page writes the values for the Colab form and the command.</p>
+<p class="sub quiet">A slope map shows where an avalanche can start. It never shows where one did. Lines drawn from the elevation model are marked as illustrations on every picture.</p>
+<div class="xform">
+  <div><label class="t" for="a_preset">1 · A gallery event, or your own</label><select id="a_preset"><option value="himlung_2026">Himlung Himal, Nepal · 27 Sep 2026</option><option value="">My own place</option></select></div>
+  <div><label class="t" for="a_theme">Look</label><select id="a_theme"><option>nordic_light</option><option>ink_wash</option><option>paper_atlas</option><option>pastel_morning</option><option>sand_terracotta</option><option>mono_newspaper</option><option>tropical</option><option>risograph</option><option>classic_dark</option><option>ocean_deep</option><option>night_satellite</option><option>blueprint</option><option>chalkboard</option></select></div>
+  <div><label class="t" for="a_place">2 · Mountain (name)</label><input type="text" id="a_place" value="Mont Blanc" autocomplete="off"></div>
+  <div><label class="t" for="a_latlon">or lat, lon</label><input type="text" id="a_latlon" placeholder="45.8326, 6.8652" autocomplete="off"></div>
+  <div><label class="t" for="a_day">3 · Event day (since May 2021)</label><input type="date" id="a_day" value="2024-12-22" min="2021-05-06"></div>
+  <div><label class="t" for="a_before">Days of weather before it</label><input type="number" id="a_before" min="2" max="10" value="5" inputmode="numeric"></div>
+  <div><label class="t" for="a_point">4 · Point of interest: lat, lon</label><input type="text" id="a_point" value="45.9237, 6.8694" autocomplete="off"></div>
+  <div><label class="t" for="a_label">its label</label><input type="text" id="a_label" value="Chamonix" autocomplete="off"></div>
+  <div><label class="t" for="a_ew">5 · Box width, km (2 × radius)</label><input type="number" id="a_ew" min="12" max="80" step="2" value="30" inputmode="numeric"></div>
+  <div><label class="t" for="a_orient">Film orientation</label><select id="a_orient"><option>landscape</option><option>portrait</option></select></div>
+  <div class="wide"><label class="t">6 · Layers</label><div class="ticks">
+    <label><input type="checkbox" id="l_precip" checked> Precipitation over the region</label><label><input type="checkbox" id="l_snow" checked> Snowfall on the mountain</label>
+    <label><input type="checkbox" id="l_slope" checked> Slope 30° to 45°</label><label><input type="checkbox" id="l_satellite" checked> Sentinel-2 before / after</label>
+    <label><input type="checkbox" id="l_labels" checked> Place labels</label></div></div>
+  <div class="wide"><label class="t">7 · Outputs</label><div class="ticks">
+    <label><input type="checkbox" id="o_poster" checked> Poster (PNG)</label><label><input type="checkbox" id="o_video" checked> Film (MP4)</label>
+    <label><input type="checkbox" id="o_gif" checked> GIF</label><label><input type="checkbox" id="o_page" checked> Layer page</label>
+    <label><input type="checkbox" id="o_full"> Full size (slower)</label></div></div>
+  <div class="wide"><label class="t">8 · Style: pick a look by its picture (the storm scene of the Himlung film in each look)</label>
+    <div class="looks"><label class="look"><input type="radio" name="look" value="nordic_light" checked><img loading="lazy" width="480" height="270" src="media/explore/avalanche_looks/nordic_light.jpg" alt="The storm scene in the look nordic_light"><span>nordic_light</span></label><label class="look"><input type="radio" name="look" value="ink_wash"><img loading="lazy" width="480" height="270" src="media/explore/avalanche_looks/ink_wash.jpg" alt="The storm scene in the look ink_wash"><span>ink_wash</span></label><label class="look"><input type="radio" name="look" value="paper_atlas"><img loading="lazy" width="480" height="270" src="media/explore/avalanche_looks/paper_atlas.jpg" alt="The storm scene in the look paper_atlas"><span>paper_atlas</span></label><label class="look"><input type="radio" name="look" value="pastel_morning"><img loading="lazy" width="480" height="270" src="media/explore/avalanche_looks/pastel_morning.jpg" alt="The storm scene in the look pastel_morning"><span>pastel_morning</span></label><label class="look"><input type="radio" name="look" value="sand_terracotta"><img loading="lazy" width="480" height="270" src="media/explore/avalanche_looks/sand_terracotta.jpg" alt="The storm scene in the look sand_terracotta"><span>sand_terracotta</span></label><label class="look"><input type="radio" name="look" value="mono_newspaper"><img loading="lazy" width="480" height="270" src="media/explore/avalanche_looks/mono_newspaper.jpg" alt="The storm scene in the look mono_newspaper"><span>mono_newspaper</span></label><label class="look"><input type="radio" name="look" value="tropical"><img loading="lazy" width="480" height="270" src="media/explore/avalanche_looks/tropical.jpg" alt="The storm scene in the look tropical"><span>tropical</span></label><label class="look"><input type="radio" name="look" value="risograph"><img loading="lazy" width="480" height="270" src="media/explore/avalanche_looks/risograph.jpg" alt="The storm scene in the look risograph"><span>risograph</span></label><label class="look"><input type="radio" name="look" value="classic_dark"><img loading="lazy" width="480" height="270" src="media/explore/avalanche_looks/classic_dark.jpg" alt="The storm scene in the look classic_dark"><span>classic_dark</span></label><label class="look"><input type="radio" name="look" value="ocean_deep"><img loading="lazy" width="480" height="270" src="media/explore/avalanche_looks/ocean_deep.jpg" alt="The storm scene in the look ocean_deep"><span>ocean_deep</span></label><label class="look"><input type="radio" name="look" value="night_satellite"><img loading="lazy" width="480" height="270" src="media/explore/avalanche_looks/night_satellite.jpg" alt="The storm scene in the look night_satellite"><span>night_satellite</span></label><label class="look"><input type="radio" name="look" value="blueprint"><img loading="lazy" width="480" height="270" src="media/explore/avalanche_looks/blueprint.jpg" alt="The storm scene in the look blueprint"><span>blueprint</span></label><label class="look"><input type="radio" name="look" value="chalkboard"><img loading="lazy" width="480" height="270" src="media/explore/avalanche_looks/chalkboard.jpg" alt="The storm scene in the look chalkboard"><span>chalkboard</span></label></div></div>
+  <div><label class="t" for="a_bg">Background</label><select id="a_bg"><option value="">the theme's own (flat)</option><option value="gradient">gradient</option><option value="paper">paper</option><option value="grid">grid</option><option value="halftone">halftone</option><option value="wash">wash</option><option value="vignette">vignette</option><option value="stars">stars</option></select></div>
+  <div><label class="t" for="a_pal">Colours of rain and snow</label><select id="a_pal"><option value="">this film's blues</option><option value="sea">sea</option><option value="mako">mako</option><option value="viridis">viridis</option><option value="cividis">cividis</option><option value="ink">ink</option><option value="blueprint">blueprint</option><option value="plum">plum</option><option value="moss">moss</option><option value="sepia">sepia</option><option value="terracotta">terracotta</option><option value="ember">ember</option></select></div>
+  <div class="wide"><label class="t" for="a_chart">Chart of the storm scene</label><select id="a_chart"><option value="bars">bars: snow and rain per 3 hours</option><option value="timeline">timeline: the running total</option><option value="area_stack">area_stack: snow and rain as stacked areas</option></select></div>
+  <div class="wide"><label class="t" for="a_author">Name in "Map created by ..." (empty = no line)</label><input type="text" id="a_author" value="Shammunul Islam" autocomplete="off"></div>
+</div>
+<h4 class="s">1 · For Google Colab</h4>
+<p class="sub" style="margin:6px 0 0">Colab cannot take values from a link. Open the "Make your own" notebook, set these values in its form (the names are the same) and tap Runtime ▸ Run all. For the gallery event, open "Reproduce the Himlung film": nothing needs to be changed there.</p>
+<pre id="colabvals">MODE = "FAST"</pre>
+<div class="btns"><button class="btn" type="button" data-copy="colabvals">Copy</button>
+<a class="btn primary" href="https://colab.research.google.com/github/shammun/gis-map-tutorials/blob/main/tutorials/explorers/12_avalanche_custom_colab.ipynb" target="_blank" rel="noopener">Make your own · open in Colab</a>
+<a class="btn" href="https://colab.research.google.com/github/shammun/gis-map-tutorials/blob/main/tutorials/explorers/12_avalanche_colab.ipynb" target="_blank" rel="noopener">Reproduce the Himlung film · open in Colab</a></div>
+<p class="sub quiet" style="margin-top:10px">Two notebooks: <a href="tutorials/12_avalanche.html">Reproduce this</a> makes the gallery film exactly, step by step; <a href="tutorials/12_avalanche_custom.html">Make your own</a> has the form for every option (the names on this page are the names in that form).</p>
+<h4 class="s">2 · Or on your own machine</h4>
+<pre id="clicmd">pip install git+https://github.com/shammun/gis-map-tutorials rasterio==1.5.2 pystac-client==0.9.1 icechunk==2.3.1 zarr==3.4.2 pydap==3.5.11
+python -m gismaps.avalanche make --preset himlung_2026 --outputs poster,video,gif,page --size FAST</pre>
+<div class="btns"><button class="btn" type="button" data-copy="clicmd">Copy</button></div>
+<p class="sub quiet" style="margin-top:14px">Heights: Copernicus DEM GLO-30. Satellite pictures: Sentinel-2 L2A (Copernicus). Weather: NOAA GFS analysis from dynamical.org (hourly, 27-km cells, since May 2021). Names: © OpenStreetMap contributors, ODbL. Borders: Natural Earth, geoBoundaries. The 3-D pictures are drawn by about 200 lines of numpy: no graphics card, no JavaScript in the film.</p>
+<h2 style="margin-top:36px">Films already made</h2>
+<p class="sub">Each one with its film, poster, layer page, the exact command and the facts with their sources.</p>
+<div class="pgrid" id="presets"><a class="pcard" href="item-explore-avalanche-himlung_2026.html"><img loading="lazy" width="640" height="400" src="media/explore/avalanche_himlung_2026_thumb.jpg" alt="Himlung Himal in 3-D"><div class="b"><p class="k">Mountain film</p><h3>Himlung Himal, Nepal</h3><p>27 September 2026 · the base-camp avalanche</p></div></a></div>
+<div class="btns back" style="margin-top:26px"><a class="btn" href="index.html">← Back to the gallery</a></div>
+</div></section></main>
+<script>
+// The chooser: it only writes text (the Colab form values and the command) from the fields above. Nothing is sent anywhere.
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var PIP = "pip install git+https://github.com/shammun/gis-map-tutorials rasterio==1.5.2 pystac-client==0.9.1 icechunk==2.3.1 zarr==3.4.2 pydap==3.5.11";
+  function py(b){ return b ? "True" : "False"; }
+  function write(){
+    var preset = $("a_preset").value, theme = $("a_theme").value, bg = $("a_bg").value, pal = $("a_pal").value, chart = $("a_chart").value, full = $("o_full").checked, author = $("a_author").value.trim();
+    var outs = ["poster", "video", "gif", "page"].filter(function(k){ return $("o_" + k).checked; });
+    var layers = ["terrain"].concat(["precip", "snow", "slope", "satellite", "labels"].filter(function(k){ return $("l_" + k).checked; }));
+    ["a_place", "a_latlon", "a_day", "a_before", "a_point", "a_label", "a_ew"].forEach(function(k){ $(k).disabled = !!preset; });
+    var c = ['MODE = "' + (full ? "FULL" : "FAST") + '"'], cmd = "python -m gismaps.avalanche make";
+    if (preset){ cmd += " --preset " + preset + (theme !== "nordic_light" ? " --theme " + theme : ""); c.push("# the gallery event: open the notebook Reproduce the Himlung film; nothing to set"); }
+    else {
+      var ll = $("a_latlon").value.trim(), pt = $("a_point").value.trim(), ew = parseFloat($("a_ew").value) || 30;
+      c.push('PLACE = "' + $("a_place").value.trim() + '"', 'LAT_LON = "' + ll + '"', 'POINT_LAT_LON = "' + pt + '"', 'POINT_LABEL = "' + $("a_label").value.trim() + '"',
+             "RADIUS_KM = " + Math.round(ew / 2), 'EVENT_DAY = "' + $("a_day").value + '"', "DAYS_BEFORE = " + $("a_before").value,
+             "LAYER_PRECIPITATION = " + py($("l_precip").checked), "LAYER_SNOWFALL = " + py($("l_snow").checked), "LAYER_SLOPE = " + py($("l_slope").checked),
+             "LAYER_SATELLITE = " + py($("l_satellite").checked), "LAYER_LABELS = " + py($("l_labels").checked), 'THEME = "' + theme + '"',
+             'ORIENTATION = "' + $("a_orient").value + '"', 'AUTHOR = "' + author + '"', "MAKE_POSTER = " + py($("o_poster").checked),
+             "MAKE_VIDEO = " + py($("o_video").checked), "MAKE_GIF = " + py($("o_gif").checked), "MAKE_PAGE = " + py($("o_page").checked));
+      cmd += ' --place "' + $("a_place").value.trim() + '"';
+      if (ll){ var p = ll.split(","); if (p.length > 1) cmd += " --lat " + p[0].trim() + " --lon " + p[1].trim(); }
+      cmd += " --date " + $("a_day").value + " --days-before " + $("a_before").value;
+      if (pt) cmd += " --point " + pt.replace(/ +/g, "") + ' --point-label "' + $("a_label").value.trim() + '"';
+      cmd += " --box-km " + ew + "," + Math.round(ew * 0.8) + " --theme " + theme;
+    }
+    if (bg) cmd += " --background " + bg;
+    if (pal) cmd += " --palette " + pal;
+    if (chart !== "bars") cmd += " --chart " + chart;
+    if (!preset) c.push('BACKGROUND = "' + bg + '"', 'PALETTE = "' + pal + '"', 'CHART = "' + chart + '"');
+    else if (theme !== "nordic_light" || bg || pal || chart !== "bars") c.push("# another look of the gallery film: use the notebook Make your own with", 'THEME = "' + theme + '"', 'BACKGROUND = "' + bg + '"', 'PALETTE = "' + pal + '"', 'CHART = "' + chart + '"');
+    if (layers.length < 6) cmd += " --layers " + layers.join(",");
+    if ($("a_orient").value !== "landscape") cmd += " --orientation " + $("a_orient").value;
+    cmd += " --outputs " + (outs.join(",") || "poster") + " --size " + (full ? "FULL" : "FAST");
+    cmd += !author ? " --no-author" : (author !== "Shammunul Islam" ? ' --author "' + author + '"' : "");
+    $("colabvals").textContent = c.join("\n");
+    $("clicmd").textContent = PIP + "\n" + cmd;
+  }
+  document.querySelectorAll("input[name=look]").forEach(function(r){ r.addEventListener("change", function(){ $("a_theme").value = r.value; write(); }); });
+  $("a_theme").addEventListener("change", function(){ var r = document.querySelector('input[name=look][value="' + $("a_theme").value + '"]'); if (r) r.checked = true; });
+  document.querySelectorAll(".xform input, .xform select").forEach(function(el){ el.addEventListener("input", write); el.addEventListener("change", write); });
+  document.querySelectorAll("[data-copy]").forEach(function(b){ b.addEventListener("click", function(){
+    var el = $(b.getAttribute("data-copy")), t = el.textContent;
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function(){ b.textContent = "Copied"; },
+      function(){ var r = document.createRange(); r.selectNodeContents(el); var s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = "Selected: copy it"; });
+    setTimeout(function(){ b.textContent = "Copy"; }, 2500); }); });
+  write();
+})();
+</script>
+</body>
+</html>

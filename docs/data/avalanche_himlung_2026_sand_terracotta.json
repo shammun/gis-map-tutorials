@@ -1,0 +1,10 @@
+{
+ "preset": "himlung_2026",
+ "theme": "sand_terracotta",
+ "poster": "python -m gismaps.avalanche make --preset himlung_2026 --theme sand_terracotta --outputs poster --size FULL",
+ "film": "python -m gismaps.avalanche make --preset himlung_2026 --theme sand_terracotta --outputs video,gif --size FULL --scenes mountain,storm,slope",
+ "files": [
+  "poster"
+ ],
+ "note": "this look was made as a poster only; the film command above makes its film (a shorter cut) when you want one"
+}
