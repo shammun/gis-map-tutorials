@@ -1,0 +1,37 @@
+{
+ "topic": "population",
+ "preset": "nigeria",
+ "theme": "blueprint",
+ "command": "python -m gismaps.themes population make --preset nigeria --theme blueprint --outputs poster,gif,video --full",
+ "python": "from gismaps import themes\nmade = themes.make(\"population\", preset=\"nigeria\", theme=\"blueprint\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+ "poster_px": [
+  3840,
+  2160
+ ],
+ "film": "quick size (960 x 540); the command with --full makes it 1920 x 1080",
+ "drawn_by": "the Map Studio (gismaps.look)",
+ "files": {
+  "poster": "population_nigeria__blueprint.jpg"
+ },
+ "studio": {
+  "explorer": "population",
+  "theme": "blueprint",
+  "background": "grid",
+  "palette": "blueprint",
+  "chart": "bump",
+  "icon": "building",
+  "orientation": "landscape",
+  "title": "Nigeria fills up",
+  "subtitle": "People per square kilometre, 1975 to 2030, and the people living within 15 km of the centre of each large city.",
+  "credits": [
+   "Population: GHS-POP R2023A, European Commission Joint Research Centre (CC BY 4.0); 2025 and 2030 are projections",
+   "Land, coast and borders: Natural Earth (public domain)"
+  ],
+  "country": "NGA",
+  "years": "1975-2030",
+  "made": "2026-11-20",
+  "package": "gismaps 0.1.0",
+  "command": "python -m gismaps.studio make --explorer population --country NGA --years 1975-2030 --theme blueprint --chart bump --icon auto --outputs poster --full",
+  "python": "from gismaps import studio\n\nmade = studio.studio(\n    explorer=\"population\",\n    country=\"NGA\",\n    years=\"1975-2030\",\n    theme=\"blueprint\",\n    chart=\"bump\",\n    icon=\"auto\",\n    outputs=(\"poster\",),\n    fast=False,\n)\nprint(made[\"poster\"] or made[\"video\"] or made[\"gif\"])"
+ }
+}

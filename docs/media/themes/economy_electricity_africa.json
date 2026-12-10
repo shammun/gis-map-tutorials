@@ -1,0 +1,95 @@
+{
+ "topic": "economy",
+ "preset": "electricity_africa",
+ "parameters": {
+  "indicator": "electricity",
+  "region": "africa",
+  "point": "",
+  "span": 8.0,
+  "years": "2000-2023",
+  "rank": "bottom",
+  "min_people": 1.0,
+  "every": 4,
+  "view": "glow",
+  "boundaries": "default",
+  "author": "Shammunul Islam"
+ },
+ "outputs": [
+  "poster",
+  "gif",
+  "video"
+ ],
+ "full_size": true,
+ "install": "pip install \"gismaps[themes] @ git+https://github.com/shammun/gis-map-tutorials\"",
+ "command": "python -m gismaps.themes economy make --preset electricity_africa --outputs poster,gif,video --full",
+ "python": "from gismaps import themes\n\nmade = themes.make('economy', preset='electricity_africa', outputs=('poster', 'gif', 'video'), fast=False)\nprint(made[\"poster\"], made[\"video\"], made[\"gif\"])",
+ "gismaps_version": "0.1.0",
+ "title": "People with electricity: Africa, 2000 to 2023",
+ "author": "Shammunul Islam",
+ "credit_line": "Map created by Shammunul Islam",
+ "facts": {
+  "indicator": "EG.ELC.ACCS.ZS",
+  "name": "Access to electricity (% of population)",
+  "years": [
+   2000,
+   2023
+  ],
+  "region": "Africa",
+  "countries_with_values": 52,
+  "median_first": 20.4,
+  "median_last": 56.05,
+  "race_last_year": [
+   [
+    "S. Sudan",
+    5.4
+   ],
+   [
+    "Burundi",
+    11.6
+   ],
+   [
+    "Chad",
+    12.0
+   ],
+   [
+    "Malawi",
+    15.6
+   ],
+   [
+    "Central African Rep.",
+    17.6
+   ],
+   [
+    "Niger",
+    20.1
+   ],
+   [
+    "Burkina Faso",
+    21.7
+   ],
+   [
+    "Dem. Rep. Congo",
+    22.1
+   ],
+   [
+    "Liberia",
+    32.5
+   ],
+   [
+    "Sierra Leone",
+    35.5
+   ]
+  ],
+  "world_bank_last_updated": "2026-11-11",
+  "filled_values": 0
+ },
+ "credits": [
+  "Indicator: World Bank Open Data, World Development Indicators (CC BY 4.0)",
+  "Borders: Natural Earth (public domain)"
+ ],
+ "files": {
+  "poster": "economy_electricity_africa.png",
+  "video": "economy_electricity_africa.mp4",
+  "gif": "economy_electricity_africa.gif"
+ }
+}

@@ -1,0 +1,58 @@
+[
+ {
+  "href": "explore-themes.html",
+  "img": "media/themes/population_bangladesh_thumb.jpg",
+  "title": "World in motion",
+  "sub": "Maps of things that change.",
+  "kicker": "Explorers · 6 topics",
+  "id": "themes"
+ },
+ {
+  "href": "explore-population.html",
+  "img": "media/themes/population_bangladesh_thumb.jpg",
+  "title": "Population change",
+  "sub": "Choose a country (or tap a point), the epochs and the view: people per km² as lit terraces, as light, or as a change map centred on zero.",
+  "kicker": "World in motion · explorer",
+  "id": "explore-population"
+ },
+ {
+  "href": "explore-economy.html",
+  "img": "media/themes/economy_gdp_world_thumb.jpg",
+  "title": "Economic activity and indicators",
+  "sub": "Choose an indicator, a region and the years: the map colours each country by its class while the ten highest (or lowest) race beside it. Or watch a country's lights at night.",
+  "kicker": "World in motion · explorer",
+  "id": "explore-economy"
+ },
+ {
+  "href": "explore-animals.html",
+  "img": "media/themes/animals_turkey_vultures_thumb.jpg",
+  "title": "Animal movement",
+  "sub": "Choose a tracking study and the months: the tracks of every tagged animal glow as they add up through one calendar year.",
+  "kicker": "World in motion · explorer",
+  "id": "explore-animals"
+ },
+ {
+  "href": "explore-polar-vortex.html",
+  "img": "media/themes/vortex_ssw_2021_thumb.jpg",
+  "title": "Polar vortex",
+  "sub": "Choose a winter, a level and a variable: the vortex turns over the pole while the chart shows the 60° N wind; when it falls below zero, the vortex has broken down.",
+  "kicker": "World in motion · explorer",
+  "id": "explore-polar-vortex"
+ },
+ {
+  "href": "explore-sea-ice.html",
+  "img": "media/themes/seaice_arctic_september_thumb.jpg",
+  "title": "Sea ice",
+  "sub": "Choose the hemisphere, the month and the years: the ice of every year in turn, under the ice edge of the first year.",
+  "kicker": "World in motion · explorer",
+  "id": "explore-sea-ice"
+ },
+ {
+  "href": "explore-earthquakes.html",
+  "img": "media/themes/quakes_world_m6_thumb.jpg",
+  "title": "Earthquakes",
+  "sub": "Choose the world, a country or a circle round a tapped point, the years and the smallest magnitude: the earthquakes add up as light.",
+  "kicker": "World in motion · explorer",
+  "id": "explore-earthquakes"
+ }
+]

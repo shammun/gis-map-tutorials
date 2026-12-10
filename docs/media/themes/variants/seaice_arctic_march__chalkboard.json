@@ -1,0 +1,37 @@
+{
+ "topic": "seaice",
+ "preset": "arctic_march",
+ "theme": "chalkboard",
+ "command": "python -m gismaps.themes seaice make --preset arctic_march --theme chalkboard --outputs poster,gif,video --full",
+ "python": "from gismaps import themes\nmade = themes.make(\"seaice\", preset=\"arctic_march\", theme=\"chalkboard\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+ "poster_px": [
+  3840,
+  2160
+ ],
+ "film": "quick size (960 x 540); the command with --full makes it 1920 x 1080",
+ "drawn_by": "the Map Studio (gismaps.look)",
+ "files": {
+  "poster": "seaice_arctic_march__chalkboard.jpg"
+ },
+ "studio": {
+  "explorer": "sea_ice",
+  "theme": "chalkboard",
+  "background": "vignette",
+  "palette": "cividis",
+  "chart": "calendar",
+  "icon": "snowflake",
+  "orientation": "landscape",
+  "title": "Arctic sea ice, every March",
+  "subtitle": "Ice cover in March from 1979 to 2026. The line is the ice edge of 1979. Smallest March extent: 14.12 million km² in 2025.",
+  "credits": [
+   "Sea ice: Sea Ice Index, Version 4 (G02135), NSIDC / NOAA (Fetterer et al.)",
+   "Land, coast and borders: Natural Earth (public domain)"
+  ],
+  "month": 3,
+  "years": "1979-2026",
+  "made": "2026-11-20",
+  "package": "gismaps 0.1.0",
+  "command": "python -m gismaps.studio make --explorer sea_ice --month 3 --years 1979-2026 --theme chalkboard --chart calendar --icon auto --outputs poster --full",
+  "python": "from gismaps import studio\n\nmade = studio.studio(\n    explorer=\"sea_ice\",\n    month=3,\n    years=\"1979-2026\",\n    theme=\"chalkboard\",\n    chart=\"calendar\",\n    icon=\"auto\",\n    outputs=(\"poster\",),\n    fast=False,\n)\nprint(made[\"poster\"] or made[\"video\"] or made[\"gif\"])"
+ }
+}

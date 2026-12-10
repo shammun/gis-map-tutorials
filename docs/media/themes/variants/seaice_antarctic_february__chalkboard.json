@@ -1,0 +1,113 @@
+{
+ "topic": "seaice",
+ "preset": "antarctic_february",
+ "theme": "chalkboard",
+ "command": "python -m gismaps.themes seaice make --preset antarctic_february --theme chalkboard --outputs poster,gif,video --full",
+ "python": "from gismaps import themes\nmade = themes.make(\"seaice\", preset=\"antarctic_february\", theme=\"chalkboard\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+ "poster_px": [
+  3840,
+  2160
+ ],
+ "film": "quick size (1280 x 720); the command with --full makes it 1920 x 1080",
+ "drawn_by": "the topic's own layout in the colours of the theme (gismaps.themes.native_look)",
+ "files": {
+  "poster": "seaice_antarctic_february__chalkboard.jpg"
+ },
+ "studio": {
+  "topic": "seaice",
+  "preset": "antarctic_february",
+  "parameters": {
+   "hemisphere": "south",
+   "month": 2,
+   "years": "1979-2026",
+   "boundaries": "none",
+   "author": "Shammunul Islam"
+  },
+  "full_size": true,
+  "install": "pip install \"gismaps[themes] @ git+https://github.com/shammun/gis-map-tutorials\"",
+  "command": "python -m gismaps.themes seaice make --preset antarctic_february --theme chalkboard --outputs poster --full",
+  "python": "from gismaps import themes\n\nmade = themes.make('seaice', preset='antarctic_february', theme='chalkboard', outputs=('poster',), fast=False)\nprint(made[\"poster\"], made[\"video\"], made[\"gif\"])",
+  "gismaps_version": "0.1.0",
+  "title": "Antarctic sea ice in February, 1979 to 2026",
+  "author": "Shammunul Islam",
+  "credit_line": "Map created by Shammunul Islam",
+  "facts": {
+   "hemisphere": "south",
+   "month": "February",
+   "years": [
+    1979,
+    2026
+   ],
+   "extent_million_km2": {
+    "1979": 3.14,
+    "1980": 2.82,
+    "1981": 2.87,
+    "1982": 3.13,
+    "1983": 3.07,
+    "1984": 2.68,
+    "1985": 2.84,
+    "1986": 3.19,
+    "1987": 3.25,
+    "1988": 2.89,
+    "1989": 2.98,
+    "1990": 3.04,
+    "1991": 3.16,
+    "1992": 2.84,
+    "1993": 2.48,
+    "1994": 3.2,
+    "1995": 3.56,
+    "1996": 2.98,
+    "1997": 2.49,
+    "1998": 2.99,
+    "1999": 2.97,
+    "2000": 2.91,
+    "2001": 3.65,
+    "2002": 2.96,
+    "2003": 3.79,
+    "2004": 3.58,
+    "2005": 2.97,
+    "2006": 2.65,
+    "2007": 2.9,
+    "2008": 3.89,
+    "2009": 2.99,
+    "2010": 3.11,
+    "2011": 2.52,
+    "2012": 3.55,
+    "2013": 3.84,
+    "2014": 3.84,
+    "2015": 3.8,
+    "2016": 2.79,
+    "2017": 2.29,
+    "2018": 2.33,
+    "2019": 2.65,
+    "2020": 2.92,
+    "2021": 2.89,
+    "2022": 2.21,
+    "2023": 1.98,
+    "2024": 2.19,
+    "2025": 2.22,
+    "2026": 2.91
+   },
+   "least": {
+    "year": 2023,
+    "extent": 1.98
+   },
+   "most": {
+    "year": 2008,
+    "extent": 3.89
+   },
+   "trend_million_km2_per_decade": -0.073,
+   "trend_percent_per_decade_of_first_ten_years": -2.5,
+   "data_version": "Sea Ice Index v4.0, February table read 2026-11-20; newest year on record 2026",
+   "newest_year_on_record": 2026
+  },
+  "credits": [
+   "Sea ice: NOAA/NSIDC Sea Ice Index, Version 4 (Fetterer et al.), National Snow and Ice Data Center",
+   "Coast: Natural Earth (public domain)"
+  ],
+  "look": {
+   "theme": "chalkboard",
+   "drawn_by": "the topic's own layout in the colours of the theme (gismaps.themes.native_look)"
+  }
+ }
+}

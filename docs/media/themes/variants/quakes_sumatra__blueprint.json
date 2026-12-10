@@ -1,0 +1,105 @@
+{
+ "topic": "quakes",
+ "preset": "sumatra",
+ "theme": "blueprint",
+ "command": "python -m gismaps.themes quakes make --preset sumatra --theme blueprint --outputs poster,gif,video --full",
+ "python": "from gismaps import themes\nmade = themes.make(\"quakes\", preset=\"sumatra\", theme=\"blueprint\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+ "poster_px": [
+  3840,
+  2160
+ ],
+ "film": "quick size (1280 x 720); the command with --full makes it 1920 x 1080",
+ "drawn_by": "the topic's own layout in the colours of the theme (gismaps.themes.native_look)",
+ "files": {
+  "poster": "quakes_sumatra__blueprint.jpg"
+ },
+ "studio": {
+  "topic": "quakes",
+  "preset": "sumatra",
+  "parameters": {
+   "region": "world",
+   "point": "3.3, 95.98",
+   "radius_km": 1500.0,
+   "years": "1973-2026",
+   "min_magnitude": 5.5,
+   "boundaries": "default",
+   "author": "Shammunul Islam"
+  },
+  "full_size": true,
+  "install": "pip install \"gismaps[themes] @ git+https://github.com/shammun/gis-map-tutorials\"",
+  "command": "python -m gismaps.themes quakes make --preset sumatra --theme blueprint --outputs poster --full",
+  "python": "from gismaps import themes\n\nmade = themes.make('quakes', preset='sumatra', theme='blueprint', outputs=('poster',), fast=False)\nprint(made[\"poster\"], made[\"video\"], made[\"gif\"])",
+  "gismaps_version": "0.1.0",
+  "title": "Earthquakes of magnitude 5.5 and above: within 1,500 km of 3.3°N, 96.0°E, 1973 to 2026",
+  "author": "Shammunul Islam",
+  "credit_line": "Map created by Shammunul Islam",
+  "facts": {
+   "place": "within 1,500 km of 3.3°N, 96.0°E",
+   "years": [
+    1973,
+    2026
+   ],
+   "last_day": "2026-08-18",
+   "data_version": "USGS ComCat, read 2026-11-20; newest earthquake drawn 2026-08-18",
+   "min_magnitude": 5.5,
+   "earthquakes": 901,
+   "mean_per_year": 16.7,
+   "busiest_year": {
+    "year": 2005,
+    "count": 129
+   },
+   "largest": [
+    {
+     "magnitude": 9.1,
+     "day": "2004-12-26",
+     "place": "2004 Sumatra - Andaman Islands Earthquake",
+     "lat": 3.2950000762939453,
+     "lon": 95.98200225830078
+    },
+    {
+     "magnitude": 8.6,
+     "day": "2005-03-28",
+     "place": "78 km WSW of Singkil, Indonesia",
+     "lat": 2.0850000381469727,
+     "lon": 97.10800170898438
+    },
+    {
+     "magnitude": 8.6,
+     "day": "2012-04-11",
+     "place": "2012 Wharton Basin Earthquake",
+     "lat": 2.3269999027252197,
+     "lon": 93.06300354003906
+    },
+    {
+     "magnitude": 8.4,
+     "day": "2007-09-12",
+     "place": "122 km SW of Bengkulu, Indonesia",
+     "lat": -4.438000202178955,
+     "lon": 101.36699676513672
+    },
+    {
+     "magnitude": 8.2,
+     "day": "2012-04-11",
+     "place": "2012 Wharton Basin Aftershock",
+     "lat": 0.8019999861717224,
+     "lon": 92.46299743652344
+    },
+    {
+     "magnitude": 7.9,
+     "day": "2000-06-04",
+     "place": "103 km S of Bengkulu, Indonesia",
+     "lat": -4.7210001945495605,
+     "lon": 102.08699798583984
+    }
+   ]
+  },
+  "credits": [
+   "Earthquakes: ANSS Comprehensive Catalog (ComCat), U.S. Geological Survey (public domain)",
+   "Coast and borders: Natural Earth (public domain)"
+  ],
+  "look": {
+   "theme": "blueprint",
+   "drawn_by": "the topic's own layout in the colours of the theme (gismaps.themes.native_look)"
+  }
+ }
+}

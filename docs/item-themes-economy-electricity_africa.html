@@ -1,0 +1,828 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who has electricity: Africa, 2000 to 2023 · GIS map tutorials</title>
+<meta name="description" content="Share of people with electricity at home, with the ten countries where it is rarest.">
+<meta name="author" content="Shammunul Islam">
+<link rel="icon" href="data:,">
+<meta property="og:title" content="Who has electricity: Africa, 2000 to 2023 · GIS map tutorials">
+<meta property="og:description" content="Share of people with electricity at home, with the ten countries where it is rarest.">
+<meta property="og:image" content="https://shammun.github.io/gis-map-tutorials/media/themes/economy_electricity_africa_800.jpg">
+<style>
+:root{--bg:#0b1020;--bg2:#0e1528;--panel:#111a30;--line:#24304f;--ink:#f1ede4;--soft:#d9d4c7;--muted:#9aa3b8;
+--amber:#f2b33d;--orange:#e8833a;--teal:#2aa198;--serif:Georgia,"DejaVu Serif","Times New Roman",serif;
+--sans:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,"DejaVu Sans",sans-serif;
+--mono:Consolas,"SFMono-Regular",Menlo,"DejaVu Sans Mono",monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;
+-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+img,video{max-width:100%;height:auto}
+a{color:var(--amber);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+nav{position:sticky;top:0;z-index:1000;background:rgba(11,16,32,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:6px;min-height:48px}
+nav .brand{font-family:var(--serif);font-weight:bold;font-size:17px;color:var(--ink);white-space:nowrap;padding:12px 8px 12px 0}
+nav .links{display:flex;gap:2px;margin-left:auto;min-width:0;font-size:15px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+nav .links::-webkit-scrollbar{display:none}
+nav .links a{color:var(--muted);padding:13px 10px;display:inline-block}
+nav .links a:hover{color:var(--ink);text-decoration:none}
+header.hero{padding:44px 0 36px;border-bottom:1px solid var(--line);
+background:radial-gradient(1100px 420px at 78% -10%,rgba(242,179,61,.13),transparent 60%),
+radial-gradient(900px 380px at 8% 0%,rgba(42,161,152,.10),transparent 60%)}
+.eyebrow{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+h1{font-family:var(--serif);font-size:clamp(34px,6.2vw,72px);line-height:1.06;margin:0 0 18px;font-weight:bold;letter-spacing:-.01em}
+h1 em{color:var(--orange);font-style:italic}
+.lede{font-family:var(--serif);font-style:italic;font-size:clamp(18px,2.1vw,24px);color:var(--soft);max-width:860px;margin:0 0 16px}
+.intro{max-width:820px;color:var(--soft);margin:0 0 12px}
+.stats{display:flex;flex-wrap:wrap;gap:12px 26px;margin:24px 0 0;padding:0;list-style:none;color:var(--muted);font-size:15px}
+.stats b{display:block;font-family:var(--serif);font-size:28px;color:var(--amber);font-weight:bold;line-height:1.1}
+section{padding:44px 0 10px}
+section h2{font-family:var(--serif);font-size:clamp(26px,3.6vw,42px);margin:0 0 10px;line-height:1.15}
+section .sub{color:var(--soft);max-width:840px;margin:0 0 12px}
+.strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;margin:20px 0 4px}
+.strip a{display:block;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel);aspect-ratio:16/10;min-height:44px}
+.strip img{width:100%;height:100%;object-fit:cover;display:block}
+.card{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;padding:30px 0;border-top:1px solid var(--line)}
+.card>div{min-width:0}
+.media figure{margin:0 0 14px}
+.media img.poster,.media video{width:100%;display:block;border-radius:10px;border:1px solid var(--line);background:#05070d}
+.media figcaption{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.media .under{display:flex;flex-wrap:wrap;gap:0 4px;font-size:14.5px}
+.media .under a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px 0 0}
+.card.portrait .media{max-width:520px}
+.kicker{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin:2px 0 8px}
+.card h3{font-family:var(--serif);font-size:clamp(24px,2.7vw,34px);line-height:1.15;margin:0 0 12px}
+.card p.what{color:var(--soft);margin:0 0 16px}
+.card h4{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:18px 0 8px;font-weight:600}
+ul.data{margin:0;padding:0;list-style:none;font-size:15px;color:var(--soft)}
+ul.data li{padding:0 0 8px}
+ul.data .lic{display:block;color:var(--muted);font-size:14px}
+ol.steps{margin:0;padding:0 0 0 22px;color:var(--soft);font-size:15.5px}
+ol.steps li{padding:0 0 7px}
+ol.steps li::marker{color:var(--teal);font-weight:700}
+p.tools{font-size:15px;color:var(--soft);margin:0}
+p.note{font-size:15px;color:var(--ink);background:#1b2440;border-left:4px solid var(--orange);padding:10px 12px;border-radius:4px;margin:14px 0 0}
+ul.credits{margin:0;padding:0;list-style:none;font-size:14px;color:var(--muted)}
+ul.credits li.author{color:var(--ink);font-weight:600;font-size:15px}
+pre{background:#070b17;border:1px solid var(--line);border-radius:8px;padding:12px 14px;overflow-x:auto;font-size:13.5px;
+line-height:1.5;color:#dfe6f5;font-family:var(--mono);margin:8px 0 0;max-width:100%;-webkit-overflow-scrolling:touch}
+code{font-family:var(--mono);font-size:.92em;color:#e9dfc6;overflow-wrap:anywhere}
+pre code{overflow-wrap:normal}
+details{border:1px solid var(--line);border-radius:8px;margin:14px 0 0;background:var(--panel)}
+details summary{cursor:pointer;min-height:44px;display:flex;flex-wrap:wrap;align-items:center;padding:8px 14px;font-size:15px;color:var(--ink);list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"▸";color:var(--amber);margin-right:10px}
+details[open] summary::before{content:"▾"}
+details pre{margin:0;border:0;border-top:1px solid var(--line);border-radius:0 0 8px 8px;max-height:70vh;overflow:auto}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border-radius:999px;
+border:1px solid var(--line);color:var(--ink);font-size:15px;background:var(--panel);font-family:var(--sans);cursor:pointer}
+.btn:hover{border-color:var(--amber);text-decoration:none;background:#16213d}
+.btn.primary{background:var(--amber);border-color:var(--amber);color:#1a1405;font-weight:700;font-size:16px;width:100%;min-height:52px}
+.btn.primary:hover{background:#ffc655}
+.tut{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:20px 0 0}
+.tut article{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:16px 16px 6px}
+.tut .n{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+.tut h3{font-family:var(--serif);font-size:20px;margin:4px 0 6px;line-height:1.25}
+.tut p{font-size:15px;color:var(--soft);margin:0 0 4px}
+.tut .l{display:flex;flex-wrap:wrap;gap:0 6px;font-size:15px}
+.tut .l a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px 0 0}
+.two{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.two>div{min-width:0}
+.two h3{font-family:var(--serif);font-size:21px;margin:0 0 8px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin-top:8px;min-width:560px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase}
+td{color:var(--soft)}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+#citymap{width:100%;height:60vh;min-height:320px;border-radius:10px;border:1px solid var(--line);background:#0e1528;margin:12px 0;z-index:1}
+.form{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:14px 0 0}
+.form label{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block;margin:0 0 4px}
+.form select,.form input[type=text]{width:100%;min-height:46px;border-radius:8px;border:1px solid var(--line);background:#070b17;
+color:var(--ink);font-size:16px;padding:0 12px;font-family:var(--sans)}
+.row{display:flex;gap:8px}
+.row input{flex:1;min-width:0}
+.checks{display:flex;flex-wrap:wrap;gap:6px 18px}
+.checks label{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:16px;text-transform:none;letter-spacing:0;color:var(--ink);margin:0}
+.checks input{width:22px;height:22px;accent-color:var(--amber)}
+#chosen{font-size:17px;color:var(--ink);margin:10px 0 0;font-weight:600}
+footer{margin-top:44px;border-top:1px solid var(--line);background:var(--bg2);padding:32px 0 48px;color:var(--muted);font-size:15px}
+footer p{max-width:900px;margin:0 0 10px}
+footer strong{color:var(--ink)}
+@media (min-width:720px){
+ .wrap{padding:0 28px}
+ body{font-size:17px}
+ header.hero{padding:76px 0 52px}
+ section{padding:64px 0 20px}
+ .card{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:36px;padding:42px 0;align-items:start}
+ .card.portrait{grid-template-columns:minmax(0,.8fr) minmax(0,1fr)}
+ .card.portrait .media{max-width:none}
+ .media{position:sticky;top:64px}
+ .btn.primary{width:auto}
+ .tut{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+ .two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .strip{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+ .form{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .form .wide{grid-column:1 / -1}
+ table{min-width:0}
+}
+
+.crumbs{font-size:14.5px;color:var(--muted);padding:14px 0 0;display:flex;flex-wrap:wrap;gap:0 8px;align-items:center}
+.crumbs a{display:inline-flex;align-items:center;min-height:44px;color:var(--amber)}
+.tiles{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin:22px 0 6px}
+.tile{display:block;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg2);color:var(--ink);min-width:0}
+.tile:hover{border-color:var(--amber);text-decoration:none}
+.tile .im{aspect-ratio:16/10;background:#05070d;overflow:hidden}
+.tile img{width:100%;height:100%;object-fit:cover;display:block}
+.tile.tall .im{aspect-ratio:16/13}
+.tile .tx{padding:12px 14px 14px}
+.tile .k{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin:0 0 4px}
+.tile h3{font-family:var(--serif);font-size:20px;line-height:1.2;margin:0 0 4px}
+.tile p{margin:0;color:var(--soft);font-size:15px;line-height:1.45}
+.feature{border:1px solid #3d3520;border-radius:14px;background:linear-gradient(180deg,rgba(242,179,61,.10),rgba(242,179,61,.02));padding:20px 18px 18px;margin-top:8px}
+.feature h2{margin-top:0}
+.feature .nums{display:flex;flex-wrap:wrap;gap:10px 26px;margin:14px 0 4px;padding:0;list-style:none;color:var(--muted);font-size:15px}
+.feature .nums b{display:block;font-family:var(--serif);font-size:26px;color:var(--amber);line-height:1.1}
+.back{margin:26px 0 0}
+.vars{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;margin:18px 0 10px}
+.var{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;border-top:1px solid var(--line);padding-top:18px}
+.var>div{min-width:0}
+.var h3{font-family:var(--serif);font-size:22px;margin:0 0 8px}
+.var p.what{margin:0 0 10px;color:var(--soft)}
+@media (min-width:481px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:860px){.var{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:26px}}
+@media (min-width:980px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}.tiles.four{grid-template-columns:repeat(4,minmax(0,1fr))}.feature{padding:28px 28px 24px}}
+
+.pick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+.pick>div{min-width:0}
+label.t{display:block;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.pick select,.pick input[type=text],.pick input[type=number]{width:100%;min-height:46px;background:var(--panel);color:var(--ink);
+border:1px solid var(--line);border-radius:8px;padding:0 12px;font-size:16px;font-family:var(--sans)}
+#xmap{height:340px;border:1px solid var(--line);border-radius:10px;margin-top:14px;background:var(--panel);z-index:1}
+#xlist{max-height:320px;overflow-y:auto;border:1px solid var(--line);border-radius:10px;margin-top:12px;background:var(--bg2)}
+#xlist button{display:flex;gap:8px;justify-content:space-between;align-items:center;width:100%;min-height:46px;padding:6px 12px;
+background:none;border:0;border-bottom:1px solid var(--line);color:var(--ink);font-size:15.5px;text-align:left;cursor:pointer;font-family:var(--sans)}
+#xlist button.on{background:rgba(242,179,61,.16)}
+#xlist button span.m{color:var(--muted);font-size:13.5px;text-align:right}
+#xcount,#xchosen,#xmsg{color:var(--soft);margin:10px 0 0;min-height:1.2em}
+.ticks{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.ticks label{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 12px;border:1px solid var(--line);
+border-radius:8px;background:var(--panel);font-size:15.5px;cursor:pointer}
+.ticks input{width:20px;height:20px;accent-color:var(--amber)}
+h4.s{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:22px 0 0}
+ul.choose{margin:10px 0 0;padding:0 0 0 20px;color:var(--soft)}
+ul.choose li{padding:0 0 4px}
+.open{font-size:18px!important;padding:14px 26px!important;min-height:56px!important}
+nav .links a.here{color:var(--ink)}
+@media (max-width:860px){.pick{grid-template-columns:repeat(2,minmax(0,1fr))}#xmap{height:300px}}
+@media (max-width:420px){.pick{grid-template-columns:minmax(0,1fr)}}
+
+.facts{display:flex;flex-wrap:wrap;gap:10px 26px;margin:6px 0 14px;padding:0;list-style:none;color:var(--muted);font-size:15px}
+.facts b{display:block;font-family:var(--serif);font-size:24px;color:var(--amber);line-height:1.15}
+.gifbox img{width:100%;max-width:520px;border-radius:10px;border:1px solid var(--line);display:block}
+.looks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.look{display:block;position:relative;border:2px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel);cursor:pointer;min-height:44px}
+.look img{width:100%;height:auto;display:block}
+.look span{display:block;padding:8px 10px 10px 38px;font-size:15px;min-height:44px}
+.look input{position:absolute;left:10px;bottom:11px;width:20px;height:20px;accent-color:var(--amber)}
+.look:has(input:checked){border-color:var(--amber)}
+@media (min-width:720px){.looks{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:1100px){.looks{grid-template-columns:repeat(5,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="brand" href="index.html">GIS map tutorials</a>
+<div class="links"><a href="index.html">Home</a><a href="explore-themes.html">World in motion</a><a href="explore-population.html">Population</a><a href="explore-economy.html" class=here>Economy</a><a href="explore-animals.html">Animals</a><a href="explore-polar-vortex.html">Polar vortex</a><a href="explore-sea-ice.html">Sea ice</a><a href="explore-earthquakes.html">Earthquakes</a><a href="https://github.com/shammun/gis-map-tutorials" target="_blank" rel="noopener">GitHub</a></div></div></nav>
+<div class="wrap"><div class="crumbs"><a href="index.html">Gallery</a><span>›</span><a href="explore-themes.html">World in motion</a><span>›</span><a href="explore-economy.html">Economic activity and indicators</a><span>›</span><span>Who has electricity: Africa, 2000 to 2023</span></div></div>
+<main>
+<section style="padding-top:8px"><div class="wrap">
+<article class="card" id="economy-electricity_africa">
+<div class="media">
+<figure><figcaption>The poster (tap for full size)</figcaption><a id="v_plink" href="media/themes/economy_electricity_africa.jpg"><img id="v_poster" class="poster" width="800" height="450" src="media/themes/economy_electricity_africa_800.jpg" alt="Who has electricity: Africa, 2000 to 2023: the poster"></a></figure>
+<figure><figcaption id="v_vcap">The video</figcaption><video id="v_video" controls muted loop playsinline preload="none" poster="media/themes/economy_electricity_africa_800.jpg" width="800" height="450"><source src="media/themes/economy_electricity_africa.mp4" type="video/mp4"></video></figure>
+<figure id="v_giffig" style="display:none"><figcaption>The GIF</figcaption><img id="v_gif" class="poster" width="640" height="360" alt="Who has electricity: Africa, 2000 to 2023: the GIF"></figure>
+<div class="under"><a id="v_l_jpg" href="media/themes/economy_electricity_africa.jpg">Poster, full size (JPG)</a><a id="v_l_mp4" href="media/themes/economy_electricity_africa.mp4">Video (MP4)</a><a id="v_l_gif" href="media/themes/economy_electricity_africa.gif">GIF</a><a id="v_l_json" href="media/themes/economy_electricity_africa.json">Recorded parameters (JSON)</a></div>
+<h4 style="margin-top:14px">Looks: pick one by its picture</h4><p class="what" style="font-size:14.5px;color:var(--muted)">The same map in its own look and in 5 themes. Tap one: the poster changes (and the film and GIF, where that look has one), and so do the command and the Python call below (the only difference is <code>--theme</code>; the command makes the poster, the GIF and the film of that look on your machine).</p><div class="looks" style="grid-template-columns:repeat(2,minmax(0,1fr))"><label class="look"><input type="radio" name="v_look" value="0" checked><img loading="lazy" width="320" height="180" src="media/themes/economy_electricity_africa_800.jpg" alt="This map in the look own look"><span>own look</span></label><label class="look"><input type="radio" name="v_look" value="1"><img loading="lazy" width="320" height="180" src="media/themes/variants/economy_electricity_africa__mono_newspaper_480.jpg" alt="This map in the look mono_newspaper"><span>mono newspaper</span></label><label class="look"><input type="radio" name="v_look" value="2"><img loading="lazy" width="320" height="180" src="media/themes/variants/economy_electricity_africa__paper_atlas_480.jpg" alt="This map in the look paper_atlas"><span>paper atlas</span></label><label class="look"><input type="radio" name="v_look" value="3"><img loading="lazy" width="320" height="180" src="media/themes/variants/economy_electricity_africa__sand_terracotta_480.jpg" alt="This map in the look sand_terracotta"><span>sand terracotta</span></label><label class="look"><input type="radio" name="v_look" value="4"><img loading="lazy" width="320" height="180" src="media/themes/variants/economy_electricity_africa__ocean_deep_480.jpg" alt="This map in the look ocean_deep"><span>ocean deep</span></label><label class="look"><input type="radio" name="v_look" value="5"><img loading="lazy" width="320" height="180" src="media/themes/variants/economy_electricity_africa__night_satellite_480.jpg" alt="This map in the look night_satellite"><span>night satellite</span></label></div><script type="application/json" id="v_data">[{"theme": "", "poster": "media/themes/economy_electricity_africa.jpg", "small": "media/themes/economy_electricity_africa_800.jpg", "video": "media/themes/economy_electricity_africa.mp4", "gif": "media/themes/economy_electricity_africa.gif", "json": "media/themes/economy_electricity_africa.json", "command": "python -m gismaps.themes economy make --preset electricity_africa --outputs poster,gif,video --full", "python": "from gismaps import themes\n\nmade = themes.make('economy', preset='electricity_africa', outputs=('poster', 'gif', 'video'), fast=False)\nprint(made[\"poster\"], made[\"video\"], made[\"gif\"])", "cap": "The video"}, {"theme": "mono_newspaper", "poster": "media/themes/variants/economy_electricity_africa__mono_newspaper.jpg", "small": "media/themes/variants/economy_electricity_africa__mono_newspaper.jpg", "video": "media/themes/variants/economy_electricity_africa__mono_newspaper.mp4", "gif": "media/themes/variants/economy_electricity_africa__mono_newspaper.gif", "json": "media/themes/variants/economy_electricity_africa__mono_newspaper.json", "command": "python -m gismaps.themes economy make --preset electricity_africa --theme mono_newspaper --outputs poster,gif,video --full", "python": "from gismaps import themes\nmade = themes.make(\"economy\", preset=\"electricity_africa\", theme=\"mono_newspaper\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)", "cap": "The video (full size, 1920 \u00d7 1080)"}, {"theme": "paper_atlas", "poster": "media/themes/variants/economy_electricity_africa__paper_atlas.jpg", "small": "media/themes/variants/economy_electricity_africa__paper_atlas.jpg", "video": "media/themes/variants/economy_electricity_africa__paper_atlas.mp4", "gif": "media/themes/variants/economy_electricity_africa__paper_atlas.gif", "json": "media/themes/variants/economy_electricity_africa__paper_atlas.json", "command": "python -m gismaps.themes economy make --preset electricity_africa --theme paper_atlas --outputs poster,gif,video --full", "python": "from gismaps import themes\nmade = themes.make(\"economy\", preset=\"electricity_africa\", theme=\"paper_atlas\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)", "cap": "The video (full size, 1920 \u00d7 1080)"}, {"theme": "sand_terracotta", "poster": "media/themes/variants/economy_electricity_africa__sand_terracotta.jpg", "small": "media/themes/variants/economy_electricity_africa__sand_terracotta.jpg", "video": "", "gif": "", "json": "media/themes/variants/economy_electricity_africa__sand_terracotta.json", "command": "python -m gismaps.themes economy make --preset electricity_africa --theme sand_terracotta --outputs poster,gif,video --full", "python": "from gismaps import themes\nmade = themes.make(\"economy\", preset=\"electricity_africa\", theme=\"sand_terracotta\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)", "cap": "The video (quick size, 960 \u00d7 540; the command below makes it 1920 \u00d7 1080)"}, {"theme": "ocean_deep", "poster": "media/themes/variants/economy_electricity_africa__ocean_deep.jpg", "small": "media/themes/variants/economy_electricity_africa__ocean_deep.jpg", "video": "", "gif": "", "json": "media/themes/variants/economy_electricity_africa__ocean_deep.json", "command": "python -m gismaps.themes economy make --preset electricity_africa --theme ocean_deep --outputs poster,gif,video --full", "python": "from gismaps import themes\nmade = themes.make(\"economy\", preset=\"electricity_africa\", theme=\"ocean_deep\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)", "cap": "The video (quick size, 960 \u00d7 540; the command below makes it 1920 \u00d7 1080)"}, {"theme": "night_satellite", "poster": "media/themes/variants/economy_electricity_africa__night_satellite.jpg", "small": "media/themes/variants/economy_electricity_africa__night_satellite.jpg", "video": "", "gif": "", "json": "media/themes/variants/economy_electricity_africa__night_satellite.json", "command": "python -m gismaps.themes economy make --preset electricity_africa --theme night_satellite --outputs poster,gif,video --full", "python": "from gismaps import themes\nmade = themes.make(\"economy\", preset=\"electricity_africa\", theme=\"night_satellite\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)", "cap": "The video (quick size, 960 \u00d7 540; the command below makes it 1920 \u00d7 1080)"}]</script><script>(function(){
+  var V = JSON.parse(document.getElementById("v_data").textContent), $ = function(i){ return document.getElementById(i); };
+  function show(i){ var d = V[i], v = $("v_video");
+    $("v_poster").src = d.small; $("v_plink").href = d.poster; $("v_l_jpg").href = d.poster; $("v_l_mp4").href = d.video; $("v_l_json").href = d.json;
+    if($("v_l_gif")){ $("v_l_gif").href = d.gif || "#"; $("v_l_gif").style.display = d.gif ? "" : "none"; }
+    v.pause(); v.parentNode.style.display = d.video ? "" : "none"; $("v_l_mp4").style.display = d.video ? "" : "none";
+    if(d.video){ v.poster = d.small; v.querySelector("source").src = d.video; v.load(); } $("v_vcap").textContent = d.cap;
+    $("v_giffig").style.display = (d.theme && d.gif) ? "" : "none"; if(d.theme && d.gif){ $("v_gif").src = d.gif; }
+    $("v_cmd").textContent = d.command; $("v_py").textContent = d.python;
+    $("v_own_only").style.display = $("v_own_only2").style.display = d.theme ? "none" : ""; $("v_theme_only").style.display = d.theme ? "" : "none"; }
+  [].forEach.call(document.querySelectorAll('input[name="v_look"]'), function(x){ x.addEventListener("change", function(){ show(+x.value); }); });
+})();</script>
+</div>
+<div class="text">
+<p class="kicker">World in motion · Economic activity and indicators</p>
+<h3>Who has electricity: Africa, 2000 to 2023</h3>
+<ul class="facts"><li><b>20</b>middle country, 2000</li><li><b>56</b>middle country, 2023</li><li><b>52</b>countries</li></ul>
+<p class="what">Each country has the colour of its class in the World Bank indicator EG.ELC.ACCS.ZS (Access to electricity (% of population)), year by year from 2000 to 2023. The bars are the ten lowest countries of the map with at least one million people; their order glides as they overtake each other.</p><p class="what">The middle country of the map goes from 20 in 2000 to 56 in 2023. In 2023 the lowest is S. Sudan (5), then Burundi (12) and Chad (12). 52 countries have values; 0 missing years between known years were filled along a straight line.</p>
+<p class="note">A country is one colour although the number differs inside it. The night-light series joins two kinds of satellite at 2013/2014.</p>
+<div class="btns"><a class="btn primary" href="https://colab.research.google.com/github/shammun/gis-map-tutorials/blob/main/tutorials/themes/02_economy_colab.ipynb" target="_blank" rel="noopener">Reproduce this: Open in Colab</a>
+<a class="btn" href="https://colab.research.google.com/github/shammun/gis-map-tutorials/blob/main/tutorials/themes/07_world_custom_colab.ipynb" target="_blank" rel="noopener">Make your own: Open in Colab</a>
+<a class="btn" href="explore-economy.html#make">Set up your own here</a> <a class="btn" href="tutorials/02_economy.html">Read the notebook</a></div>
+<h4>Make this one again</h4>
+<p class="what" style="font-size:15px">1 · Install (Python 3.10 or newer; no key, no account):</p>
+<pre>pip install &quot;gismaps[themes] @ git+https://github.com/shammun/gis-map-tutorials&quot;</pre>
+<p class="what" style="font-size:15px;margin-top:10px">2 · One command makes the poster, the GIF and the video of this page:</p>
+<pre id="v_cmd">python -m gismaps.themes economy make --preset electricity_africa --outputs poster,gif,video --full</pre>
+<div id="v_own_only"><p class="what" style="font-size:15px;margin-top:10px">The same as the tutorial script of the repository (from a clone):</p>
+<pre>python tutorials/themes/02_economy.py --preset electricity_africa --outputs poster,gif,video --full --data recorded</pre></div>
+<p class="what" style="font-size:15px;margin-top:10px">In Python:</p>
+<pre id="v_py">from gismaps import themes
+
+made = themes.make(&#x27;economy&#x27;, preset=&#x27;electricity_africa&#x27;, outputs=(&#x27;poster&#x27;, &#x27;gif&#x27;, &#x27;video&#x27;), fast=False)
+print(made[&quot;poster&quot;], made[&quot;video&quot;], made[&quot;gif&quot;])</pre>
+<div id="v_own_only2"><p class="what" style="font-size:15px;margin-top:10px">Or in the Colab notebook: set the form of the Settings cell to these values, then Runtime ▸ Run all.</p>
+<pre>PRESET = &quot;electricity_africa&quot;
+DATA = &quot;recorded&quot;
+MAKE_POSTER = True
+MAKE_GIF = True
+MAKE_VIDEO = True
+FULL_SIZE = True</pre></div>
+<p class="what" id="v_theme_only" style="font-size:15px;margin-top:10px;display:none">In Colab: open the make-your-own notebook (button above), choose this topic and put the name of the look in <code>THEME</code>. A themed map is drawn by the Map Studio of the package from the inputs that ship with it; the numbers on this page are those of the map in its own look, and the record of the themed map is linked under the pictures.</p>
+<p class="what" style="font-size:14.5px;color:var(--muted)">The recorded parameters and the numbers printed on this picture: <a href="media/themes/economy_electricity_africa.json">economy_electricity_africa.json</a>. Without <code>--full</code> the same command makes a quick small version (1280 × 720).</p>
+<p class="what" style="font-size:14.5px;color:var(--muted)">Every picture and frame carries the line “Map created by Shammunul Islam”. When you change the map, put your own name: <code>--author "Your Name"</code> (or <code>AUTHOR</code> in the Colab form); <code>--no-author</code> leaves the line out. The data credits stay.</p>
+<h4>Data and credits</h4><ul class="data"><li><a href="https://data.worldbank.org" target="_blank" rel="noopener">World Bank Open Data: World Development Indicators, read from the Indicators API</a><span class="lic">CC BY 4.0</span></li><li><a href="https://doi.org/10.6084/m9.figshare.9828827" target="_blank" rel="noopener">Harmonised DMSP + VIIRS night lights 1992-2024 (Li, Zhou, Zhao and Zhao 2020), figshare</a><span class="lic">CC BY 4.0; cite Li et al., Scientific Data 7, 168 (2020)</span></li><li><a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth land, coast, borders and places</a><span class="lic">public domain</span></li><li><a href="https://www.geoboundaries.org" target="_blank" rel="noopener">Boundary lines of districts: geoBoundaries gbOpen (drawn on country maps)</a><span class="lic">each layer under its own open licence, named on the frame (most are CC BY 4.0); cite Runfola et al. (2020)</span></li></ul>
+<h4>Steps</h4><ol class="steps"><li>Ask the Indicators API for every country and year of one indicator (one request, no key)</li><li>Match the World Bank&#x27;s ISO codes to the Natural Earth countries; fill a missing year between two known years along a straight line, never beyond</li><li>Rasterise the countries once as an index picture on a lat/lon grid and sample it through the map projection (Equal Earth for the world, Lambert azimuthal for a region)</li><li>Give every country the colour of its class for the year; grey where there is no value</li><li>Rank the countries with at least one million people; draw the ten highest or lowest as bars whose order glides between years</li><li>Add the year, the middle country (median) with its line and playhead, the colour classes and the credits</li><li>Night lights: download one yearly picture per chosen year, keep the country&#x27;s window, draw it as light and add up the lit cells</li></ol>
+<h4>Tools</h4><p class="tools">numpy · pyproj · shapely · cartopy · matplotlib · rasterio (night lights) · ffmpeg</p>
+<details><summary>The full Python code: the tutorial script (tutorials/themes/02_economy.py)</summary><pre><code># %% [markdown]
+# # World in motion 2 · Economic activity: a World Bank indicator as a map and a race, and lights at night
+#
+# **The idea.** A table of countries and years becomes readable when it moves: the map colours each country by its
+# class, year after year, while the ten highest (or lowest) countries race as bars beside it and a line follows the
+# middle country. The same recipe works for **any indicator of the World Bank**, any region and any span of years.
+# A second kind of picture needs no statistics office at all: **the lights of a country at night**, seen from space.
+#
+# **What you get.** A poster (PNG), a GIF and a video (MP4): any of them, ticked in the form.
+#
+# **Data (open, no key, no account).** World Bank Open Data (World Development Indicators), read from the
+# Indicators API in one request (CC BY 4.0). Night lights: the harmonised DMSP + VIIRS series 1992-2024 of Li,
+# Zhou, Zhao and Zhao (2020) on figshare (CC BY 4.0; one 20 to 40 MB file per year, so the night-light map takes a few
+# minutes the first time). Borders: Natural Earth.
+#
+# **Read this before you trust the picture.** A country is one colour although the number differs inside it, and a
+# large country takes a large share of the map whatever its population. Years with no value between two known
+# years are filled along a straight line; nothing is filled before the first or after the last value. The night
+# lights join two kinds of satellite at 2013/2014, on a scale that stops at 63 in city centres.
+#
+# Steps: Settings → 1 the choices → 2 make the map → 3 the numbers → check → download.
+
+# %% [markdown]
+# ## Settings
+# Fill in the form (on Google Colab it is a form with lists and tick boxes; anywhere else, edit the values). The
+# checks at the bottom of the cell **stop** the notebook with a plain message if a setting cannot work.
+#
+# * `PRESET`: a ready-made map. Set it to `none` to use your own choices below it.
+# * `DATA`: `latest` (the default) makes the ready-made map up to the newest data on record when you run it (the
+#   newest month of earthquakes, the newest year of sea ice or of the World Bank table); `recorded` makes it with the
+#   years recorded on the site, for an exact copy of the pictures there. The data version used is printed under the
+#   map and written in the JSON record.
+# * `INDICATOR`: a short name (`gdp_per_person`, `electricity`, `urban`, `life_expectancy`, `internet`, `fertility`),
+#   any World Bank code (for example `SH.DYN.MORT`), or `night_lights`.
+# * `REGION`: `world`, a continent or a region from the list. For `night_lights` it is a country (&quot;Bangladesh&quot;).
+# * `YEARS`: first and last year. `RANK`: the race shows the ten highest (`top`) or lowest (`bottom`).
+# * `MIN_PEOPLE_MILLION`: countries with fewer people are left out of the race and the median (not of the map).
+# * `EVERY` and `VIEW` belong to `night_lights`: the years between pictures, and `glow` or `change`.
+# * `AUTHOR`: the name in the credit line &quot;Map created by ...&quot; on every picture and frame. Put your own name when you
+#   change the map; leave it empty for no line.
+# * `MAKE_POSTER`, `MAKE_GIF`, `MAKE_VIDEO`: the outputs. FAST (the default) draws 1280 × 720 px and a short clip at
+#   12 frames a second: one to three minutes on free Colab. `FULL_SIZE` draws the poster at 3840 × 2160 px and the
+#   video at 1920 × 1080 px, 30 frames a second.
+#
+# The same from a terminal, for any ready-made map:
+# `python tutorials/themes/02_economy.py --preset electricity_africa --outputs poster,gif,video --full` (add `--data recorded` for the years recorded on the site)
+
+# %%
+import os
+import sys
+
+PRESET = &quot;electricity_africa&quot;  #@param [&quot;electricity_africa&quot;, &quot;gdp_world&quot;, &quot;lights_bangladesh&quot;, &quot;none&quot;]
+DATA = &quot;latest&quot;  #@param [&quot;latest&quot;, &quot;recorded&quot;]
+INDICATOR = &quot;electricity&quot;  #@param [&quot;gdp_per_person&quot;, &quot;electricity&quot;, &quot;urban&quot;, &quot;life_expectancy&quot;, &quot;internet&quot;, &quot;fertility&quot;, &quot;night_lights&quot;] {allow-input: true}
+REGION = &quot;africa&quot;  #@param [&quot;world&quot;, &quot;africa&quot;, &quot;europe&quot;, &quot;asia&quot;, &quot;south_asia&quot;, &quot;southeast_asia&quot;, &quot;east_asia&quot;, &quot;middle_east&quot;, &quot;north_america&quot;, &quot;south_america&quot;, &quot;americas&quot;, &quot;oceania&quot;] {allow-input: true}
+YEARS = &quot;2000-latest&quot;  #@param {type:&quot;string&quot;}
+RANK = &quot;bottom&quot;  #@param [&quot;top&quot;, &quot;bottom&quot;]
+MIN_PEOPLE_MILLION = 1  #@param {type:&quot;number&quot;}
+EVERY = 4  #@param {type:&quot;slider&quot;, min:1, max:8, step:1}
+VIEW = &quot;glow&quot;  #@param [&quot;glow&quot;, &quot;change&quot;]
+AUTHOR = &quot;Shammunul Islam&quot;  #@param {type:&quot;string&quot;}
+MAKE_POSTER = True  #@param {type:&quot;boolean&quot;}
+MAKE_GIF = True  #@param {type:&quot;boolean&quot;}
+MAKE_VIDEO = True  #@param {type:&quot;boolean&quot;}
+FULL_SIZE = False  #@param {type:&quot;boolean&quot;}
+OUT_DIR = os.environ.get(&quot;GIS_OUT&quot;, &quot;&quot;)          # output folder; &quot;&quot; = /content/out on Google Colab, ./out anywhere else
+
+from gismaps import nb, themes                   # nb: show(), video(), STOP checks, PASS / FAIL; themes: the maps
+from gismaps.themes import pick                  # the map to tap, and the form set from outside
+
+pick.settings_from_env(globals())                # (--preset NAME --outputs poster,gif,video --full, or GIS_THEME_SETTINGS)
+TOPIC = &quot;economy&quot;
+OUTPUTS = tuple(k for k, on in ((&quot;poster&quot;, MAKE_POSTER), (&quot;gif&quot;, MAKE_GIF), (&quot;video&quot;, MAKE_VIDEO)) if on)
+nb.stop_unless(len(OUTPUTS) &gt; 0, &quot;tick at least one of MAKE_POSTER, MAKE_GIF, MAKE_VIDEO&quot;)
+nb.stop_unless(PRESET == &quot;none&quot; or PRESET in themes.presets(TOPIC),
+               f&quot;PRESET = {PRESET!r}: choose none or one of {&#x27;, &#x27;.join(themes.presets(TOPIC))}&quot;)
+OUT = nb.out_dir(OUT_DIR)
+nb.stop_unless(DATA in (&quot;latest&quot;, &quot;recorded&quot;), f&quot;DATA = {DATA!r}: choose latest or recorded&quot;)
+print(&quot;ready-made map:&quot;, PRESET, &quot;| data:&quot;, DATA, &quot;| outputs:&quot;, &quot;, &quot;.join(OUTPUTS), &quot;|&quot;, &quot;FULL&quot; if FULL_SIZE else &quot;FAST&quot;, &quot;| folder:&quot;, OUT)
+
+# %% [markdown]
+# ## 1 · The choices
+# A ready-made map is a named set of choices; with `PRESET = &quot;none&quot;` the choices are the values of the form.
+# `themes.clean` fills in every choice you did not make and refuses a value that cannot work, before anything is
+# downloaded. `python -m gismaps.themes economy list` prints the same list in a terminal.
+
+# %%
+if PRESET != &quot;none&quot;:
+    CHOICES = dict(themes.presets(TOPIC)[PRESET][&quot;params&quot;])
+    print(&quot;ready-made map:&quot;, themes.presets(TOPIC)[PRESET][&quot;title&quot;])
+else:
+    CHOICES = dict(indicator=INDICATOR, region=REGION, years=YEARS, rank=RANK, min_people=MIN_PEOPLE_MILLION, every=EVERY, view=VIEW)
+try:
+    CHOICES = themes.clean(TOPIC, CHOICES)
+except (ValueError, TypeError) as err:
+    nb.stop_unless(False, str(err))
+CHOICES[&quot;author&quot;] = AUTHOR
+for name, value in CHOICES.items():
+    print(f&quot;  {name:&lt;14} = {value!r}&quot;)
+
+from gismaps.themes import economy
+
+print()
+print(economy.listing())
+
+# %% [markdown]
+# ## 2 · Make the map
+# One call does the work: `themes.make`. It
+
+# 1. asks the Indicators API for every country and year of the indicator (cached in `gismaps_work/themes`);
+# 2. matches the World Bank&#x27;s country codes to the Natural Earth countries and fills single missing years;
+# 3. rasterises the countries once and samples them through the map projection (Equal Earth for the world);
+# 4. gives every country the colour of its class, ranks the countries of the map, and draws the race, the middle
+#    country&#x27;s line and the credits.
+#
+# Next to the pictures it writes a small JSON file with the choices, the command and the numbers printed on the
+# frame, so the same map can be made again later.
+
+# %%
+try:
+    if PRESET != &quot;none&quot;:
+        made = themes.make(TOPIC, preset=PRESET, data=DATA, author=AUTHOR, outputs=OUTPUTS, fast=not FULL_SIZE, out_dir=OUT)
+    else:
+        made = themes.make(TOPIC, outputs=OUTPUTS, fast=not FULL_SIZE, out_dir=OUT, **CHOICES)
+except (ValueError, OSError, ImportError) as err:
+    nb.stop_unless(False, str(err))
+print(&quot;data used:&quot;, made[&quot;facts&quot;].get(&quot;data_version&quot;, &quot;see the JSON record&quot;))     # the exact data version of this map
+if made[&quot;poster&quot;]:
+    nb.show(made[&quot;poster&quot;])
+
+# %%
+if made[&quot;video&quot;]:
+    nb.video(made[&quot;video&quot;])
+if made[&quot;gif&quot;]:
+    pick.show_gif(made[&quot;gif&quot;])
+
+# %% [markdown]
+# ## 3 · What the picture is made of
+# `made[&quot;facts&quot;]` holds the numbers the frames print: the indicator&#x27;s full name as the World Bank gives it, the day
+# the World Bank last updated it, the middle country at the start and at the end, the race of the last year, and how
+# many values were filled between two known years.
+
+# %%
+import json
+
+facts = made[&quot;facts&quot;]
+if &quot;indicator&quot; in facts:
+    print(facts[&quot;indicator&quot;], &quot;=&quot;, facts[&quot;name&quot;], &quot;| World Bank update of&quot;, facts[&quot;world_bank_last_updated&quot;])
+    print(f&quot;{facts[&#x27;region&#x27;]}, {facts[&#x27;years&#x27;][0]} to {facts[&#x27;years&#x27;][1]}: {facts[&#x27;countries_with_values&#x27;]} countries with values, &quot;
+          f&quot;{facts[&#x27;filled_values&#x27;]} values filled between known years&quot;)
+    print(f&quot;the middle country: {facts[&#x27;median_first&#x27;]:,} in {facts[&#x27;years&#x27;][0]}, {facts[&#x27;median_last&#x27;]:,} in {facts[&#x27;years&#x27;][1]}&quot;)
+    print(&quot;the race in the last year:&quot;)
+    for name, value in facts[&quot;race_last_year&quot;]:
+        print(f&quot;  {name:&lt;28} {value:&gt;12,.1f}&quot;)
+else:
+    print(facts[&quot;place&quot;], &quot;| sum of lights, first year = 100:&quot;)
+    for year, value in facts[&quot;sum_of_lights_index&quot;].items():
+        print(f&quot;  {year}: {value:7.1f}   lit land: {facts[&#x27;lit_share&#x27;][year] * 100:4.1f} %&quot;)
+
+# %% [markdown]
+# **The first and the last frame side by side.** `made[&quot;scene&quot;]` is the object that drew the frames:
+# `scene.draw(position, file, scale)` draws any moment again (position 0 is the first step, `scene.steps - 1` the
+# last). Every frame says what is not literal in it, shows the clock twice (the big date and the playhead of the
+# chart) and carries the credits of its data.
+
+# %%
+scene = made[&quot;scene&quot;]
+first = scene.draw(0, OUT / &quot;frame_first.png&quot;, 0.5)
+last = scene.draw(scene.steps - 1, OUT / &quot;frame_last.png&quot;, 0.5)
+nb.strip([first, last])
+print(&quot;made again with:&quot;, json.loads(made[&quot;json&quot;].read_text(encoding=&quot;utf-8&quot;))[&quot;command&quot;])
+
+# %% [markdown]
+# ## Check the outputs
+# The cell checks that every output asked for exists and is what it should be, and prints PASS or FAIL per check.
+
+# %%
+size = (3840, 2160) if FULL_SIZE else (1280, 720)
+checks = [(&quot;the record of the choices exists&quot;, made[&quot;json&quot;].exists()),
+          (&quot;the record names the author of the credit line&quot;, json.loads(made[&quot;json&quot;].read_text(encoding=&quot;utf-8&quot;))[&quot;author&quot;] == (AUTHOR.strip() or None))]
+if &quot;poster&quot; in OUTPUTS:
+    checks.append((f&quot;the poster is {size[0]} x {size[1]} px&quot;, made[&quot;poster&quot;] is not None and nb.image_size(made[&quot;poster&quot;]) == size))
+if &quot;video&quot; in OUTPUTS:
+    checks.append((&quot;the video exists and is not empty&quot;, made[&quot;video&quot;] is not None and made[&quot;video&quot;].stat().st_size &gt; 20_000))
+if &quot;gif&quot; in OUTPUTS:
+    checks.append((&quot;the GIF exists and is not empty&quot;, made[&quot;gif&quot;] is not None and made[&quot;gif&quot;].stat().st_size &gt; 20_000))
+if &quot;indicator&quot; in facts:
+    checks += [(&quot;at least three countries have values&quot;, facts[&quot;countries_with_values&quot;] &gt;= 3),
+               (&quot;the race lists up to ten countries&quot;, 1 &lt;= len(facts[&quot;race_last_year&quot;]) &lt;= 10)]
+else:
+    checks.append((&quot;the first year of the light index is 100&quot;, abs(list(facts[&quot;sum_of_lights_index&quot;].values())[0] - 100) &lt; 0.01))
+nb.verify(checks)
+
+# %% [markdown]
+# ## Download (Google Colab)
+# On Colab this zips the pictures and videos of the output folder and offers them as one download; anywhere else it
+# only says where they are.
+
+# %%
+nb.download(OUT)
+
+# %% [markdown]
+# ## Change it
+# * **Another indicator**: any code from data.worldbank.org works, for example `INDICATOR = &quot;SH.DYN.MORT&quot;` (deaths
+#   of children under five per 1,000 births) with `RANK = &quot;top&quot;`. The colour classes are then chosen from the data.
+# * **The world**: `PRESET = &quot;gdp_world&quot;`, or `REGION = &quot;world&quot;`.
+# * **Lights at night**: `INDICATOR = &quot;night_lights&quot;`, `REGION = &quot;Kenya&quot;`, `YEARS = &quot;1992-2024&quot;`, `EVERY = 4`
+#   (needs `rasterio`, which the Colab setup cell installs). `VIEW = &quot;change&quot;` draws the last year minus the first.
+# * **In Python**: `themes.make(&quot;economy&quot;, indicator=&quot;internet&quot;, region=&quot;asia&quot;, years=&quot;2000-latest&quot;)`.
+# * **Credits to keep**: World Bank Open Data (CC BY 4.0); for the lights Li, Zhou, Zhao and Zhao (2020), CC BY 4.0;
+#   Natural Earth.
+</code></pre></details>
+<details><summary>The full Python code: the module that draws it (gismaps/themes/economy.py)</summary><pre><code>&quot;&quot;&quot;Economic activity: a World Bank indicator by country and year, as an animated map beside a bar-chart race.
+
+Data: World Bank Open Data, World Development Indicators, read from the Indicators API (no key; CC BY 4.0). Any
+indicator code works (``NY.GDP.PCAP.PP.KD``, ``EG.ELC.ACCS.ZS`` ...); six have short names here. The map colours each
+country by its class, the race shows the ten highest (or lowest) countries of the map, and the line shows the middle
+country (the median) with the same clock as the big year.
+
+``indicator=&quot;night_lights&quot;`` draws something else: the lights of a country at night, year by year, from the harmonised
+DMSP + VIIRS night-light series of Li, Zhou, Zhao and Zhao (2020; figshare, CC BY 4.0; no key).
+&quot;&quot;&quot;
+from __future__ import annotations
+
+import json
+
+import numpy as np
+
+from .native_look import col as _nl_col
+
+from . import core as K
+from ..styles import common as C
+
+TITLE = &quot;Economic activity and indicators&quot;
+API = &quot;https://api.worldbank.org/v2/country/all/indicator/{code}?format=json&amp;per_page=20000&amp;date=1960:2030&quot;
+CREDIT = &quot;Indicator: World Bank Open Data, World Development Indicators (CC BY 4.0)&quot;
+#: short name -&gt; code, what it is called on the frame, unit, class edges, number format
+INDICATORS = {
+    &quot;gdp_per_person&quot;: dict(code=&quot;NY.GDP.PCAP.PP.KD&quot;, label=&quot;GDP per person&quot;, unit=&quot;international $ a year (PPP, constant prices)&quot;,
+                           edges=[1000, 2000, 5000, 10000, 20000, 40000, 80000], fmt=&quot;${:,.0f}&quot;, log=True),
+    &quot;electricity&quot;: dict(code=&quot;EG.ELC.ACCS.ZS&quot;, label=&quot;People with electricity&quot;, unit=&quot;% of the population&quot;,
+                        edges=[10, 20, 30, 40, 50, 60, 70, 80, 90, 99], fmt=&quot;{:.0f} %&quot;, log=False),
+    &quot;urban&quot;: dict(code=&quot;SP.URB.TOTL.IN.ZS&quot;, label=&quot;People living in towns and cities&quot;, unit=&quot;% of the population&quot;,
+                  edges=[10, 20, 30, 40, 50, 60, 70, 80, 90], fmt=&quot;{:.0f} %&quot;, log=False),
+    &quot;life_expectancy&quot;: dict(code=&quot;SP.DYN.LE00.IN&quot;, label=&quot;Life expectancy at birth&quot;, unit=&quot;years&quot;,
+                            edges=[45, 50, 55, 60, 65, 70, 75, 80], fmt=&quot;{:.1f} years&quot;, log=False),
+    &quot;internet&quot;: dict(code=&quot;IT.NET.USER.ZS&quot;, label=&quot;People using the Internet&quot;, unit=&quot;% of the population&quot;,
+                     edges=[5, 10, 20, 30, 40, 50, 60, 70, 80, 90], fmt=&quot;{:.0f} %&quot;, log=False),
+    &quot;fertility&quot;: dict(code=&quot;SP.DYN.TFRT.IN&quot;, label=&quot;Births per woman&quot;, unit=&quot;births per woman&quot;,
+                      edges=[1.5, 2.1, 3, 4, 5, 6, 7], fmt=&quot;{:.1f}&quot;, log=False),
+}
+#: a region that is a continent takes its countries from Natural Earth&#x27;s continent, not from the map box
+CONTINENTS = {&quot;africa&quot;: &quot;Africa&quot;, &quot;europe&quot;: &quot;Europe&quot;, &quot;asia&quot;: &quot;Asia&quot;, &quot;north_america&quot;: &quot;North America&quot;, &quot;south_america&quot;: &quot;South America&quot;,
+              &quot;oceania&quot;: &quot;Oceania&quot;}
+PARAMS = {
+    &quot;indicator&quot;: dict(default=&quot;gdp_per_person&quot;, help=&quot;a short name (&quot; + &quot;, &quot;.join(INDICATORS) + &quot;, night_lights) or any World Bank indicator code&quot;,
+                      choices=[*INDICATORS, &quot;night_lights&quot;], free=True),
+    &quot;region&quot;: dict(default=&quot;world&quot;, help=&quot;the map: &quot; + &quot;, &quot;.join(K.REGIONS) + &quot;, or a country (for night_lights)&quot;, choices=list(K.REGIONS), free=True),
+    &quot;point&quot;: dict(default=&quot;&quot;, help=&#x27;night_lights only: a point &quot;lat, lon&quot; instead of a country&#x27;),
+    &quot;span&quot;: dict(default=8.0, help=&quot;night_lights only: height of the map box round a point, in degrees&quot;),
+    &quot;years&quot;: dict(default=&quot;1990-latest&quot;, help=&#x27;first and last year; &quot;1990-latest&quot; ends at the newest year with values (found when the map is made)&#x27;),
+    &quot;rank&quot;: dict(default=&quot;top&quot;, help=&quot;the race shows the ten highest (top) or lowest (bottom) countries&quot;, choices=[&quot;top&quot;, &quot;bottom&quot;]),
+    &quot;min_people&quot;: dict(default=1.0, help=&quot;leave countries with fewer people than this (millions) out of the race and the median&quot;),
+    &quot;every&quot;: dict(default=4, help=&quot;night_lights only: years between the pictures&quot;),
+    &quot;view&quot;: dict(default=&quot;glow&quot;, help=&quot;night_lights only: glow (the lights of each year) or change (last year minus first)&quot;, choices=[&quot;glow&quot;, &quot;change&quot;]),
+    &quot;boundaries&quot;: dict(default=&quot;default&quot;, help=&quot;boundary lines: default (country borders; districts on a night-lights country map), none, country, admin1, admin2&quot;),
+}
+PRESETS = {
+    &quot;gdp_world&quot;: dict(title=&quot;GDP per person, country by country, 1990 to 2023&quot;,
+                      blurb=&quot;Income per person in comparable dollars: the map brightens from East Asia to Eastern Europe while the race reorders.&quot;,
+                      params=dict(indicator=&quot;gdp_per_person&quot;, region=&quot;world&quot;, years=&quot;1990-2023&quot;)),
+    &quot;electricity_africa&quot;: dict(title=&quot;Who has electricity: Africa, 2000 to 2023&quot;,
+                               blurb=&quot;Share of people with electricity at home, with the ten countries where it is rarest.&quot;,
+                               params=dict(indicator=&quot;electricity&quot;, region=&quot;africa&quot;, years=&quot;2000-2023&quot;, rank=&quot;bottom&quot;)),
+    &quot;lights_bangladesh&quot;: dict(title=&quot;Bangladesh at night, 1992 to 2024&quot;,
+                              blurb=&quot;Lights seen from space, every four years: the glow spreads from Dhaka and Chattogram along the roads.&quot;,
+                              params=dict(indicator=&quot;night_lights&quot;, region=&quot;Bangladesh&quot;, years=&quot;1992-2024&quot;, every=4)),
+}
+
+
+def listing() -&gt; str:
+    rows = [f&quot;  {k:&lt;16} {v[&#x27;code&#x27;]:&lt;18} {v[&#x27;label&#x27;]} ({v[&#x27;unit&#x27;]})&quot; for k, v in INDICATORS.items()]
+    return &quot;Indicators with a short name:\n&quot; + &quot;\n&quot;.join(rows) + &quot;\n  night_lights     harmonised DMSP + VIIRS night lights, 1992 to 2024 (needs rasterio)\nAny other World Bank code works too.&quot;
+
+
+# ------------------------------------------------------------------------------------------------------------- the data
+def indicator(code: str, log=print) -&gt; dict:
+    &quot;&quot;&quot;One indicator from the World Bank API: dict(name, years, iso3 -&gt; values per year (NaN = no value), updated).&quot;&quot;&quot;
+    name = f&quot;worldbank/{K.month_key()}/{code}.json&quot;         # (read again every month: &quot;latest&quot; never uses an older copy)
+    doc = K.fetch_json(API.format(code=code), name, 6, f&quot;World Bank indicator {code}&quot;, log)
+    if not isinstance(doc, list) or len(doc) &lt; 2 or not doc[1]:
+        (K.work() / name).unlink(missing_ok=True)
+        raise ValueError(f&quot;the World Bank has no indicator with the code {code!r}&quot;)
+    rows = doc[1]
+    years = sorted({int(r[&quot;date&quot;]) for r in rows if str(r[&quot;date&quot;]).isdigit()})
+    table: dict[str, np.ndarray] = {}
+    for r in rows:
+        iso = r.get(&quot;countryiso3code&quot;) or &quot;&quot;
+        if not iso or r[&quot;value&quot;] is None or not str(r[&quot;date&quot;]).isdigit():
+            continue
+        table.setdefault(iso, np.full(len(years), np.nan))[years.index(int(r[&quot;date&quot;]))] = float(r[&quot;value&quot;])
+    return dict(name=rows[0][&quot;indicator&quot;][&quot;value&quot;], years=np.array(years), table=table, updated=doc[0].get(&quot;lastupdated&quot;, &quot;&quot;))
+
+
+def fill_gaps(v: np.ndarray) -&gt; np.ndarray:
+    &quot;&quot;&quot;Fill the years without a value between two years with one (straight line); nothing before the first or after
+    the last value.&quot;&quot;&quot;
+    ok = np.isfinite(v)
+    if ok.sum() &lt; 2:
+        return v
+    idx = np.arange(len(v))
+    out = np.interp(idx, idx[ok], v[ok])
+    out[: idx[ok][0]] = np.nan
+    out[idx[ok][-1] + 1:] = np.nan
+    return out
+
+
+def index_raster(box, res: float) -&gt; tuple[np.ndarray, np.ndarray, np.ndarray, list[dict]]:
+    &quot;&quot;&quot;Which country every cell of a lat/lon raster belongs to (-1 = none): (index (ny, nx), lats, lons, countries).
+    A lat/lon raster can be sampled through any projection without cutting polygons at its seams.&quot;&quot;&quot;
+    import matplotlib.pyplot as plt
+    from matplotlib.patches import PathPatch
+    from matplotlib.path import Path as MPath
+
+    west, east, south, north = box
+    world = east - west &gt; 200
+    if world:
+        west, east, south, north = -180.0, 180.0, -90.0, 90.0
+    else:
+        west, east, south, north = west - 6, east + 6, max(south - 6, -90), min(north + 6, 90)
+    w, h = int(round((east - west) / res)), int(round((north - south) / res))
+    fig = plt.figure(figsize=(w / 100, h / 100), dpi=100)
+    ax = fig.add_axes([0, 0, 1, 1])
+    ax.set_xlim(west, east)
+    ax.set_ylim(south, north)
+    ax.axis(&quot;off&quot;)
+    fig.patch.set_facecolor(&quot;black&quot;)
+    cs = K.countries(&quot;50m&quot;)
+    for k, c in enumerate(cs):
+        code = k + 1
+        colour = ((code % 256) / 255.0, (code // 256) / 255.0, 1.0)
+        for poly in getattr(c[&quot;geom&quot;], &quot;geoms&quot;, [c[&quot;geom&quot;]]):
+            if poly.bounds[2] &lt; west or poly.bounds[0] &gt; east or poly.bounds[3] &lt; south or poly.bounds[1] &gt; north:
+                continue
+            verts, codes = [], []
+            for ring in [poly.exterior, *poly.interiors]:
+                xy = np.asarray(ring.coords)[:, :2]
+                verts.append(xy)
+                codes += [MPath.MOVETO] + [MPath.LINETO] * (len(xy) - 2) + [MPath.CLOSEPOLY]
+            ax.add_patch(PathPatch(MPath(np.concatenate(verts), codes), fc=colour, ec=&quot;none&quot;, antialiased=False))
+    fig.canvas.draw()
+    a = np.asarray(fig.canvas.buffer_rgba()).astype(np.int32)
+    plt.close(fig)
+    idx = np.where(a[..., 2] &gt; 127, a[..., 0] + 256 * a[..., 1] - 1, -1)
+    lats = north - (np.arange(h) + 0.5) * res
+    lons = west + (np.arange(w) + 0.5) * res
+    return idx, lats, lons, cs
+
+
+# ------------------------------------------------------------------------------------------------------------ the scene
+class Indicator(K.Scene):
+    topic = &quot;economy&quot;
+
+    def __init__(self, indicator=&quot;gdp_per_person&quot;, region=&quot;world&quot;, years=&quot;1990-latest&quot;, rank=&quot;top&quot;, min_people=1.0, boundaries=&quot;default&quot;,
+                 log=print, **_unused):
+        self.log, self.boundaries, self.rank, self.min_people = log, boundaries, rank, float(min_people)
+        key = str(indicator).strip()
+        self.spec = dict(INDICATORS.get(key.lower(), {}))
+        code = self.spec.get(&quot;code&quot;, key.upper())
+        data = globals()[&quot;indicator&quot;](code, log)
+        self.code, self.wb_name, self.updated = code, data[&quot;name&quot;], data[&quot;updated&quot;]
+        self.place = K.resolve_place(None, None, 20, region)
+        have = [int(y) for y in data[&quot;years&quot;] if any(np.isfinite(v[list(data[&quot;years&quot;]).index(y)]) for v in data[&quot;table&quot;].values())]
+        y0, y1 = K.parse_years(years, 1960, 2030)
+        y0, y1 = max(y0, min(have)), min(y1, max(have))
+        if y1 - y0 &lt; 1:
+            raise ValueError(f&quot;{code} has values for {min(have)} to {max(have)}; years = {years!r} leaves fewer than two&quot;)
+        sel = (data[&quot;years&quot;] &gt;= y0) &amp; (data[&quot;years&quot;] &lt;= y1)
+        self.years = [int(y) for y in data[&quot;years&quot;][sel]]
+        self.steps = len(self.years)
+        west, east, south, north = self.place[&quot;box&quot;]
+        import shapely
+
+        frame = shapely.box(west, south, east, north)
+        self.countries = K.countries(&quot;50m&quot;)
+        self.values = np.full((len(self.countries), self.steps), np.nan)
+        self.filled = np.zeros_like(self.values, bool)
+        self.in_view = np.zeros(len(self.countries), bool)
+        for k, c in enumerate(self.countries):
+            v = None
+            for code3 in (c[&quot;iso_a3&quot;], c[&quot;wb&quot;], c[&quot;iso&quot;]):
+                if code3 in data[&quot;table&quot;]:
+                    v = data[&quot;table&quot;][code3]
+                    break
+            main = max(getattr(c[&quot;geom&quot;], &quot;geoms&quot;, [c[&quot;geom&quot;]]), key=lambda p: p.area)
+            cont = CONTINENTS.get(self.place[&quot;key&quot;])
+            self.in_view[k] = (self.place[&quot;kind&quot;] == &quot;world&quot; or (c[&quot;continent&quot;] == cont if cont else frame.contains(main.representative_point())))
+            if v is None:
+                continue
+            raw = v[sel]
+            full = fill_gaps(v)[sel]
+            self.values[k], self.filled[k] = full, np.isfinite(full) &amp; ~np.isfinite(raw)
+        self.big = np.array([c[&quot;pop&quot;] &gt;= float(min_people) * 1e6 for c in self.countries])
+        self.pool = self.in_view &amp; self.big &amp; (np.isfinite(self.values).sum(axis=1) &gt;= max(2, self.steps // 2))
+        if self.pool.sum() &lt; 3:
+            raise ValueError(f&quot;{code}: fewer than three countries of {self.place[&#x27;name&#x27;]} have values in {y0}-{y1}&quot;)
+        self.median = np.nanmedian(self.values[self.pool], axis=0)
+        if not self.spec:                                        # an indicator without a short name: classes from the data
+            allv = self.values[self.in_view]
+            lo, hi = np.nanpercentile(allv, [4, 96])
+            is_log = bool(lo &gt; 0 and hi / lo &gt; 40)
+            edges = np.geomspace(lo, hi, 7) if is_log else np.linspace(lo, hi, 8)[1:-1]
+            mag = 10 ** np.floor(np.log10(np.abs(edges))) / 2
+            self.spec = dict(code=code, label=self.wb_name.split(&quot;(&quot;)[0].strip(), unit=self.wb_name, log=is_log, fmt=&quot;{:,.3g}&quot;,
+                             edges=sorted({float(np.round(e / m) * m) for e, m in zip(edges, mag)}))
+        self.edges = np.array(self.spec[&quot;edges&quot;], float)
+        self.poster_pos = float(self.steps - 1)
+        low = self.rank == &quot;bottom&quot;
+        self.title = f&quot;{self.spec[&#x27;label&#x27;]}: {self.place[&#x27;name&#x27;].replace(&#x27;The &#x27;, &#x27;the &#x27;)}, {self.years[0]} to {self.years[-1]}&quot;
+        self.subtitle = f&quot;World Bank indicator {code}: {self.wb_name}. One colour class per country and year.&quot;
+        self.stem = f&quot;economy_{K.slug(key)}_{self.place[&#x27;key&#x27;]}&quot;
+        self._static = {}
+        last = self.values[:, -1]
+        order = [k for k in np.argsort(last) if self.pool[k] and np.isfinite(last[k])]
+        order = order if low else order[::-1]
+        self.facts = dict(indicator=code, name=self.wb_name, years=[self.years[0], self.years[-1]], region=self.place[&quot;name&quot;],
+                          countries_with_values=int((self.in_view &amp; np.isfinite(self.values).any(axis=1)).sum()),
+                          median_first=round(float(self.median[0]), 2), median_last=round(float(self.median[-1]), 2),
+                          race_last_year=[(self.countries[k][&quot;short&quot;], round(float(last[k]), 2)) for k in order[:10]],
+                          world_bank_last_updated=self.updated, newest_year_with_values=int(max(have)),
+                          data_version=f&quot;World Bank API {code}, last updated {self.updated}; newest year with values {max(have)}&quot;, filled_values=int(self.filled[self.in_view].sum()))
+        self.credits = [CREDIT, &quot;Borders: Natural Earth (public domain)&quot;]
+
+    def timeline(self, fast, fps):
+        per = (0.42 if self.steps &gt; 25 else 0.6) if not fast else 0.25
+        return K.steps_timeline(self.steps, fps, per * 0.75, per * 0.25, 1.2 if fast else 3.0)
+
+    def cmap(self):
+        from matplotlib import colormaps
+        from matplotlib.colors import ListedColormap
+
+        n = len(self.edges) + 1
+        base = colormaps[&quot;viridis&quot;]
+        return ListedColormap([base(0.06 + 0.94 * k / (n - 1)) for k in range(n)])
+
+    def static(self, scale: float) -&gt; dict:
+        key = round(scale, 3)
+        if key in self._static:
+            return self._static[key]
+        w, h = int(round(K.MAP[2] * scale)), int(round(K.MAP[3] * scale))
+        box = self.place[&quot;box&quot;]
+        world = self.place[&quot;kind&quot;] == &quot;world&quot;
+        g = K.fit_grid(box, w, h, proj=&quot;+proj=eqearth +lon_0=11&quot; if world else None)
+        span = box[1] - box[0]
+        res = 0.1 if world else float(np.clip(span / (w * 1.6), 0.02, 0.1))
+        idx, lats, lons, _cs = index_raster(box, res)
+        pix = g.sample(idx.astype(np.float32), lats, lons, order=0, wrap=world)
+        valid = np.isfinite(pix)
+        pix = np.where(valid, pix, -1).astype(np.int32)
+        lines, credits = K.boundary_layer(g, self.place, &quot;country&quot; if self.boundaries in (&quot;default&quot;, &quot;&quot;, None) else self.boundaries, k=scale, log=self.log)
+        ground = np.broadcast_to(C.rgb(C.PANEL), (h, w, 3)).copy()
+        ground[~valid] = C.rgb(C.BG)
+        st = dict(grid=g, pix=pix, lines=lines, ground=ground)
+        self._static[key] = st
+        return st
+
+    def at(self, pos: float) -&gt; np.ndarray:
+        &quot;&quot;&quot;The value of every country at a position between two years (NaN where either year has none).&quot;&quot;&quot;
+        i = int(np.clip(np.floor(pos), 0, self.steps - 1))
+        t = float(pos - i)
+        if t &lt; 1e-6 or i + 1 &gt;= self.steps:
+            return self.values[:, i]
+        return self.values[:, i] * (1 - t) + self.values[:, i + 1] * t
+
+    def draw(self, pos: float, path, scale: float = 1.0):
+        from matplotlib.patches import Rectangle
+
+        st = self.static(scale)
+        v = self.at(pos)
+        cmap = self.cmap()
+        cls = np.digitize(v, self.edges)                              # the class of every country
+        table = np.concatenate([cmap(np.clip(cls, 0, len(self.edges)))[:, :3], [[0, 0, 0]]]).astype(np.float32)
+        table[:-1][~np.isfinite(v)] = C.rgb(_nl_col(&quot;#2b3350&quot;))                 # no value: grey-blue
+        table[-1] = np.nan
+        img = table[st[&quot;pix&quot;]]
+        img = np.where(np.isfinite(img), img, st[&quot;ground&quot;])
+        if self.place[&quot;kind&quot;] != &quot;world&quot;:                             # countries outside the region: dimmed
+            out_tab = np.concatenate([~self.in_view, [False]])[st[&quot;pix&quot;]]
+            img = np.where(out_tab[..., None], C.rgb(C.LAND), img)
+        img = K.put(img, st[&quot;lines&quot;])
+        fig, ax = C.canvas(K.W, K.H, scale=scale)
+        K.header(ax, self.title, self.subtitle)
+        C.show(ax, img, K.MAP[0], K.MAP[1], K.MAP[2], K.MAP[3])
+        K.map_frame(ax)
+        year = float(np.interp(pos, np.arange(self.steps), self.years))
+        fmt = self.spec[&quot;fmt&quot;]
+        y = K.clock(ax, f&quot;{year:.0f}&quot;)
+        med = float(np.interp(pos, np.arange(self.steps), self.median))
+        y = K.counter(ax, fmt.format(med), f&quot;the middle country of the map: half of the {int(self.pool.sum())} countries with at least &quot;
+                      f&quot;{self.big_text()} are above it&quot;, y + 4)
+        # ---- the race: ten bars whose order glides from year to year
+        x, w = K.SIDE[0], K.SIDE[2]
+        low = self.rank == &quot;bottom&quot;
+        C.text(ax, x, y + 22, (&quot;The ten lowest&quot; if low else &quot;The ten highest&quot;) + f&quot; ({self.spec[&#x27;unit&#x27;]})&quot;, 18, colour=C.MUTED)
+        i = int(np.clip(np.floor(pos), 0, self.steps - 1))
+        t = float(pos - i)
+
+        def ranks(col):
+            val = np.where(self.pool &amp; np.isfinite(col), col, np.nan)
+            order = np.argsort(np.where(np.isfinite(val), val if low else -val, np.inf), kind=&quot;stable&quot;)
+            r = np.full(len(val), 99.0)
+            r[order] = np.arange(len(val))
+            r[~np.isfinite(val)] = 99.0
+            return r
+        r0, r1 = ranks(self.values[:, i]), ranks(self.values[:, min(i + 1, self.steps - 1)])
+        r = r0 * (1 - K.smoothstep(t)) + r1 * K.smoothstep(t)
+        y0, row = y + 38, 29.0
+        scale_max = float(np.nanmax(np.where(self.pool[:, None], self.values, np.nan))) if not low else float(np.nanmax(self.edges)) * 1.02
+        if low:
+            scale_max = max(scale_max, float(np.nanmax(v[self.pool &amp; (r &lt; 10)])) * 1.05)
+        for k in np.where(r &lt; 10.0)[0]:
+            if not np.isfinite(v[k]):
+                continue
+            a = float(np.clip(10.0 - r[k], 0, 1))
+            yy = y0 + r[k] * row
+            bw = max(2.0, (w - 290) * float(np.clip(v[k] / scale_max, 0, 1)))
+            colour = cmap(int(np.clip(cls[k], 0, len(self.edges))))[:3]
+            ax.add_patch(Rectangle((x + 200, yy + 4), bw, row - 8, fc=colour, ec=&quot;none&quot;, alpha=a, zorder=6))
+            name = self.countries[k][&quot;short&quot;]
+            C.text(ax, x + 192, yy + row * 0.70, name if len(name) &lt;= 22 else name[:21] + &quot;.&quot;, 16, colour=C.INK, ha=&quot;right&quot;, alpha=a)
+            C.text(ax, x + 206 + bw, yy + row * 0.70, fmt.format(v[k]), 15, colour=C.INK, alpha=a)
+        yl = y0 + 10 * row + 44
+        K.line_chart(ax, yl, 84, np.arange(self.steps), self.median, pos, &quot;The middle country, year by year&quot;, zero=False,
+                     xticks=[(j, str(yy_)) for j, yy_ in enumerate(self.years) if j in (0, self.steps - 1) or (yy_ % 10 == 0 and 2 &lt; j &lt; self.steps - 3)])
+        yb = yl + 84 + 62
+        n = len(self.edges) + 1
+        K.colourbar(ax, yb, cmap, 0, n, [], f&quot;{self.spec[&#x27;label&#x27;]} ({self.spec[&#x27;unit&#x27;]}); grey = no value&quot;)
+        from .population import _relabel
+
+        short = (lambda e: f&quot;{e / 1000:g}k&quot; if e &gt;= 1000 else f&quot;{e:g}&quot;)
+        _relabel(ax, yb, [short(e) for e in self.edges], [(k + 1) / n for k in range(len(self.edges))])
+        K.notes(ax, [(&quot;note&quot;, &quot;Not literal: a country is one colour, though the number differs inside it. Years with no value between two &quot;
+                      &quot;known years are filled along a straight line; the glide between years is a blend.&quot;),
+                     (&quot;data&quot;, &quot;; &quot;.join(self.credits) + f&quot;. Read from the API; last updated {self.updated}.&quot;)], size=15)
+        return K.finish(fig, ax, path, self.author)
+
+    def big_text(self) -&gt; str:
+        return f&quot;{self.min_people:g} million people&quot; if self.min_people &gt; 0 else &quot;any number of people&quot;
+
+
+def build(log=print, **params):
+    if str(params.get(&quot;indicator&quot;, &quot;&quot;)).strip().lower() in (&quot;night_lights&quot;, &quot;lights&quot;, &quot;nightlights&quot;):
+        from .lights import Lights
+
+        return Lights(log=log, **params)
+    p = dict(params)
+    for k in (&quot;point&quot;, &quot;span&quot;, &quot;every&quot;, &quot;view&quot;):
+        p.pop(k, None)
+    return Indicator(log=log, **p)
+</code></pre></details>
+<p class="what" style="font-size:14.5px;color:var(--muted);margin-top:12px">The shared pieces (frame, charts, the frame workers, the JSON record) are in <a href="https://github.com/shammun/gis-map-tutorials/blob/main/gismaps/themes/core.py" target="_blank" rel="noopener">gismaps/themes/core.py</a>.</p>
+</div>
+</article>
+</div></section>
+<div class="wrap"><div class="btns back"><a class="btn" href="explore-economy.html">← Economic activity and indicators</a><a class="btn" href="explore-themes.html">World in motion</a></div></div>
+</main>
+<footer id="about"><div class="wrap">
+<p><strong>Maps and code by Shammunul Islam.</strong> All maps, videos and code on this site are my own work on open data.</p>
+<p>Code: MIT licence. Data: each source keeps its own licence (listed on every page). Maps and videos may be reused with the credit lines they carry.</p>
+<p><a href="index.html" style="display:inline-flex;align-items:center;min-height:44px;margin-right:18px">← Back to the gallery</a><a href="https://github.com/shammun/gis-map-tutorials" style="display:inline-flex;align-items:center;min-height:44px">github.com/shammun/gis-map-tutorials</a></p>
+</div></footer>
+</body>
+</html>

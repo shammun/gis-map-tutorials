@@ -1,0 +1,36 @@
+{
+ "topic": "vortex",
+ "preset": "ssw_2021",
+ "theme": "ocean_deep",
+ "command": "python -m gismaps.themes vortex make --preset ssw_2021 --theme ocean_deep --outputs poster,gif,video --full",
+ "python": "from gismaps import themes\nmade = themes.make(\"vortex\", preset=\"ssw_2021\", theme=\"ocean_deep\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+ "poster_px": [
+  3840,
+  2160
+ ],
+ "film": "quick size (960 x 540); the command with --full makes it 1920 x 1080",
+ "drawn_by": "the Map Studio (gismaps.look)",
+ "files": {
+  "poster": "vortex_ssw_2021__ocean_deep.jpg"
+ },
+ "studio": {
+  "explorer": "vortex",
+  "theme": "ocean_deep",
+  "background": "gradient",
+  "palette": "mako",
+  "chart": "horizon",
+  "icon": "none",
+  "orientation": "landscape",
+  "title": "The polar vortex, winter 2020/21",
+  "subtitle": "Temperature and height of the 10 hPa level, every day from 1 November to 31 March. On 5 Jan 2021 the wind around 60°N turned from westerly to easterly: a sudden stratospheric warming.",
+  "credits": [
+   "10 hPa fields: ERA5 reanalysis, Copernicus Climate Change Service / ECMWF (contains modified Copernicus Climate Change Service information), via WeatherBench 2",
+   "Land, coast and borders: Natural Earth (public domain)"
+  ],
+  "winter": 2020,
+  "made": "2026-11-25",
+  "package": "gismaps 0.1.0",
+  "command": "python -m gismaps.studio make --explorer vortex --winter 2020 --theme ocean_deep --chart horizon --icon auto --outputs poster --full",
+  "python": "from gismaps import studio\n\nmade = studio.studio(\n    explorer=\"vortex\",\n    winter=2020,\n    theme=\"ocean_deep\",\n    chart=\"horizon\",\n    icon=\"auto\",\n    outputs=(\"poster\",),\n    fast=False,\n)\nprint(made[\"poster\"] or made[\"video\"] or made[\"gif\"])"
+ }
+}

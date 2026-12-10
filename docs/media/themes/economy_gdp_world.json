@@ -1,0 +1,95 @@
+{
+ "topic": "economy",
+ "preset": "gdp_world",
+ "parameters": {
+  "indicator": "gdp_per_person",
+  "region": "world",
+  "point": "",
+  "span": 8.0,
+  "years": "1990-2023",
+  "rank": "top",
+  "min_people": 1.0,
+  "every": 4,
+  "view": "glow",
+  "boundaries": "default",
+  "author": "Shammunul Islam"
+ },
+ "outputs": [
+  "poster",
+  "gif",
+  "video"
+ ],
+ "full_size": true,
+ "install": "pip install \"gismaps[themes] @ git+https://github.com/shammun/gis-map-tutorials\"",
+ "command": "python -m gismaps.themes economy make --preset gdp_world --outputs poster,gif,video --full",
+ "python": "from gismaps import themes\n\nmade = themes.make('economy', preset='gdp_world', outputs=('poster', 'gif', 'video'), fast=False)\nprint(made[\"poster\"], made[\"video\"], made[\"gif\"])",
+ "gismaps_version": "0.1.0",
+ "title": "GDP per person: the world, 1990 to 2023",
+ "author": "Shammunul Islam",
+ "credit_line": "Map created by Shammunul Islam",
+ "facts": {
+  "indicator": "NY.GDP.PCAP.PP.KD",
+  "name": "GDP per capita, PPP (constant 2021 international $)",
+  "years": [
+   1990,
+   2023
+  ],
+  "region": "The world",
+  "countries_with_values": 200,
+  "median_first": 8791.28,
+  "median_last": 15980.57,
+  "race_last_year": [
+   [
+    "Singapore",
+    130296.84
+   ],
+   [
+    "Ireland",
+    117659.73
+   ],
+   [
+    "Qatar",
+    116159.14
+   ],
+   [
+    "Norway",
+    94364.96
+   ],
+   [
+    "Switzerland",
+    85383.36
+   ],
+   [
+    "United States of America",
+    74351.67
+   ],
+   [
+    "United Arab Emirates",
+    70239.83
+   ],
+   [
+    "Netherlands",
+    70198.95
+   ],
+   [
+    "Denmark",
+    68993.9
+   ],
+   [
+    "Austria",
+    64536.21
+   ]
+  ],
+  "world_bank_last_updated": "2026-11-11",
+  "filled_values": 0
+ },
+ "credits": [
+  "Indicator: World Bank Open Data, World Development Indicators (CC BY 4.0)",
+  "Borders: Natural Earth (public domain)"
+ ],
+ "files": {
+  "poster": "economy_gdp_world.png",
+  "video": "economy_gdp_world.mp4",
+  "gif": "economy_gdp_world.gif"
+ }
+}

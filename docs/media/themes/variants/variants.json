@@ -1,0 +1,941 @@
+{
+ "variants": {
+  "population_bangladesh": [
+   {
+    "theme": "paper_atlas",
+    "title": "Paper atlas",
+    "poster": "media/themes/variants/population_bangladesh__paper_atlas.jpg",
+    "gif": "media/themes/variants/population_bangladesh__paper_atlas.gif",
+    "video": "media/themes/variants/population_bangladesh__paper_atlas.mp4",
+    "command": "python -m gismaps.themes population make --preset bangladesh --theme paper_atlas --outputs poster,gif,video --full",
+    "python": "from gismaps import themes\nmade = themes.make(\"population\", preset=\"bangladesh\", theme=\"paper_atlas\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+    "film": "full size, 1920 x 1080"
+   },
+   {
+    "theme": "risograph",
+    "title": "Risograph",
+    "poster": "media/themes/variants/population_bangladesh__risograph.jpg",
+    "gif": "media/themes/variants/population_bangladesh__risograph.gif",
+    "video": "media/themes/variants/population_bangladesh__risograph.mp4",
+    "command": "python -m gismaps.themes population make --preset bangladesh --theme risograph --outputs poster,gif,video --full",
+    "python": "from gismaps import themes\nmade = themes.make(\"population\", preset=\"bangladesh\", theme=\"risograph\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+    "film": "full size, 1920 x 1080"
+   },
+   {
+    "theme": "sand_terracotta",
+    "title": "Sand & terracotta",
+    "poster": "media/themes/variants/population_bangladesh__sand_terracotta.jpg",
+    "gif": "",
+    "video": "",
+    "command": "python -m gismaps.themes population make --preset bangladesh --theme sand_terracotta --outputs poster,gif,video --full",
+    "python": "from gismaps import themes\nmade = themes.make(\"population\", preset=\"bangladesh\", theme=\"sand_terracotta\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+    "film": "quick size (960 x 540); the command with --full makes it 1920 x 1080"
+   },
+   {
+    "theme": "ocean_deep",
+    "title": "Ocean deep",
+    "poster": "media/themes/variants/population_bangladesh__ocean_deep.jpg",
+    "gif": "",
+    "video": "",
+    "command": "python -m gismaps.themes population make --preset bangladesh --theme ocean_deep --outputs poster,gif,video --full",
+    "python": "from gismaps import themes\nmade = themes.make(\"population\", preset=\"bangladesh\", theme=\"ocean_deep\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+    "film": "quick size (960 x 540); the command with --full makes it 1920 x 1080"
+   },
+   {
+    "theme": "night_satellite",
+    "title": "Night satellite",
+    "poster": "media/themes/variants/population_bangladesh__night_satellite.jpg",
+    "gif": "",
+    "video": "",
+    "command": "python -m gismaps.themes population make --preset bangladesh --theme night_satellite --outputs poster,gif,video --full",
+    "python": "from gismaps import themes\nmade = themes.make(\"population\", preset=\"bangladesh\", theme=\"night_satellite\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+    "film": "quick size (960 x 540); the command with --full makes it 1920 x 1080"
+   }
+  ],
+  "population_nigeria": [
+   {
+    "theme": "sand_terracotta",
+    "title": "Sand & terracotta",
+    "poster": "media/themes/variants/population_nigeria__sand_terracotta.jpg",
+    "gif": "",
+    "video": "",
+    "command": "python -m gismaps.themes population make --preset nigeria --theme sand_terracotta --outputs poster,gif,video --full",
+    "python": "from gismaps import themes\nmade = themes.make(\"population\", preset=\"nigeria\", theme=\"sand_terracotta\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+    "film": "quick size (960 x 540); the command with --full makes it 1920 x 1080"
+   },
+   {
+    "theme": "pastel_morning",
+    "title": "Pastel morning",
+    "poster": "media/themes/variants/population_nigeria__pastel_morning.jpg",
+    "gif": "",
+    "video": "",
+    "command": "python -m gismaps.themes population make --preset nigeria --theme pastel_morning --outputs poster,gif,video --full",
+    "python": "from gismaps import themes\nmade = themes.make(\"population\", preset=\"nigeria\", theme=\"pastel_morning\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+    "film": "quick size (960 x 540); the command with --full makes it 1920 x 1080"
+   },
+   {
+    "theme": "blueprint",
+    "title": "Blueprint",
+    "poster": "media/themes/variants/population_nigeria__blueprint.jpg",
+    "gif": "",
+    "video": "",
+    "command": "python -m gismaps.themes population make --preset nigeria --theme blueprint --outputs poster,gif,video --full",
+    "python": "from gismaps import themes\nmade = themes.make(\"population\", preset=\"nigeria\", theme=\"blueprint\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+    "film": "quick size (960 x 540); the command with --full makes it 1920 x 1080"
+   },
+   {
+    "theme": "ocean_deep",
+    "title": "Ocean deep",
+    "poster": "media/themes/variants/population_nigeria__ocean_deep.jpg",
+    "gif": "",
+    "video": "",
+    "command": "python -m gismaps.themes population make --preset nigeria --theme ocean_deep --outputs poster,gif,video --full",
+    "python": "from gismaps import themes\nmade = themes.make(\"population\", preset=\"nigeria\", theme=\"ocean_deep\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+    "film": "quick size (960 x 540); the command with --full makes it 1920 x 1080"
+   },
+   {
+    "theme": "night_satellite",
+    "title": "Night satellite",
+    "poster": "media/themes/variants/population_nigeria__night_satellite.jpg",
+    "gif": "",
+    "video": "",
+    "command": "python -m gismaps.themes population make --preset nigeria --theme night_satellite --outputs poster,gif,video --full",
+    "python": "from gismaps import themes\nmade = themes.make(\"population\", preset=\"nigeria\", theme=\"night_satellite\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+    "film": "quick size (960 x 540); the command with --full makes it 1920 x 1080"
+   }
+  ],
+  "economy_electricity_africa": [
+   {
+    "theme": "mono_newspaper",
+    "title": "Mono newspaper",
+    "poster": "media/themes/variants/economy_electricity_africa__mono_newspaper.jpg",
+    "gif": "media/themes/variants/economy_electricity_africa__mono_newspaper.gif",
+    "video": "media/themes/variants/economy_electricity_africa__mono_newspaper.mp4",
+    "command": "python -m gismaps.themes economy make --preset electricity_africa --theme mono_newspaper --outputs poster,gif,video --full",
+    "python": "from gismaps import themes\nmade = themes.make(\"economy\", preset=\"electricity_africa\", theme=\"mono_newspaper\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+    "film": "full size, 1920 x 1080"
+   },
+   {
+    "theme": "paper_atlas",
+    "title": "Paper atlas",
+    "poster": "media/themes/variants/economy_electricity_africa__paper_atlas.jpg",
+    "gif": "media/themes/variants/economy_electricity_africa__paper_atlas.gif",
+    "video": "media/themes/variants/economy_electricity_africa__paper_atlas.mp4",
+    "command": "python -m gismaps.themes economy make --preset electricity_africa --theme paper_atlas --outputs poster,gif,video --full",
+    "python": "from gismaps import themes\nmade = themes.make(\"economy\", preset=\"electricity_africa\", theme=\"paper_atlas\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+    "film": "full size, 1920 x 1080"
+   },
+   {
+    "theme": "sand_terracotta",
+    "title": "Sand & terracotta",
+    "poster": "media/themes/variants/economy_electricity_africa__sand_terracotta.jpg",
+    "gif": "",
+    "video": "",
+    "command": "python -m gismaps.themes economy make --preset electricity_africa --theme sand_terracotta --outputs poster,gif,video --full",
+    "python": "from gismaps import themes\nmade = themes.make(\"economy\", preset=\"electricity_africa\", theme=\"sand_terracotta\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+    "film": "quick size (960 x 540); the command with --full makes it 1920 x 1080"
+   },
+   {
+    "theme": "ocean_deep",
+    "title": "Ocean deep",
+    "poster": "media/themes/variants/economy_electricity_africa__ocean_deep.jpg",
+    "gif": "",
+    "video": "",
+    "command": "python -m gismaps.themes economy make --preset electricity_africa --theme ocean_deep --outputs poster,gif,video --full",
+    "python": "from gismaps import themes\nmade = themes.make(\"economy\", preset=\"electricity_africa\", theme=\"ocean_deep\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+    "film": "quick size (960 x 540); the command with --full makes it 1920 x 1080"
+   },
+   {
+    "theme": "night_satellite",
+    "title": "Night satellite",
+    "poster": "media/themes/variants/economy_electricity_africa__night_satellite.jpg",
+    "gif": "",
+    "video": "",
+    "command": "python -m gismaps.themes economy make --preset electricity_africa --theme night_satellite --outputs poster,gif,video --full",
+    "python": "from gismaps import themes\nmade = themes.make(\"economy\", preset=\"electricity_africa\", theme=\"night_satellite\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+    "film": "quick size (960 x 540); the command with --full makes it 1920 x 1080"
+   }
+  ],
+  "animals_turkey_vultures": [
+   {
+    "theme": "paper_atlas",
+    "title": "Paper atlas",
+    "poster": "media/themes/variants/animals_turkey_vultures__paper_atlas.jpg",
+    "gif": "",
+    "video": "",
+    "command": "python -m gismaps.themes animals make --preset turkey_vultures --theme paper_atlas --outputs poster,gif,video --full",
+    "python": "from gismaps import themes\nmade = themes.make(\"animals\", preset=\"turkey_vultures\", theme=\"paper_atlas\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+    "film": "quick size (960 x 540); the command with --full makes it 1920 x 1080"
+   },
+   {
+    "theme": "tropical",
+    "title": "Tropical",
+    "poster": "media/themes/variants/animals_turkey_vultures__tropical.jpg",
+    "gif": "media/themes/variants/animals_turkey_vultures__tropical.gif",
+    "video": "media/themes/variants/animals_turkey_vultures__tropical.mp4",
+    "command": "python -m gismaps.themes animals make --preset turkey_vultures --theme tropical --outputs poster,gif,video --full",
+    "python": "from gismaps import themes\nmade = themes.make(\"animals\", preset=\"turkey_vultures\", theme=\"tropical\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+    "film": "full size, 1920 x 1080"
+   },
+   {
+    "theme": "nordic_light",
+    "title": "Nordic light",
+    "poster": "media/themes/variants/animals_turkey_vultures__nordic_light.jpg",
+    "gif": "media/themes/variants/animals_turkey_vultures__nordic_light.gif",
+    "video": "media/themes/variants/animals_turkey_vultures__nordic_light.mp4",
+    "command": "python -m gismaps.themes animals make --preset turkey_vultures --theme nordic_light --outputs poster,gif,video --full",
+    "python": "from gismaps import themes\nmade = themes.make(\"animals\", preset=\"turkey_vultures\", theme=\"nordic_light\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+    "film": "full size, 1920 x 1080"
+   },
+   {
+    "theme": "night_satellite",
+    "title": "Night satellite",
+    "poster": "media/themes/variants/animals_turkey_vultures__night_satellite.jpg",
+    "gif": "",
+    "video": "",
+    "command": "python -m gismaps.themes animals make --preset turkey_vultures --theme night_satellite --outputs poster,gif,video --full",
+    "python": "from gismaps import themes\nmade = themes.make(\"animals\", preset=\"turkey_vultures\", theme=\"night_satellite\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+    "film": "quick size (960 x 540); the command with --full makes it 1920 x 1080"
+   },
+   {
+    "theme": "ocean_deep",
+    "title": "Ocean deep",
+    "poster": "media/themes/variants/animals_turkey_vultures__ocean_deep.jpg",
+    "gif": "",
+    "video": "",
+    "command": "python -m gismaps.themes animals make --preset turkey_vultures --theme ocean_deep --outputs poster,gif,video --full",
+    "python": "from gismaps import themes\nmade = themes.make(\"animals\", preset=\"turkey_vultures\", theme=\"ocean_deep\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+    "film": "quick size (960 x 540); the command with --full makes it 1920 x 1080"
+   }
+  ],
+  "animals_humpback_whales": [
+   {
+    "theme": "ocean_deep",
+    "title": "Ocean deep",
+    "poster": "media/themes/variants/animals_humpback_whales__ocean_deep.jpg",
+    "gif": "",
+    "video": "",
+    "command": "python -m gismaps.themes animals make --preset humpback_whales --theme ocean_deep --outputs poster,gif,video --full",
+    "python": "from gismaps import themes\nmade = themes.make(\"animals\", preset=\"humpback_whales\", theme=\"ocean_deep\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+    "film": "quick size (960 x 540); the command with --full makes it 1920 x 1080"
+   },
+   {
+    "theme": "nordic_light",
+    "title": "Nordic light",
+    "poster": "media/themes/variants/animals_humpback_whales__nordic_light.jpg",
+    "gif": "",
+    "video": "",
+    "command": "python -m gismaps.themes animals make --preset humpback_whales --theme nordic_light --outputs poster,gif,video --full",
+    "python": "from gismaps import themes\nmade = themes.make(\"animals\", preset=\"humpback_whales\", theme=\"nordic_light\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+    "film": "quick size (960 x 540); the command with --full makes it 1920 x 1080"
+   },
+   {
+    "theme": "paper_atlas",
+    "title": "Paper atlas",
+    "poster": "media/themes/variants/animals_humpback_whales__paper_atlas.jpg",
+    "gif": "",
+    "video": "",
+    "command": "python -m gismaps.themes animals make --preset humpback_whales --theme paper_atlas --outputs poster,gif,video --full",
+    "python": "from gismaps import themes\nmade = themes.make(\"animals\", preset=\"humpback_whales\", theme=\"paper_atlas\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+    "film": "quick size (960 x 540); the command with --full makes it 1920 x 1080"
+   },
+   {
+    "theme": "night_satellite",
+    "title": "Night satellite",
+    "poster": "media/themes/variants/animals_humpback_whales__night_satellite.jpg",
+    "gif": "",
+    "video": "",
+    "command": "python -m gismaps.themes animals make --preset humpback_whales --theme night_satellite --outputs poster,gif,video --full",
+    "python": "from gismaps import themes\nmade = themes.make(\"animals\", preset=\"humpback_whales\", theme=\"night_satellite\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+    "film": "quick size (960 x 540); the command with --full makes it 1920 x 1080"
+   },
+   {
+    "theme": "risograph",
+    "title": "Risograph",
+    "poster": "media/themes/variants/animals_humpback_whales__risograph.jpg",
+    "gif": "",
+    "video": "",
+    "command": "python -m gismaps.themes animals make --preset humpback_whales --theme risograph --outputs poster,gif,video --full",
+    "python": "from gismaps import themes\nmade = themes.make(\"animals\", preset=\"humpback_whales\", theme=\"risograph\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+    "film": "quick size (960 x 540); the command with --full makes it 1920 x 1080"
+   }
+  ],
+  "animals_ospreys": [
+   {
+    "theme": "tropical",
+    "title": "Tropical",
+    "poster": "media/themes/variants/animals_ospreys__tropical.jpg",
+    "gif": "",
+    "video": "",
+    "command": "python -m gismaps.themes animals make --preset ospreys --theme tropical --outputs poster,gif,video --full",
+    "python": "from gismaps import themes\nmade = themes.make(\"animals\", preset=\"ospreys\", theme=\"tropical\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+    "film": "quick size (960 x 540); the command with --full makes it 1920 x 1080"
+   },
+   {
+    "theme": "pastel_morning",
+    "title": "Pastel morning",
+    "poster": "media/themes/variants/animals_ospreys__pastel_morning.jpg",
+    "gif": "",
+    "video": "",
+    "command": "python -m gismaps.themes animals make --preset ospreys --theme pastel_morning --outputs poster,gif,video --full",
+    "python": "from gismaps import themes\nmade = themes.make(\"animals\", preset=\"ospreys\", theme=\"pastel_morning\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+    "film": "quick size (960 x 540); the command with --full makes it 1920 x 1080"
+   },
+   {
+    "theme": "paper_atlas",
+    "title": "Paper atlas",
+    "poster": "media/themes/variants/animals_ospreys__paper_atlas.jpg",
+    "gif": "",
+    "video": "",
+    "command": "python -m gismaps.themes animals make --preset ospreys --theme paper_atlas --outputs poster,gif,video --full",
+    "python": "from gismaps import themes\nmade = themes.make(\"animals\", preset=\"ospreys\", theme=\"paper_atlas\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+    "film": "quick size (960 x 540); the command with --full makes it 1920 x 1080"
+   },
+   {
+    "theme": "ocean_deep",
+    "title": "Ocean deep",
+    "poster": "media/themes/variants/animals_ospreys__ocean_deep.jpg",
+    "gif": "",
+    "video": "",
+    "command": "python -m gismaps.themes animals make --preset ospreys --theme ocean_deep --outputs poster,gif,video --full",
+    "python": "from gismaps import themes\nmade = themes.make(\"animals\", preset=\"ospreys\", theme=\"ocean_deep\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+    "film": "quick size (960 x 540); the command with --full makes it 1920 x 1080"
+   },
+   {
+    "theme": "night_satellite",
+    "title": "Night satellite",
+    "poster": "media/themes/variants/animals_ospreys__night_satellite.jpg",
+    "gif": "",
+    "video": "",
+    "command": "python -m gismaps.themes animals make --preset ospreys --theme night_satellite --outputs poster,gif,video --full",
+    "python": "from gismaps import themes\nmade = themes.make(\"animals\", preset=\"ospreys\", theme=\"night_satellite\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+    "film": "quick size (960 x 540); the command with --full makes it 1920 x 1080"
+   }
+  ],
+  "vortex_ssw_2021": [
+   {
+    "theme": "ink_wash",
+    "title": "Ink & wash",
+    "poster": "media/themes/variants/vortex_ssw_2021__ink_wash.jpg",
+    "gif": "",
+    "video": "",
+    "command": "python -m gismaps.themes vortex make --preset ssw_2021 --theme ink_wash --outputs poster,gif,video --full",
+    "python": "from gismaps import themes\nmade = themes.make(\"vortex\", preset=\"ssw_2021\", theme=\"ink_wash\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+    "film": "quick size (960 x 540); the command with --full makes it 1920 x 1080"
+   },
+   {
+    "theme": "nordic_light",
+    "title": "Nordic light",
+    "poster": "media/themes/variants/vortex_ssw_2021__nordic_light.jpg",
+    "gif": "media/themes/variants/vortex_ssw_2021__nordic_light.gif",
+    "video": "media/themes/variants/vortex_ssw_2021__nordic_light.mp4",
+    "command": "python -m gismaps.themes vortex make --preset ssw_2021 --theme nordic_light --outputs poster,gif,video --full",
+    "python": "from gismaps import themes\nmade = themes.make(\"vortex\", preset=\"ssw_2021\", theme=\"nordic_light\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+    "film": "full size, 1920 x 1080"
+   },
+   {
+    "theme": "chalkboard",
+    "title": "Chalkboard",
+    "poster": "media/themes/variants/vortex_ssw_2021__chalkboard.jpg",
+    "gif": "media/themes/variants/vortex_ssw_2021__chalkboard.gif",
+    "video": "media/themes/variants/vortex_ssw_2021__chalkboard.mp4",
+    "command": "python -m gismaps.themes vortex make --preset ssw_2021 --theme chalkboard --outputs poster,gif,video --full",
+    "python": "from gismaps import themes\nmade = themes.make(\"vortex\", preset=\"ssw_2021\", theme=\"chalkboard\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+    "film": "full size, 1920 x 1080"
+   },
+   {
+    "theme": "ocean_deep",
+    "title": "Ocean deep",
+    "poster": "media/themes/variants/vortex_ssw_2021__ocean_deep.jpg",
+    "gif": "",
+    "video": "",
+    "command": "python -m gismaps.themes vortex make --preset ssw_2021 --theme ocean_deep --outputs poster,gif,video --full",
+    "python": "from gismaps import themes\nmade = themes.make(\"vortex\", preset=\"ssw_2021\", theme=\"ocean_deep\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+    "film": "quick size (960 x 540); the command with --full makes it 1920 x 1080"
+   },
+   {
+    "theme": "night_satellite",
+    "title": "Night satellite",
+    "poster": "media/themes/variants/vortex_ssw_2021__night_satellite.jpg",
+    "gif": "",
+    "video": "",
+    "command": "python -m gismaps.themes vortex make --preset ssw_2021 --theme night_satellite --outputs poster,gif,video --full",
+    "python": "from gismaps import themes\nmade = themes.make(\"vortex\", preset=\"ssw_2021\", theme=\"night_satellite\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+    "film": "quick size (960 x 540); the command with --full makes it 1920 x 1080"
+   }
+  ],
+  "vortex_stable_2020": [
+   {
+    "theme": "nordic_light",
+    "title": "Nordic light",
+    "poster": "media/themes/variants/vortex_stable_2020__nordic_light.jpg",
+    "gif": "",
+    "video": "",
+    "command": "python -m gismaps.themes vortex make --preset stable_2020 --theme nordic_light --outputs poster,gif,video --full",
+    "python": "from gismaps import themes\nmade = themes.make(\"vortex\", preset=\"stable_2020\", theme=\"nordic_light\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+    "film": "quick size (960 x 540); the command with --full makes it 1920 x 1080"
+   },
+   {
+    "theme": "blueprint",
+    "title": "Blueprint",
+    "poster": "media/themes/variants/vortex_stable_2020__blueprint.jpg",
+    "gif": "",
+    "video": "",
+    "command": "python -m gismaps.themes vortex make --preset stable_2020 --theme blueprint --outputs poster,gif,video --full",
+    "python": "from gismaps import themes\nmade = themes.make(\"vortex\", preset=\"stable_2020\", theme=\"blueprint\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+    "film": "quick size (960 x 540); the command with --full makes it 1920 x 1080"
+   },
+   {
+    "theme": "pastel_morning",
+    "title": "Pastel morning",
+    "poster": "media/themes/variants/vortex_stable_2020__pastel_morning.jpg",
+    "gif": "",
+    "video": "",
+    "command": "python -m gismaps.themes vortex make --preset stable_2020 --theme pastel_morning --outputs poster,gif,video --full",
+    "python": "from gismaps import themes\nmade = themes.make(\"vortex\", preset=\"stable_2020\", theme=\"pastel_morning\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+    "film": "quick size (960 x 540); the command with --full makes it 1920 x 1080"
+   },
+   {
+    "theme": "ocean_deep",
+    "title": "Ocean deep",
+    "poster": "media/themes/variants/vortex_stable_2020__ocean_deep.jpg",
+    "gif": "",
+    "video": "",
+    "command": "python -m gismaps.themes vortex make --preset stable_2020 --theme ocean_deep --outputs poster,gif,video --full",
+    "python": "from gismaps import themes\nmade = themes.make(\"vortex\", preset=\"stable_2020\", theme=\"ocean_deep\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+    "film": "quick size (960 x 540); the command with --full makes it 1920 x 1080"
+   },
+   {
+    "theme": "night_satellite",
+    "title": "Night satellite",
+    "poster": "media/themes/variants/vortex_stable_2020__night_satellite.jpg",
+    "gif": "",
+    "video": "",
+    "command": "python -m gismaps.themes vortex make --preset stable_2020 --theme night_satellite --outputs poster,gif,video --full",
+    "python": "from gismaps import themes\nmade = themes.make(\"vortex\", preset=\"stable_2020\", theme=\"night_satellite\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+    "film": "quick size (960 x 540); the command with --full makes it 1920 x 1080"
+   }
+  ],
+  "vortex_split_2018": [
+   {
+    "theme": "ink_wash",
+    "title": "Ink & wash",
+    "poster": "media/themes/variants/vortex_split_2018__ink_wash.jpg",
+    "gif": "",
+    "video": "",
+    "command": "python -m gismaps.themes vortex make --preset split_2018 --theme ink_wash --outputs poster,gif,video --full",
+    "python": "from gismaps import themes\nmade = themes.make(\"vortex\", preset=\"split_2018\", theme=\"ink_wash\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+    "film": "quick size (960 x 540); the command with --full makes it 1920 x 1080"
+   },
+   {
+    "theme": "paper_atlas",
+    "title": "Paper atlas",
+    "poster": "media/themes/variants/vortex_split_2018__paper_atlas.jpg",
+    "gif": "",
+    "video": "",
+    "command": "python -m gismaps.themes vortex make --preset split_2018 --theme paper_atlas --outputs poster,gif,video --full",
+    "python": "from gismaps import themes\nmade = themes.make(\"vortex\", preset=\"split_2018\", theme=\"paper_atlas\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+    "film": "quick size (960 x 540); the command with --full makes it 1920 x 1080"
+   },
+   {
+    "theme": "chalkboard",
+    "title": "Chalkboard",
+    "poster": "media/themes/variants/vortex_split_2018__chalkboard.jpg",
+    "gif": "",
+    "video": "",
+    "command": "python -m gismaps.themes vortex make --preset split_2018 --theme chalkboard --outputs poster,gif,video --full",
+    "python": "from gismaps import themes\nmade = themes.make(\"vortex\", preset=\"split_2018\", theme=\"chalkboard\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+    "film": "quick size (960 x 540); the command with --full makes it 1920 x 1080"
+   },
+   {
+    "theme": "ocean_deep",
+    "title": "Ocean deep",
+    "poster": "media/themes/variants/vortex_split_2018__ocean_deep.jpg",
+    "gif": "",
+    "video": "",
+    "command": "python -m gismaps.themes vortex make --preset split_2018 --theme ocean_deep --outputs poster,gif,video --full",
+    "python": "from gismaps import themes\nmade = themes.make(\"vortex\", preset=\"split_2018\", theme=\"ocean_deep\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+    "film": "quick size (960 x 540); the command with --full makes it 1920 x 1080"
+   },
+   {
+    "theme": "night_satellite",
+    "title": "Night satellite",
+    "poster": "media/themes/variants/vortex_split_2018__night_satellite.jpg",
+    "gif": "",
+    "video": "",
+    "command": "python -m gismaps.themes vortex make --preset split_2018 --theme night_satellite --outputs poster,gif,video --full",
+    "python": "from gismaps import themes\nmade = themes.make(\"vortex\", preset=\"split_2018\", theme=\"night_satellite\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+    "film": "quick size (960 x 540); the command with --full makes it 1920 x 1080"
+   }
+  ],
+  "seaice_arctic_september": [
+   {
+    "theme": "nordic_light",
+    "title": "Nordic light",
+    "poster": "media/themes/variants/seaice_arctic_september__nordic_light.jpg",
+    "gif": "media/themes/variants/seaice_arctic_september__nordic_light.gif",
+    "video": "media/themes/variants/seaice_arctic_september__nordic_light.mp4",
+    "command": "python -m gismaps.themes seaice make --preset arctic_september --theme nordic_light --outputs poster,gif,video --full",
+    "python": "from gismaps import themes\nmade = themes.make(\"seaice\", preset=\"arctic_september\", theme=\"nordic_light\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+    "film": "full size, 1920 x 1080"
+   },
+   {
+    "theme": "paper_atlas",
+    "title": "Paper atlas",
+    "poster": "media/themes/variants/seaice_arctic_september__paper_atlas.jpg",
+    "gif": "",
+    "video": "",
+    "command": "python -m gismaps.themes seaice make --preset arctic_september --theme paper_atlas --outputs poster,gif,video --full",
+    "python": "from gismaps import themes\nmade = themes.make(\"seaice\", preset=\"arctic_september\", theme=\"paper_atlas\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+    "film": "quick size (960 x 540); the command with --full makes it 1920 x 1080"
+   },
+   {
+    "theme": "blueprint",
+    "title": "Blueprint",
+    "poster": "media/themes/variants/seaice_arctic_september__blueprint.jpg",
+    "gif": "media/themes/variants/seaice_arctic_september__blueprint.gif",
+    "video": "media/themes/variants/seaice_arctic_september__blueprint.mp4",
+    "command": "python -m gismaps.themes seaice make --preset arctic_september --theme blueprint --outputs poster,gif,video --full",
+    "python": "from gismaps import themes\nmade = themes.make(\"seaice\", preset=\"arctic_september\", theme=\"blueprint\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+    "film": "full size, 1920 x 1080"
+   },
+   {
+    "theme": "ocean_deep",
+    "title": "Ocean deep",
+    "poster": "media/themes/variants/seaice_arctic_september__ocean_deep.jpg",
+    "gif": "",
+    "video": "",
+    "command": "python -m gismaps.themes seaice make --preset arctic_september --theme ocean_deep --outputs poster,gif,video --full",
+    "python": "from gismaps import themes\nmade = themes.make(\"seaice\", preset=\"arctic_september\", theme=\"ocean_deep\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+    "film": "quick size (960 x 540); the command with --full makes it 1920 x 1080"
+   },
+   {
+    "theme": "night_satellite",
+    "title": "Night satellite",
+    "poster": "media/themes/variants/seaice_arctic_september__night_satellite.jpg",
+    "gif": "",
+    "video": "",
+    "command": "python -m gismaps.themes seaice make --preset arctic_september --theme night_satellite --outputs poster,gif,video --full",
+    "python": "from gismaps import themes\nmade = themes.make(\"seaice\", preset=\"arctic_september\", theme=\"night_satellite\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+    "film": "quick size (960 x 540); the command with --full makes it 1920 x 1080"
+   }
+  ],
+  "seaice_arctic_march": [
+   {
+    "theme": "nordic_light",
+    "title": "Nordic light",
+    "poster": "media/themes/variants/seaice_arctic_march__nordic_light.jpg",
+    "gif": "",
+    "video": "",
+    "command": "python -m gismaps.themes seaice make --preset arctic_march --theme nordic_light --outputs poster,gif,video --full",
+    "python": "from gismaps import themes\nmade = themes.make(\"seaice\", preset=\"arctic_march\", theme=\"nordic_light\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+    "film": "quick size (960 x 540); the command with --full makes it 1920 x 1080"
+   },
+   {
+    "theme": "pastel_morning",
+    "title": "Pastel morning",
+    "poster": "media/themes/variants/seaice_arctic_march__pastel_morning.jpg",
+    "gif": "",
+    "video": "",
+    "command": "python -m gismaps.themes seaice make --preset arctic_march --theme pastel_morning --outputs poster,gif,video --full",
+    "python": "from gismaps import themes\nmade = themes.make(\"seaice\", preset=\"arctic_march\", theme=\"pastel_morning\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+    "film": "quick size (960 x 540); the command with --full makes it 1920 x 1080"
+   },
+   {
+    "theme": "chalkboard",
+    "title": "Chalkboard",
+    "poster": "media/themes/variants/seaice_arctic_march__chalkboard.jpg",
+    "gif": "",
+    "video": "",
+    "command": "python -m gismaps.themes seaice make --preset arctic_march --theme chalkboard --outputs poster,gif,video --full",
+    "python": "from gismaps import themes\nmade = themes.make(\"seaice\", preset=\"arctic_march\", theme=\"chalkboard\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+    "film": "quick size (960 x 540); the command with --full makes it 1920 x 1080"
+   },
+   {
+    "theme": "ocean_deep",
+    "title": "Ocean deep",
+    "poster": "media/themes/variants/seaice_arctic_march__ocean_deep.jpg",
+    "gif": "",
+    "video": "",
+    "command": "python -m gismaps.themes seaice make --preset arctic_march --theme ocean_deep --outputs poster,gif,video --full",
+    "python": "from gismaps import themes\nmade = themes.make(\"seaice\", preset=\"arctic_march\", theme=\"ocean_deep\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+    "film": "quick size (960 x 540); the command with --full makes it 1920 x 1080"
+   },
+   {
+    "theme": "night_satellite",
+    "title": "Night satellite",
+    "poster": "media/themes/variants/seaice_arctic_march__night_satellite.jpg",
+    "gif": "",
+    "video": "",
+    "command": "python -m gismaps.themes seaice make --preset arctic_march --theme night_satellite --outputs poster,gif,video --full",
+    "python": "from gismaps import themes\nmade = themes.make(\"seaice\", preset=\"arctic_march\", theme=\"night_satellite\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+    "film": "quick size (960 x 540); the command with --full makes it 1920 x 1080"
+   }
+  ],
+  "quakes_world_m6": [
+   {
+    "theme": "night_satellite",
+    "title": "Night satellite",
+    "poster": "media/themes/variants/quakes_world_m6__night_satellite.jpg",
+    "gif": "media/themes/variants/quakes_world_m6__night_satellite.gif",
+    "video": "media/themes/variants/quakes_world_m6__night_satellite.mp4",
+    "command": "python -m gismaps.themes quakes make --preset world_m6 --theme night_satellite --outputs poster,gif,video --full",
+    "python": "from gismaps import themes\nmade = themes.make(\"quakes\", preset=\"world_m6\", theme=\"night_satellite\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+    "film": "full size, 1920 x 1080"
+   },
+   {
+    "theme": "paper_atlas",
+    "title": "Paper atlas",
+    "poster": "media/themes/variants/quakes_world_m6__paper_atlas.jpg",
+    "gif": "media/themes/variants/quakes_world_m6__paper_atlas.gif",
+    "video": "media/themes/variants/quakes_world_m6__paper_atlas.mp4",
+    "command": "python -m gismaps.themes quakes make --preset world_m6 --theme paper_atlas --outputs poster,gif,video --full",
+    "python": "from gismaps import themes\nmade = themes.make(\"quakes\", preset=\"world_m6\", theme=\"paper_atlas\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+    "film": "full size, 1920 x 1080"
+   },
+   {
+    "theme": "sand_terracotta",
+    "title": "Sand & terracotta",
+    "poster": "media/themes/variants/quakes_world_m6__sand_terracotta.jpg",
+    "gif": "",
+    "video": "",
+    "command": "python -m gismaps.themes quakes make --preset world_m6 --theme sand_terracotta --outputs poster,gif,video --full",
+    "python": "from gismaps import themes\nmade = themes.make(\"quakes\", preset=\"world_m6\", theme=\"sand_terracotta\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+    "film": "quick size (960 x 540); the command with --full makes it 1920 x 1080"
+   },
+   {
+    "theme": "ocean_deep",
+    "title": "Ocean deep",
+    "poster": "media/themes/variants/quakes_world_m6__ocean_deep.jpg",
+    "gif": "",
+    "video": "",
+    "command": "python -m gismaps.themes quakes make --preset world_m6 --theme ocean_deep --outputs poster,gif,video --full",
+    "python": "from gismaps import themes\nmade = themes.make(\"quakes\", preset=\"world_m6\", theme=\"ocean_deep\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+    "film": "quick size (960 x 540); the command with --full makes it 1920 x 1080"
+   },
+   {
+    "theme": "risograph",
+    "title": "Risograph",
+    "poster": "media/themes/variants/quakes_world_m6__risograph.jpg",
+    "gif": "",
+    "video": "",
+    "command": "python -m gismaps.themes quakes make --preset world_m6 --theme risograph --outputs poster,gif,video --full",
+    "python": "from gismaps import themes\nmade = themes.make(\"quakes\", preset=\"world_m6\", theme=\"risograph\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+    "film": "quick size (960 x 540); the command with --full makes it 1920 x 1080"
+   }
+  ],
+  "population_bangladesh_change": [
+   {
+    "theme": "chalkboard",
+    "title": "Chalkboard",
+    "poster": "media/themes/variants/population_bangladesh_change__chalkboard.jpg",
+    "gif": "",
+    "video": "",
+    "command": "python -m gismaps.themes population make --preset bangladesh_change --theme chalkboard --outputs poster,gif,video --full",
+    "python": "from gismaps import themes\nmade = themes.make(\"population\", preset=\"bangladesh_change\", theme=\"chalkboard\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+    "film": "quick size (1280 x 720); the command with --full makes it 1920 x 1080"
+   },
+   {
+    "theme": "night_satellite",
+    "title": "Night satellite",
+    "poster": "media/themes/variants/population_bangladesh_change__night_satellite.jpg",
+    "gif": "",
+    "video": "",
+    "command": "python -m gismaps.themes population make --preset bangladesh_change --theme night_satellite --outputs poster,gif,video --full",
+    "python": "from gismaps import themes\nmade = themes.make(\"population\", preset=\"bangladesh_change\", theme=\"night_satellite\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+    "film": "quick size (1280 x 720); the command with --full makes it 1920 x 1080"
+   },
+   {
+    "theme": "ocean_deep",
+    "title": "Ocean deep",
+    "poster": "media/themes/variants/population_bangladesh_change__ocean_deep.jpg",
+    "gif": "",
+    "video": "",
+    "command": "python -m gismaps.themes population make --preset bangladesh_change --theme ocean_deep --outputs poster,gif,video --full",
+    "python": "from gismaps import themes\nmade = themes.make(\"population\", preset=\"bangladesh_change\", theme=\"ocean_deep\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+    "film": "quick size (1280 x 720); the command with --full makes it 1920 x 1080"
+   },
+   {
+    "theme": "blueprint",
+    "title": "Blueprint",
+    "poster": "media/themes/variants/population_bangladesh_change__blueprint.jpg",
+    "gif": "",
+    "video": "",
+    "command": "python -m gismaps.themes population make --preset bangladesh_change --theme blueprint --outputs poster,gif,video --full",
+    "python": "from gismaps import themes\nmade = themes.make(\"population\", preset=\"bangladesh_change\", theme=\"blueprint\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+    "film": "quick size (1280 x 720); the command with --full makes it 1920 x 1080"
+   },
+   {
+    "theme": "risograph_dark",
+    "title": "Risograph dark",
+    "poster": "media/themes/variants/population_bangladesh_change__risograph_dark.jpg",
+    "gif": "",
+    "video": "",
+    "command": "python -m gismaps.themes population make --preset bangladesh_change --theme risograph_dark --outputs poster,gif,video --full",
+    "python": "from gismaps import themes\nmade = themes.make(\"population\", preset=\"bangladesh_change\", theme=\"risograph_dark\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+    "film": "quick size (1280 x 720); the command with --full makes it 1920 x 1080"
+   }
+  ],
+  "economy_gdp_world": [
+   {
+    "theme": "ocean_deep",
+    "title": "Ocean deep",
+    "poster": "media/themes/variants/economy_gdp_world__ocean_deep.jpg",
+    "gif": "",
+    "video": "",
+    "command": "python -m gismaps.themes economy make --preset gdp_world --theme ocean_deep --outputs poster,gif,video --full",
+    "python": "from gismaps import themes\nmade = themes.make(\"economy\", preset=\"gdp_world\", theme=\"ocean_deep\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+    "film": "quick size (1280 x 720); the command with --full makes it 1920 x 1080"
+   },
+   {
+    "theme": "chalkboard",
+    "title": "Chalkboard",
+    "poster": "media/themes/variants/economy_gdp_world__chalkboard.jpg",
+    "gif": "",
+    "video": "",
+    "command": "python -m gismaps.themes economy make --preset gdp_world --theme chalkboard --outputs poster,gif,video --full",
+    "python": "from gismaps import themes\nmade = themes.make(\"economy\", preset=\"gdp_world\", theme=\"chalkboard\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+    "film": "quick size (1280 x 720); the command with --full makes it 1920 x 1080"
+   },
+   {
+    "theme": "blueprint",
+    "title": "Blueprint",
+    "poster": "media/themes/variants/economy_gdp_world__blueprint.jpg",
+    "gif": "",
+    "video": "",
+    "command": "python -m gismaps.themes economy make --preset gdp_world --theme blueprint --outputs poster,gif,video --full",
+    "python": "from gismaps import themes\nmade = themes.make(\"economy\", preset=\"gdp_world\", theme=\"blueprint\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+    "film": "quick size (1280 x 720); the command with --full makes it 1920 x 1080"
+   },
+   {
+    "theme": "night_satellite",
+    "title": "Night satellite",
+    "poster": "media/themes/variants/economy_gdp_world__night_satellite.jpg",
+    "gif": "",
+    "video": "",
+    "command": "python -m gismaps.themes economy make --preset gdp_world --theme night_satellite --outputs poster,gif,video --full",
+    "python": "from gismaps import themes\nmade = themes.make(\"economy\", preset=\"gdp_world\", theme=\"night_satellite\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+    "film": "quick size (1280 x 720); the command with --full makes it 1920 x 1080"
+   },
+   {
+    "theme": "risograph_dark",
+    "title": "Risograph dark",
+    "poster": "media/themes/variants/economy_gdp_world__risograph_dark.jpg",
+    "gif": "",
+    "video": "",
+    "command": "python -m gismaps.themes economy make --preset gdp_world --theme risograph_dark --outputs poster,gif,video --full",
+    "python": "from gismaps import themes\nmade = themes.make(\"economy\", preset=\"gdp_world\", theme=\"risograph_dark\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+    "film": "quick size (1280 x 720); the command with --full makes it 1920 x 1080"
+   }
+  ],
+  "economy_lights_bangladesh": [
+   {
+    "theme": "ocean_deep",
+    "title": "Ocean deep",
+    "poster": "media/themes/variants/economy_lights_bangladesh__ocean_deep.jpg",
+    "gif": "",
+    "video": "",
+    "command": "python -m gismaps.themes economy make --preset lights_bangladesh --theme ocean_deep --outputs poster,gif,video --full",
+    "python": "from gismaps import themes\nmade = themes.make(\"economy\", preset=\"lights_bangladesh\", theme=\"ocean_deep\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+    "film": "quick size (1280 x 720); the command with --full makes it 1920 x 1080"
+   },
+   {
+    "theme": "night_satellite",
+    "title": "Night satellite",
+    "poster": "media/themes/variants/economy_lights_bangladesh__night_satellite.jpg",
+    "gif": "",
+    "video": "",
+    "command": "python -m gismaps.themes economy make --preset lights_bangladesh --theme night_satellite --outputs poster,gif,video --full",
+    "python": "from gismaps import themes\nmade = themes.make(\"economy\", preset=\"lights_bangladesh\", theme=\"night_satellite\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+    "film": "quick size (1280 x 720); the command with --full makes it 1920 x 1080"
+   },
+   {
+    "theme": "chalkboard",
+    "title": "Chalkboard",
+    "poster": "media/themes/variants/economy_lights_bangladesh__chalkboard.jpg",
+    "gif": "",
+    "video": "",
+    "command": "python -m gismaps.themes economy make --preset lights_bangladesh --theme chalkboard --outputs poster,gif,video --full",
+    "python": "from gismaps import themes\nmade = themes.make(\"economy\", preset=\"lights_bangladesh\", theme=\"chalkboard\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+    "film": "quick size (1280 x 720); the command with --full makes it 1920 x 1080"
+   },
+   {
+    "theme": "blueprint",
+    "title": "Blueprint",
+    "poster": "media/themes/variants/economy_lights_bangladesh__blueprint.jpg",
+    "gif": "",
+    "video": "",
+    "command": "python -m gismaps.themes economy make --preset lights_bangladesh --theme blueprint --outputs poster,gif,video --full",
+    "python": "from gismaps import themes\nmade = themes.make(\"economy\", preset=\"lights_bangladesh\", theme=\"blueprint\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+    "film": "quick size (1280 x 720); the command with --full makes it 1920 x 1080"
+   },
+   {
+    "theme": "risograph_dark",
+    "title": "Risograph dark",
+    "poster": "media/themes/variants/economy_lights_bangladesh__risograph_dark.jpg",
+    "gif": "",
+    "video": "",
+    "command": "python -m gismaps.themes economy make --preset lights_bangladesh --theme risograph_dark --outputs poster,gif,video --full",
+    "python": "from gismaps import themes\nmade = themes.make(\"economy\", preset=\"lights_bangladesh\", theme=\"risograph_dark\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+    "film": "quick size (1280 x 720); the command with --full makes it 1920 x 1080"
+   }
+  ],
+  "seaice_antarctic_february": [
+   {
+    "theme": "ocean_deep",
+    "title": "Ocean deep",
+    "poster": "media/themes/variants/seaice_antarctic_february__ocean_deep.jpg",
+    "gif": "",
+    "video": "",
+    "command": "python -m gismaps.themes seaice make --preset antarctic_february --theme ocean_deep --outputs poster,gif,video --full",
+    "python": "from gismaps import themes\nmade = themes.make(\"seaice\", preset=\"antarctic_february\", theme=\"ocean_deep\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+    "film": "quick size (1280 x 720); the command with --full makes it 1920 x 1080"
+   },
+   {
+    "theme": "night_satellite",
+    "title": "Night satellite",
+    "poster": "media/themes/variants/seaice_antarctic_february__night_satellite.jpg",
+    "gif": "",
+    "video": "",
+    "command": "python -m gismaps.themes seaice make --preset antarctic_february --theme night_satellite --outputs poster,gif,video --full",
+    "python": "from gismaps import themes\nmade = themes.make(\"seaice\", preset=\"antarctic_february\", theme=\"night_satellite\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+    "film": "quick size (1280 x 720); the command with --full makes it 1920 x 1080"
+   },
+   {
+    "theme": "chalkboard",
+    "title": "Chalkboard",
+    "poster": "media/themes/variants/seaice_antarctic_february__chalkboard.jpg",
+    "gif": "",
+    "video": "",
+    "command": "python -m gismaps.themes seaice make --preset antarctic_february --theme chalkboard --outputs poster,gif,video --full",
+    "python": "from gismaps import themes\nmade = themes.make(\"seaice\", preset=\"antarctic_february\", theme=\"chalkboard\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+    "film": "quick size (1280 x 720); the command with --full makes it 1920 x 1080"
+   },
+   {
+    "theme": "blueprint",
+    "title": "Blueprint",
+    "poster": "media/themes/variants/seaice_antarctic_february__blueprint.jpg",
+    "gif": "",
+    "video": "",
+    "command": "python -m gismaps.themes seaice make --preset antarctic_february --theme blueprint --outputs poster,gif,video --full",
+    "python": "from gismaps import themes\nmade = themes.make(\"seaice\", preset=\"antarctic_february\", theme=\"blueprint\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+    "film": "quick size (1280 x 720); the command with --full makes it 1920 x 1080"
+   },
+   {
+    "theme": "risograph_dark",
+    "title": "Risograph dark",
+    "poster": "media/themes/variants/seaice_antarctic_february__risograph_dark.jpg",
+    "gif": "",
+    "video": "",
+    "command": "python -m gismaps.themes seaice make --preset antarctic_february --theme risograph_dark --outputs poster,gif,video --full",
+    "python": "from gismaps import themes\nmade = themes.make(\"seaice\", preset=\"antarctic_february\", theme=\"risograph_dark\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+    "film": "quick size (1280 x 720); the command with --full makes it 1920 x 1080"
+   }
+  ],
+  "quakes_japan": [
+   {
+    "theme": "ocean_deep",
+    "title": "Ocean deep",
+    "poster": "media/themes/variants/quakes_japan__ocean_deep.jpg",
+    "gif": "",
+    "video": "",
+    "command": "python -m gismaps.themes quakes make --preset japan --theme ocean_deep --outputs poster,gif,video --full",
+    "python": "from gismaps import themes\nmade = themes.make(\"quakes\", preset=\"japan\", theme=\"ocean_deep\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+    "film": "quick size (1280 x 720); the command with --full makes it 1920 x 1080"
+   },
+   {
+    "theme": "blueprint",
+    "title": "Blueprint",
+    "poster": "media/themes/variants/quakes_japan__blueprint.jpg",
+    "gif": "",
+    "video": "",
+    "command": "python -m gismaps.themes quakes make --preset japan --theme blueprint --outputs poster,gif,video --full",
+    "python": "from gismaps import themes\nmade = themes.make(\"quakes\", preset=\"japan\", theme=\"blueprint\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+    "film": "quick size (1280 x 720); the command with --full makes it 1920 x 1080"
+   },
+   {
+    "theme": "chalkboard",
+    "title": "Chalkboard",
+    "poster": "media/themes/variants/quakes_japan__chalkboard.jpg",
+    "gif": "",
+    "video": "",
+    "command": "python -m gismaps.themes quakes make --preset japan --theme chalkboard --outputs poster,gif,video --full",
+    "python": "from gismaps import themes\nmade = themes.make(\"quakes\", preset=\"japan\", theme=\"chalkboard\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+    "film": "quick size (1280 x 720); the command with --full makes it 1920 x 1080"
+   },
+   {
+    "theme": "night_satellite",
+    "title": "Night satellite",
+    "poster": "media/themes/variants/quakes_japan__night_satellite.jpg",
+    "gif": "",
+    "video": "",
+    "command": "python -m gismaps.themes quakes make --preset japan --theme night_satellite --outputs poster,gif,video --full",
+    "python": "from gismaps import themes\nmade = themes.make(\"quakes\", preset=\"japan\", theme=\"night_satellite\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+    "film": "quick size (1280 x 720); the command with --full makes it 1920 x 1080"
+   },
+   {
+    "theme": "risograph_dark",
+    "title": "Risograph dark",
+    "poster": "media/themes/variants/quakes_japan__risograph_dark.jpg",
+    "gif": "",
+    "video": "",
+    "command": "python -m gismaps.themes quakes make --preset japan --theme risograph_dark --outputs poster,gif,video --full",
+    "python": "from gismaps import themes\nmade = themes.make(\"quakes\", preset=\"japan\", theme=\"risograph_dark\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+    "film": "quick size (1280 x 720); the command with --full makes it 1920 x 1080"
+   }
+  ],
+  "quakes_sumatra": [
+   {
+    "theme": "ocean_deep",
+    "title": "Ocean deep",
+    "poster": "media/themes/variants/quakes_sumatra__ocean_deep.jpg",
+    "gif": "",
+    "video": "",
+    "command": "python -m gismaps.themes quakes make --preset sumatra --theme ocean_deep --outputs poster,gif,video --full",
+    "python": "from gismaps import themes\nmade = themes.make(\"quakes\", preset=\"sumatra\", theme=\"ocean_deep\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+    "film": "quick size (1280 x 720); the command with --full makes it 1920 x 1080"
+   },
+   {
+    "theme": "night_satellite",
+    "title": "Night satellite",
+    "poster": "media/themes/variants/quakes_sumatra__night_satellite.jpg",
+    "gif": "",
+    "video": "",
+    "command": "python -m gismaps.themes quakes make --preset sumatra --theme night_satellite --outputs poster,gif,video --full",
+    "python": "from gismaps import themes\nmade = themes.make(\"quakes\", preset=\"sumatra\", theme=\"night_satellite\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+    "film": "quick size (1280 x 720); the command with --full makes it 1920 x 1080"
+   },
+   {
+    "theme": "chalkboard",
+    "title": "Chalkboard",
+    "poster": "media/themes/variants/quakes_sumatra__chalkboard.jpg",
+    "gif": "",
+    "video": "",
+    "command": "python -m gismaps.themes quakes make --preset sumatra --theme chalkboard --outputs poster,gif,video --full",
+    "python": "from gismaps import themes\nmade = themes.make(\"quakes\", preset=\"sumatra\", theme=\"chalkboard\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+    "film": "quick size (1280 x 720); the command with --full makes it 1920 x 1080"
+   },
+   {
+    "theme": "blueprint",
+    "title": "Blueprint",
+    "poster": "media/themes/variants/quakes_sumatra__blueprint.jpg",
+    "gif": "",
+    "video": "",
+    "command": "python -m gismaps.themes quakes make --preset sumatra --theme blueprint --outputs poster,gif,video --full",
+    "python": "from gismaps import themes\nmade = themes.make(\"quakes\", preset=\"sumatra\", theme=\"blueprint\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+    "film": "quick size (1280 x 720); the command with --full makes it 1920 x 1080"
+   },
+   {
+    "theme": "risograph_dark",
+    "title": "Risograph dark",
+    "poster": "media/themes/variants/quakes_sumatra__risograph_dark.jpg",
+    "gif": "",
+    "video": "",
+    "command": "python -m gismaps.themes quakes make --preset sumatra --theme risograph_dark --outputs poster,gif,video --full",
+    "python": "from gismaps import themes\nmade = themes.make(\"quakes\", preset=\"sumatra\", theme=\"risograph_dark\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+    "film": "quick size (1280 x 720); the command with --full makes it 1920 x 1080"
+   }
+  ]
+ },
+ "not_themed": {}
+}

@@ -1,0 +1,803 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Japan: earthquakes of magnitude 5.5 and above, 1973 to 2026 · GIS map tutorials</title>
+<meta name="description" content="A country on four plates, with the March 2011 Tohoku earthquake and its aftershocks as one burst.">
+<meta name="author" content="Shammunul Islam">
+<link rel="icon" href="data:,">
+<meta property="og:title" content="Japan: earthquakes of magnitude 5.5 and above, 1973 to 2026 · GIS map tutorials">
+<meta property="og:description" content="A country on four plates, with the March 2011 Tohoku earthquake and its aftershocks as one burst.">
+<meta property="og:image" content="https://shammun.github.io/gis-map-tutorials/media/themes/quakes_japan_800.jpg">
+<style>
+:root{--bg:#0b1020;--bg2:#0e1528;--panel:#111a30;--line:#24304f;--ink:#f1ede4;--soft:#d9d4c7;--muted:#9aa3b8;
+--amber:#f2b33d;--orange:#e8833a;--teal:#2aa198;--serif:Georgia,"DejaVu Serif","Times New Roman",serif;
+--sans:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,"DejaVu Sans",sans-serif;
+--mono:Consolas,"SFMono-Regular",Menlo,"DejaVu Sans Mono",monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;
+-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+img,video{max-width:100%;height:auto}
+a{color:var(--amber);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+nav{position:sticky;top:0;z-index:1000;background:rgba(11,16,32,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:6px;min-height:48px}
+nav .brand{font-family:var(--serif);font-weight:bold;font-size:17px;color:var(--ink);white-space:nowrap;padding:12px 8px 12px 0}
+nav .links{display:flex;gap:2px;margin-left:auto;min-width:0;font-size:15px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+nav .links::-webkit-scrollbar{display:none}
+nav .links a{color:var(--muted);padding:13px 10px;display:inline-block}
+nav .links a:hover{color:var(--ink);text-decoration:none}
+header.hero{padding:44px 0 36px;border-bottom:1px solid var(--line);
+background:radial-gradient(1100px 420px at 78% -10%,rgba(242,179,61,.13),transparent 60%),
+radial-gradient(900px 380px at 8% 0%,rgba(42,161,152,.10),transparent 60%)}
+.eyebrow{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+h1{font-family:var(--serif);font-size:clamp(34px,6.2vw,72px);line-height:1.06;margin:0 0 18px;font-weight:bold;letter-spacing:-.01em}
+h1 em{color:var(--orange);font-style:italic}
+.lede{font-family:var(--serif);font-style:italic;font-size:clamp(18px,2.1vw,24px);color:var(--soft);max-width:860px;margin:0 0 16px}
+.intro{max-width:820px;color:var(--soft);margin:0 0 12px}
+.stats{display:flex;flex-wrap:wrap;gap:12px 26px;margin:24px 0 0;padding:0;list-style:none;color:var(--muted);font-size:15px}
+.stats b{display:block;font-family:var(--serif);font-size:28px;color:var(--amber);font-weight:bold;line-height:1.1}
+section{padding:44px 0 10px}
+section h2{font-family:var(--serif);font-size:clamp(26px,3.6vw,42px);margin:0 0 10px;line-height:1.15}
+section .sub{color:var(--soft);max-width:840px;margin:0 0 12px}
+.strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;margin:20px 0 4px}
+.strip a{display:block;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel);aspect-ratio:16/10;min-height:44px}
+.strip img{width:100%;height:100%;object-fit:cover;display:block}
+.card{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;padding:30px 0;border-top:1px solid var(--line)}
+.card>div{min-width:0}
+.media figure{margin:0 0 14px}
+.media img.poster,.media video{width:100%;display:block;border-radius:10px;border:1px solid var(--line);background:#05070d}
+.media figcaption{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.media .under{display:flex;flex-wrap:wrap;gap:0 4px;font-size:14.5px}
+.media .under a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px 0 0}
+.card.portrait .media{max-width:520px}
+.kicker{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin:2px 0 8px}
+.card h3{font-family:var(--serif);font-size:clamp(24px,2.7vw,34px);line-height:1.15;margin:0 0 12px}
+.card p.what{color:var(--soft);margin:0 0 16px}
+.card h4{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:18px 0 8px;font-weight:600}
+ul.data{margin:0;padding:0;list-style:none;font-size:15px;color:var(--soft)}
+ul.data li{padding:0 0 8px}
+ul.data .lic{display:block;color:var(--muted);font-size:14px}
+ol.steps{margin:0;padding:0 0 0 22px;color:var(--soft);font-size:15.5px}
+ol.steps li{padding:0 0 7px}
+ol.steps li::marker{color:var(--teal);font-weight:700}
+p.tools{font-size:15px;color:var(--soft);margin:0}
+p.note{font-size:15px;color:var(--ink);background:#1b2440;border-left:4px solid var(--orange);padding:10px 12px;border-radius:4px;margin:14px 0 0}
+ul.credits{margin:0;padding:0;list-style:none;font-size:14px;color:var(--muted)}
+ul.credits li.author{color:var(--ink);font-weight:600;font-size:15px}
+pre{background:#070b17;border:1px solid var(--line);border-radius:8px;padding:12px 14px;overflow-x:auto;font-size:13.5px;
+line-height:1.5;color:#dfe6f5;font-family:var(--mono);margin:8px 0 0;max-width:100%;-webkit-overflow-scrolling:touch}
+code{font-family:var(--mono);font-size:.92em;color:#e9dfc6;overflow-wrap:anywhere}
+pre code{overflow-wrap:normal}
+details{border:1px solid var(--line);border-radius:8px;margin:14px 0 0;background:var(--panel)}
+details summary{cursor:pointer;min-height:44px;display:flex;flex-wrap:wrap;align-items:center;padding:8px 14px;font-size:15px;color:var(--ink);list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"▸";color:var(--amber);margin-right:10px}
+details[open] summary::before{content:"▾"}
+details pre{margin:0;border:0;border-top:1px solid var(--line);border-radius:0 0 8px 8px;max-height:70vh;overflow:auto}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border-radius:999px;
+border:1px solid var(--line);color:var(--ink);font-size:15px;background:var(--panel);font-family:var(--sans);cursor:pointer}
+.btn:hover{border-color:var(--amber);text-decoration:none;background:#16213d}
+.btn.primary{background:var(--amber);border-color:var(--amber);color:#1a1405;font-weight:700;font-size:16px;width:100%;min-height:52px}
+.btn.primary:hover{background:#ffc655}
+.tut{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:20px 0 0}
+.tut article{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:16px 16px 6px}
+.tut .n{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+.tut h3{font-family:var(--serif);font-size:20px;margin:4px 0 6px;line-height:1.25}
+.tut p{font-size:15px;color:var(--soft);margin:0 0 4px}
+.tut .l{display:flex;flex-wrap:wrap;gap:0 6px;font-size:15px}
+.tut .l a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px 0 0}
+.two{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.two>div{min-width:0}
+.two h3{font-family:var(--serif);font-size:21px;margin:0 0 8px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin-top:8px;min-width:560px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase}
+td{color:var(--soft)}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+#citymap{width:100%;height:60vh;min-height:320px;border-radius:10px;border:1px solid var(--line);background:#0e1528;margin:12px 0;z-index:1}
+.form{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:14px 0 0}
+.form label{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block;margin:0 0 4px}
+.form select,.form input[type=text]{width:100%;min-height:46px;border-radius:8px;border:1px solid var(--line);background:#070b17;
+color:var(--ink);font-size:16px;padding:0 12px;font-family:var(--sans)}
+.row{display:flex;gap:8px}
+.row input{flex:1;min-width:0}
+.checks{display:flex;flex-wrap:wrap;gap:6px 18px}
+.checks label{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:16px;text-transform:none;letter-spacing:0;color:var(--ink);margin:0}
+.checks input{width:22px;height:22px;accent-color:var(--amber)}
+#chosen{font-size:17px;color:var(--ink);margin:10px 0 0;font-weight:600}
+footer{margin-top:44px;border-top:1px solid var(--line);background:var(--bg2);padding:32px 0 48px;color:var(--muted);font-size:15px}
+footer p{max-width:900px;margin:0 0 10px}
+footer strong{color:var(--ink)}
+@media (min-width:720px){
+ .wrap{padding:0 28px}
+ body{font-size:17px}
+ header.hero{padding:76px 0 52px}
+ section{padding:64px 0 20px}
+ .card{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:36px;padding:42px 0;align-items:start}
+ .card.portrait{grid-template-columns:minmax(0,.8fr) minmax(0,1fr)}
+ .card.portrait .media{max-width:none}
+ .media{position:sticky;top:64px}
+ .btn.primary{width:auto}
+ .tut{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+ .two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .strip{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+ .form{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .form .wide{grid-column:1 / -1}
+ table{min-width:0}
+}
+
+.crumbs{font-size:14.5px;color:var(--muted);padding:14px 0 0;display:flex;flex-wrap:wrap;gap:0 8px;align-items:center}
+.crumbs a{display:inline-flex;align-items:center;min-height:44px;color:var(--amber)}
+.tiles{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin:22px 0 6px}
+.tile{display:block;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg2);color:var(--ink);min-width:0}
+.tile:hover{border-color:var(--amber);text-decoration:none}
+.tile .im{aspect-ratio:16/10;background:#05070d;overflow:hidden}
+.tile img{width:100%;height:100%;object-fit:cover;display:block}
+.tile.tall .im{aspect-ratio:16/13}
+.tile .tx{padding:12px 14px 14px}
+.tile .k{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin:0 0 4px}
+.tile h3{font-family:var(--serif);font-size:20px;line-height:1.2;margin:0 0 4px}
+.tile p{margin:0;color:var(--soft);font-size:15px;line-height:1.45}
+.feature{border:1px solid #3d3520;border-radius:14px;background:linear-gradient(180deg,rgba(242,179,61,.10),rgba(242,179,61,.02));padding:20px 18px 18px;margin-top:8px}
+.feature h2{margin-top:0}
+.feature .nums{display:flex;flex-wrap:wrap;gap:10px 26px;margin:14px 0 4px;padding:0;list-style:none;color:var(--muted);font-size:15px}
+.feature .nums b{display:block;font-family:var(--serif);font-size:26px;color:var(--amber);line-height:1.1}
+.back{margin:26px 0 0}
+.vars{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;margin:18px 0 10px}
+.var{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;border-top:1px solid var(--line);padding-top:18px}
+.var>div{min-width:0}
+.var h3{font-family:var(--serif);font-size:22px;margin:0 0 8px}
+.var p.what{margin:0 0 10px;color:var(--soft)}
+@media (min-width:481px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:860px){.var{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:26px}}
+@media (min-width:980px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}.tiles.four{grid-template-columns:repeat(4,minmax(0,1fr))}.feature{padding:28px 28px 24px}}
+
+.pick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+.pick>div{min-width:0}
+label.t{display:block;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.pick select,.pick input[type=text],.pick input[type=number]{width:100%;min-height:46px;background:var(--panel);color:var(--ink);
+border:1px solid var(--line);border-radius:8px;padding:0 12px;font-size:16px;font-family:var(--sans)}
+#xmap{height:340px;border:1px solid var(--line);border-radius:10px;margin-top:14px;background:var(--panel);z-index:1}
+#xlist{max-height:320px;overflow-y:auto;border:1px solid var(--line);border-radius:10px;margin-top:12px;background:var(--bg2)}
+#xlist button{display:flex;gap:8px;justify-content:space-between;align-items:center;width:100%;min-height:46px;padding:6px 12px;
+background:none;border:0;border-bottom:1px solid var(--line);color:var(--ink);font-size:15.5px;text-align:left;cursor:pointer;font-family:var(--sans)}
+#xlist button.on{background:rgba(242,179,61,.16)}
+#xlist button span.m{color:var(--muted);font-size:13.5px;text-align:right}
+#xcount,#xchosen,#xmsg{color:var(--soft);margin:10px 0 0;min-height:1.2em}
+.ticks{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.ticks label{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 12px;border:1px solid var(--line);
+border-radius:8px;background:var(--panel);font-size:15.5px;cursor:pointer}
+.ticks input{width:20px;height:20px;accent-color:var(--amber)}
+h4.s{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:22px 0 0}
+ul.choose{margin:10px 0 0;padding:0 0 0 20px;color:var(--soft)}
+ul.choose li{padding:0 0 4px}
+.open{font-size:18px!important;padding:14px 26px!important;min-height:56px!important}
+nav .links a.here{color:var(--ink)}
+@media (max-width:860px){.pick{grid-template-columns:repeat(2,minmax(0,1fr))}#xmap{height:300px}}
+@media (max-width:420px){.pick{grid-template-columns:minmax(0,1fr)}}
+
+.facts{display:flex;flex-wrap:wrap;gap:10px 26px;margin:6px 0 14px;padding:0;list-style:none;color:var(--muted);font-size:15px}
+.facts b{display:block;font-family:var(--serif);font-size:24px;color:var(--amber);line-height:1.15}
+.gifbox img{width:100%;max-width:520px;border-radius:10px;border:1px solid var(--line);display:block}
+.looks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.look{display:block;position:relative;border:2px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel);cursor:pointer;min-height:44px}
+.look img{width:100%;height:auto;display:block}
+.look span{display:block;padding:8px 10px 10px 38px;font-size:15px;min-height:44px}
+.look input{position:absolute;left:10px;bottom:11px;width:20px;height:20px;accent-color:var(--amber)}
+.look:has(input:checked){border-color:var(--amber)}
+@media (min-width:720px){.looks{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:1100px){.looks{grid-template-columns:repeat(5,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="brand" href="index.html">GIS map tutorials</a>
+<div class="links"><a href="index.html">Home</a><a href="explore-themes.html">World in motion</a><a href="explore-population.html">Population</a><a href="explore-economy.html">Economy</a><a href="explore-animals.html">Animals</a><a href="explore-polar-vortex.html">Polar vortex</a><a href="explore-sea-ice.html">Sea ice</a><a href="explore-earthquakes.html" class=here>Earthquakes</a><a href="https://github.com/shammun/gis-map-tutorials" target="_blank" rel="noopener">GitHub</a></div></div></nav>
+<div class="wrap"><div class="crumbs"><a href="index.html">Gallery</a><span>›</span><a href="explore-themes.html">World in motion</a><span>›</span><a href="explore-earthquakes.html">Earthquakes</a><span>›</span><span>Japan: earthquakes of magnitude 5.5 and above, 1973 to 2026</span></div></div>
+<main>
+<section style="padding-top:8px"><div class="wrap">
+<article class="card" id="quakes-japan">
+<div class="media">
+<figure><figcaption>The poster (tap for full size)</figcaption><a id="v_plink" href="media/themes/quakes_japan.jpg"><img id="v_poster" class="poster" width="800" height="450" src="media/themes/quakes_japan_800.jpg" alt="Japan: earthquakes of magnitude 5.5 and above, 1973 to 2026: the poster"></a></figure>
+<figure><figcaption id="v_vcap">The video</figcaption><video id="v_video" controls muted loop playsinline preload="none" poster="media/themes/quakes_japan_800.jpg" width="800" height="450"><source src="media/themes/quakes_japan.mp4" type="video/mp4"></video></figure>
+<figure id="v_giffig" style="display:none"><figcaption>The GIF</figcaption><img id="v_gif" class="poster" width="640" height="360" alt="Japan: earthquakes of magnitude 5.5 and above, 1973 to 2026: the GIF"></figure>
+<div class="under"><a id="v_l_jpg" href="media/themes/quakes_japan.jpg">Poster, full size (JPG)</a><a id="v_l_mp4" href="media/themes/quakes_japan.mp4">Video (MP4)</a><a id="v_l_gif" href="media/themes/quakes_japan.gif">GIF</a><a id="v_l_json" href="media/themes/quakes_japan.json">Recorded parameters (JSON)</a></div>
+<h4 style="margin-top:14px">Looks: pick one by its picture</h4><p class="what" style="font-size:14.5px;color:var(--muted)">The same map in its own look and in 5 themes. Tap one: the poster changes (and the film and GIF, where that look has one), and so do the command and the Python call below (the only difference is <code>--theme</code>; the command makes the poster, the GIF and the film of that look on your machine).</p><div class="looks" style="grid-template-columns:repeat(2,minmax(0,1fr))"><label class="look"><input type="radio" name="v_look" value="0" checked><img loading="lazy" width="320" height="180" src="media/themes/quakes_japan_800.jpg" alt="This map in the look own look"><span>own look</span></label><label class="look"><input type="radio" name="v_look" value="1"><img loading="lazy" width="320" height="180" src="media/themes/variants/quakes_japan__ocean_deep_480.jpg" alt="This map in the look ocean_deep"><span>ocean deep</span></label><label class="look"><input type="radio" name="v_look" value="2"><img loading="lazy" width="320" height="180" src="media/themes/variants/quakes_japan__blueprint_480.jpg" alt="This map in the look blueprint"><span>blueprint</span></label><label class="look"><input type="radio" name="v_look" value="3"><img loading="lazy" width="320" height="180" src="media/themes/variants/quakes_japan__chalkboard_480.jpg" alt="This map in the look chalkboard"><span>chalkboard</span></label><label class="look"><input type="radio" name="v_look" value="4"><img loading="lazy" width="320" height="180" src="media/themes/variants/quakes_japan__night_satellite_480.jpg" alt="This map in the look night_satellite"><span>night satellite</span></label><label class="look"><input type="radio" name="v_look" value="5"><img loading="lazy" width="320" height="180" src="media/themes/variants/quakes_japan__risograph_dark_480.jpg" alt="This map in the look risograph_dark"><span>risograph dark</span></label></div><script type="application/json" id="v_data">[{"theme": "", "poster": "media/themes/quakes_japan.jpg", "small": "media/themes/quakes_japan_800.jpg", "video": "media/themes/quakes_japan.mp4", "gif": "media/themes/quakes_japan.gif", "json": "media/themes/quakes_japan.json", "command": "python -m gismaps.themes quakes make --preset japan --outputs poster,gif,video --full", "python": "from gismaps import themes\n\nmade = themes.make('quakes', preset='japan', outputs=('poster', 'gif', 'video'), fast=False)\nprint(made[\"poster\"], made[\"video\"], made[\"gif\"])", "cap": "The video"}, {"theme": "ocean_deep", "poster": "media/themes/variants/quakes_japan__ocean_deep.jpg", "small": "media/themes/variants/quakes_japan__ocean_deep.jpg", "video": "", "gif": "", "json": "media/themes/variants/quakes_japan__ocean_deep.json", "command": "python -m gismaps.themes quakes make --preset japan --theme ocean_deep --outputs poster,gif,video --full", "python": "from gismaps import themes\nmade = themes.make(\"quakes\", preset=\"japan\", theme=\"ocean_deep\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)", "cap": "The video (quick size, 1280 \u00d7 720; the command below makes it 1920 \u00d7 1080)"}, {"theme": "blueprint", "poster": "media/themes/variants/quakes_japan__blueprint.jpg", "small": "media/themes/variants/quakes_japan__blueprint.jpg", "video": "", "gif": "", "json": "media/themes/variants/quakes_japan__blueprint.json", "command": "python -m gismaps.themes quakes make --preset japan --theme blueprint --outputs poster,gif,video --full", "python": "from gismaps import themes\nmade = themes.make(\"quakes\", preset=\"japan\", theme=\"blueprint\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)", "cap": "The video (quick size, 1280 \u00d7 720; the command below makes it 1920 \u00d7 1080)"}, {"theme": "chalkboard", "poster": "media/themes/variants/quakes_japan__chalkboard.jpg", "small": "media/themes/variants/quakes_japan__chalkboard.jpg", "video": "", "gif": "", "json": "media/themes/variants/quakes_japan__chalkboard.json", "command": "python -m gismaps.themes quakes make --preset japan --theme chalkboard --outputs poster,gif,video --full", "python": "from gismaps import themes\nmade = themes.make(\"quakes\", preset=\"japan\", theme=\"chalkboard\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)", "cap": "The video (quick size, 1280 \u00d7 720; the command below makes it 1920 \u00d7 1080)"}, {"theme": "night_satellite", "poster": "media/themes/variants/quakes_japan__night_satellite.jpg", "small": "media/themes/variants/quakes_japan__night_satellite.jpg", "video": "", "gif": "", "json": "media/themes/variants/quakes_japan__night_satellite.json", "command": "python -m gismaps.themes quakes make --preset japan --theme night_satellite --outputs poster,gif,video --full", "python": "from gismaps import themes\nmade = themes.make(\"quakes\", preset=\"japan\", theme=\"night_satellite\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)", "cap": "The video (quick size, 1280 \u00d7 720; the command below makes it 1920 \u00d7 1080)"}, {"theme": "risograph_dark", "poster": "media/themes/variants/quakes_japan__risograph_dark.jpg", "small": "media/themes/variants/quakes_japan__risograph_dark.jpg", "video": "", "gif": "", "json": "media/themes/variants/quakes_japan__risograph_dark.json", "command": "python -m gismaps.themes quakes make --preset japan --theme risograph_dark --outputs poster,gif,video --full", "python": "from gismaps import themes\nmade = themes.make(\"quakes\", preset=\"japan\", theme=\"risograph_dark\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)", "cap": "The video (quick size, 1280 \u00d7 720; the command below makes it 1920 \u00d7 1080)"}]</script><script>(function(){
+  var V = JSON.parse(document.getElementById("v_data").textContent), $ = function(i){ return document.getElementById(i); };
+  function show(i){ var d = V[i], v = $("v_video");
+    $("v_poster").src = d.small; $("v_plink").href = d.poster; $("v_l_jpg").href = d.poster; $("v_l_mp4").href = d.video; $("v_l_json").href = d.json;
+    if($("v_l_gif")){ $("v_l_gif").href = d.gif || "#"; $("v_l_gif").style.display = d.gif ? "" : "none"; }
+    v.pause(); v.parentNode.style.display = d.video ? "" : "none"; $("v_l_mp4").style.display = d.video ? "" : "none";
+    if(d.video){ v.poster = d.small; v.querySelector("source").src = d.video; v.load(); } $("v_vcap").textContent = d.cap;
+    $("v_giffig").style.display = (d.theme && d.gif) ? "" : "none"; if(d.theme && d.gif){ $("v_gif").src = d.gif; }
+    $("v_cmd").textContent = d.command; $("v_py").textContent = d.python;
+    $("v_own_only").style.display = $("v_own_only2").style.display = d.theme ? "none" : ""; $("v_theme_only").style.display = d.theme ? "" : "none"; }
+  [].forEach.call(document.querySelectorAll('input[name="v_look"]'), function(x){ x.addEventListener("change", function(){ show(+x.value); }); });
+})();</script>
+</div>
+<div class="text">
+<p class="kicker">World in motion · Earthquakes</p>
+<h3>Japan: earthquakes of magnitude 5.5 and above, 1973 to 2026</h3>
+<ul class="facts"><li><b>1,412</b>earthquakes</li><li><b>M 9.1</b>the largest</li><li><b>2011</b>busiest year</li></ul>
+<p class="what">1,412 earthquakes of magnitude 5.5 and above, Japan, from 1973 to 31 October 2026: about 26 a year. Each adds the same dot of light, so brightness is how often the ground broke there.</p><p class="what">The largest is magnitude 9.1 on 11 March 2011 (2011 Great Tohoku Earthquake, Japan), then magnitude 8.2 on 25 September 2003 (2003 Tokachi-Oki Earthquake). The busiest year is 2011 with 268 earthquakes.</p>
+<p class="note">A dot is far smaller than the fault that broke. The catalogue holds fewer moderate earthquakes in its early decades, when there were fewer instruments.</p>
+<div class="btns"><a class="btn primary" href="https://colab.research.google.com/github/shammun/gis-map-tutorials/blob/main/tutorials/themes/06_earthquakes_colab.ipynb" target="_blank" rel="noopener">Reproduce this: Open in Colab</a>
+<a class="btn" href="https://colab.research.google.com/github/shammun/gis-map-tutorials/blob/main/tutorials/themes/07_world_custom_colab.ipynb" target="_blank" rel="noopener">Make your own: Open in Colab</a>
+<a class="btn" href="explore-earthquakes.html#make">Set up your own here</a> <a class="btn" href="tutorials/06_earthquakes.html">Read the notebook</a></div>
+<h4>Make this one again</h4>
+<p class="what" style="font-size:15px">1 · Install (Python 3.10 or newer; no key, no account):</p>
+<pre>pip install &quot;gismaps[themes] @ git+https://github.com/shammun/gis-map-tutorials&quot;</pre>
+<p class="what" style="font-size:15px;margin-top:10px">2 · One command makes the poster, the GIF and the video of this page:</p>
+<pre id="v_cmd">python -m gismaps.themes quakes make --preset japan --outputs poster,gif,video --full</pre>
+<div id="v_own_only"><p class="what" style="font-size:15px;margin-top:10px">The same as the tutorial script of the repository (from a clone):</p>
+<pre>python tutorials/themes/06_earthquakes.py --preset japan --outputs poster,gif,video --full --data recorded</pre></div>
+<p class="what" style="font-size:15px;margin-top:10px">In Python:</p>
+<pre id="v_py">from gismaps import themes
+
+made = themes.make(&#x27;quakes&#x27;, preset=&#x27;japan&#x27;, outputs=(&#x27;poster&#x27;, &#x27;gif&#x27;, &#x27;video&#x27;), fast=False)
+print(made[&quot;poster&quot;], made[&quot;video&quot;], made[&quot;gif&quot;])</pre>
+<div id="v_own_only2"><p class="what" style="font-size:15px;margin-top:10px">Or in the Colab notebook: set the form of the Settings cell to these values, then Runtime ▸ Run all.</p>
+<pre>PRESET = &quot;japan&quot;
+DATA = &quot;recorded&quot;
+MAKE_POSTER = True
+MAKE_GIF = True
+MAKE_VIDEO = True
+FULL_SIZE = True</pre></div>
+<p class="what" id="v_theme_only" style="font-size:15px;margin-top:10px;display:none">In Colab: open the make-your-own notebook (button above), choose this topic and put the name of the look in <code>THEME</code>. The Map Studio has no scene for this map, so a theme keeps the map's own layout, data and numbers and changes its colours: the ground, land, coast, type, accent and the palette of the glow. The glow of light needs a dark ground, so this map takes the dark themes (ocean_deep, chalkboard, blueprint, night_satellite, classic_dark, and risograph_dark: the risograph look on a deep indigo ground). The record of each look is linked under the pictures.</p>
+<p class="what" style="font-size:14.5px;color:var(--muted)">The recorded parameters and the numbers printed on this picture: <a href="media/themes/quakes_japan.json">quakes_japan.json</a>. Without <code>--full</code> the same command makes a quick small version (1280 × 720).</p>
+<p class="what" style="font-size:14.5px;color:var(--muted)">Every picture and frame carries the line “Map created by Shammunul Islam”. When you change the map, put your own name: <code>--author "Your Name"</code> (or <code>AUTHOR</code> in the Colab form); <code>--no-author</code> leaves the line out. The data credits stay.</p>
+<h4>Data and credits</h4><ul class="data"><li><a href="https://earthquake.usgs.gov/earthquakes/search/" target="_blank" rel="noopener">ANSS Comprehensive Earthquake Catalog (ComCat), U.S. Geological Survey</a><span class="lic">U.S. public domain; credit the USGS</span></li><li><a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth land, coast, borders and places</a><span class="lic">public domain</span></li><li><a href="https://www.geoboundaries.org" target="_blank" rel="noopener">Boundary lines of districts: geoBoundaries gbOpen (drawn on country maps)</a><span class="lic">each layer under its own open licence, named on the frame (most are CC BY 4.0); cite Runfola et al. (2020)</span></li></ul>
+<h4>Steps</h4><ol class="steps"><li>Take the earthquakes from the shipped catalogue (magnitude 5.5 and above since 1960) or ask the USGS event service, in pieces of at most 20,000</li><li>Project the epicentres onto the map (Equal Earth centred on the Pacific for the world, Lambert azimuthal for a region)</li><li>For each frame, add one dot of light for every earthquake so far (an additive buffer blurred at two scales) and tone-map it</li><li>Ring the largest earthquakes for a year when they happen; name the largest so far</li><li>Add the year, the count, the bars of every year and the credits; on the poster name the six largest</li></ol>
+<h4>Tools</h4><p class="tools">numpy · scipy · pyproj · cartopy · matplotlib · ffmpeg</p>
+<details><summary>The full Python code: the tutorial script (tutorials/themes/06_earthquakes.py)</summary><pre><code># %% [markdown]
+# # World in motion 6 · Earthquakes: half a century of ruptures, added up as light
+#
+# **The idea.** One earthquake is a dot. Fifty years of them, each adding the same small light, draw the edges of
+# the plates without a single line being drawn: the brightness is how often the ground broke there. The largest
+# earthquakes ring when they happen, the bars count every year, and the big year and the playhead of the bars are
+# the same clock.
+#
+# **What you get.** A poster (PNG), a GIF and a video (MP4): any of them, ticked in the form.
+#
+# **Data (open, no key, no account).** The ANSS Comprehensive Earthquake Catalog (ComCat) of the U.S. Geological
+# Survey (public domain). The world&#x27;s earthquakes of magnitude 5.5 and above since 1960 ship with the repository as
+# one small file; a lower magnitude for a country, or a circle round a point, is read from the USGS event service
+# and cached.
+#
+# **Read this before you trust the picture.** A dot is far smaller than the fault that broke: the rupture of a
+# magnitude 9 earthquake is hundreds of kilometres long. Every earthquake adds the same light whatever its size, so
+# the map shows how often, not how much energy. The catalogue holds fewer moderate earthquakes in its early decades,
+# when there were fewer instruments, and the last year is not complete.
+#
+# Steps: Settings → 1 a place on the map (optional) → 2 the choices → 3 make the map → 4 the numbers → check → download.
+
+# %% [markdown]
+# ## Settings
+# Fill in the form (on Google Colab it is a form with lists and tick boxes; anywhere else, edit the values). The
+# checks at the bottom of the cell **stop** the notebook with a plain message if a setting cannot work.
+#
+# * `PRESET`: a ready-made map. Set it to `none` to use your own choices below it.
+# * `DATA`: `latest` (the default) makes the ready-made map up to the newest data on record when you run it (the
+#   newest month of earthquakes, the newest year of sea ice or of the World Bank table); `recorded` makes it with the
+#   years recorded on the site, for an exact copy of the pictures there. The data version used is printed under the
+#   map and written in the JSON record.
+# * `REGION`: `world`, a region from the list, or a country (&quot;Japan&quot;, &quot;Chile&quot;, &quot;Turkey&quot;).
+# * `POINT` (or a tap on the map of step 1) with `RADIUS_KM`: the earthquakes within that distance of the point.
+# * `YEARS`: first and last year. `MIN_MAGNITUDE`: the smallest magnitude to draw (5.5 and above need no download;
+#   for the whole world at least 4.5).
+# * `BOUNDARIES`: `default` (country borders; the districts on a country map), `none`, `country`, `admin1`, `admin2`.
+# * `AUTHOR`: the name in the credit line &quot;Map created by ...&quot; on every picture and frame. Put your own name when you
+#   change the map; leave it empty for no line.
+# * `MAKE_POSTER`, `MAKE_GIF`, `MAKE_VIDEO`: the outputs. FAST (the default) draws 1280 × 720 px and a short clip at
+#   12 frames a second: one to three minutes on free Colab. `FULL_SIZE` draws the poster at 3840 × 2160 px and the
+#   video at 1920 × 1080 px, 30 frames a second.
+#
+# The same from a terminal, for any ready-made map:
+# `python tutorials/themes/06_earthquakes.py --preset world_m6 --outputs poster,gif,video --full` (add `--data recorded` for the years recorded on the site)
+
+# %%
+import os
+import sys
+
+PRESET = &quot;world_m6&quot;  #@param [&quot;world_m6&quot;, &quot;japan&quot;, &quot;sumatra&quot;, &quot;none&quot;]
+DATA = &quot;latest&quot;  #@param [&quot;latest&quot;, &quot;recorded&quot;]
+REGION = &quot;world&quot;  #@param [&quot;world&quot;, &quot;pacific_rim&quot;, &quot;asia&quot;, &quot;south_asia&quot;, &quot;southeast_asia&quot;, &quot;east_asia&quot;, &quot;middle_east&quot;, &quot;europe&quot;, &quot;africa&quot;, &quot;north_america&quot;, &quot;south_america&quot;, &quot;oceania&quot;, &quot;Japan&quot;, &quot;Indonesia&quot;, &quot;Chile&quot;, &quot;Turkey&quot;, &quot;Nepal&quot;, &quot;Bangladesh&quot;, &quot;Italy&quot;, &quot;New Zealand&quot;] {allow-input: true}
+POINT = &quot;&quot;  #@param {type:&quot;string&quot;}
+RADIUS_KM = 800  #@param {type:&quot;slider&quot;, min:100, max:3000, step:100}
+YEARS = &quot;1973-latest&quot;  #@param {type:&quot;string&quot;}
+MIN_MAGNITUDE = 6.0  #@param {type:&quot;slider&quot;, min:2.5, max:8, step:0.5}
+BOUNDARIES = &quot;default&quot;  #@param [&quot;default&quot;, &quot;none&quot;, &quot;country&quot;, &quot;admin1&quot;, &quot;admin2&quot;]
+AUTHOR = &quot;Shammunul Islam&quot;  #@param {type:&quot;string&quot;}
+MAKE_POSTER = True  #@param {type:&quot;boolean&quot;}
+MAKE_GIF = True  #@param {type:&quot;boolean&quot;}
+MAKE_VIDEO = True  #@param {type:&quot;boolean&quot;}
+FULL_SIZE = False  #@param {type:&quot;boolean&quot;}
+OUT_DIR = os.environ.get(&quot;GIS_OUT&quot;, &quot;&quot;)          # output folder; &quot;&quot; = /content/out on Google Colab, ./out anywhere else
+
+from gismaps import nb, themes                   # nb: show(), video(), STOP checks, PASS / FAIL; themes: the maps
+from gismaps.themes import pick                  # the map to tap, and the form set from outside
+
+pick.settings_from_env(globals())                # (--preset NAME --outputs poster,gif,video --full, or GIS_THEME_SETTINGS)
+TOPIC = &quot;quakes&quot;
+OUTPUTS = tuple(k for k, on in ((&quot;poster&quot;, MAKE_POSTER), (&quot;gif&quot;, MAKE_GIF), (&quot;video&quot;, MAKE_VIDEO)) if on)
+nb.stop_unless(len(OUTPUTS) &gt; 0, &quot;tick at least one of MAKE_POSTER, MAKE_GIF, MAKE_VIDEO&quot;)
+nb.stop_unless(PRESET == &quot;none&quot; or PRESET in themes.presets(TOPIC),
+               f&quot;PRESET = {PRESET!r}: choose none or one of {&#x27;, &#x27;.join(themes.presets(TOPIC))}&quot;)
+OUT = nb.out_dir(OUT_DIR)
+nb.stop_unless(DATA in (&quot;latest&quot;, &quot;recorded&quot;), f&quot;DATA = {DATA!r}: choose latest or recorded&quot;)
+print(&quot;ready-made map:&quot;, PRESET, &quot;| data:&quot;, DATA, &quot;| outputs:&quot;, &quot;, &quot;.join(OUTPUTS), &quot;|&quot;, &quot;FULL&quot; if FULL_SIZE else &quot;FAST&quot;, &quot;| folder:&quot;, OUT)
+
+# %% [markdown]
+# ## 1 · A place on the map (optional)
+# Tap the map: the map shows the earthquakes within `RADIUS_KM` of that point (set `PRESET` to `none` to use it). On Google Colab the tap is sent to Python and the place is named under the map; then
+# run the cells below again (Runtime ▸ Run after). Anywhere else, copy the &quot;lat, lon&quot; shown under the map into `POINT`.
+# The map is a Leaflet map on OpenStreetMap tiles; the code loads it, you write no JavaScript.
+
+# %%
+pick.pick_on_map(start=(20.0, 110.0), zoom=3, prompt=&quot;Tap the map to choose a point.&quot;)
+
+# %% [markdown]
+# ## 2 · The choices
+# A ready-made map is a named set of choices; with `PRESET = &quot;none&quot;` the choices are the values of the form.
+# `themes.clean` fills in every choice you did not make and refuses a value that cannot work, before anything is
+# downloaded. `python -m gismaps.themes quakes list` prints the same list in a terminal.
+
+# %%
+if PRESET != &quot;none&quot;:
+    CHOICES = dict(themes.presets(TOPIC)[PRESET][&quot;params&quot;])
+    print(&quot;ready-made map:&quot;, themes.presets(TOPIC)[PRESET][&quot;title&quot;])
+else:
+    CHOICES = dict(region=REGION, point=pick.point(POINT), radius_km=RADIUS_KM, years=YEARS, min_magnitude=MIN_MAGNITUDE, boundaries=BOUNDARIES)
+try:
+    CHOICES = themes.clean(TOPIC, CHOICES)
+except (ValueError, TypeError) as err:
+    nb.stop_unless(False, str(err))
+CHOICES[&quot;author&quot;] = AUTHOR
+for name, value in CHOICES.items():
+    print(f&quot;  {name:&lt;14} = {value!r}&quot;)
+
+from gismaps.themes import quakes
+
+print()
+print(quakes.listing())
+
+# %% [markdown]
+# ## 3 · Make the map
+# One call does the work: `themes.make`. It
+
+# 1. takes the earthquakes from the shipped catalogue, or asks the USGS event service in pieces of at most 20,000;
+# 2. projects the epicentres (Equal Earth centred on the Pacific for the world, Lambert azimuthal for a region);
+# 3. for every frame adds one dot of light per earthquake so far, blurs the sum at two scales and tone-maps it;
+# 4. rings the largest earthquakes, names the largest so far, counts every year in the bars and adds the credits.
+#
+# Next to the pictures it writes a small JSON file with the choices, the command and the numbers printed on the
+# frame, so the same map can be made again later.
+
+# %%
+try:
+    if PRESET != &quot;none&quot;:
+        made = themes.make(TOPIC, preset=PRESET, data=DATA, author=AUTHOR, outputs=OUTPUTS, fast=not FULL_SIZE, out_dir=OUT)
+    else:
+        made = themes.make(TOPIC, outputs=OUTPUTS, fast=not FULL_SIZE, out_dir=OUT, **CHOICES)
+except (ValueError, OSError, ImportError) as err:
+    nb.stop_unless(False, str(err))
+print(&quot;data used:&quot;, made[&quot;facts&quot;].get(&quot;data_version&quot;, &quot;see the JSON record&quot;))     # the exact data version of this map
+if made[&quot;poster&quot;]:
+    nb.show(made[&quot;poster&quot;])
+
+# %%
+if made[&quot;video&quot;]:
+    nb.video(made[&quot;video&quot;])
+if made[&quot;gif&quot;]:
+    pick.show_gif(made[&quot;gif&quot;])
+
+# %% [markdown]
+# ## 4 · What the picture is made of
+# `made[&quot;facts&quot;]` holds the count, the mean per year, the busiest year and the six largest earthquakes with the day
+# and the place as the USGS names it.
+
+# %%
+import json
+
+facts = made[&quot;facts&quot;]
+print(f&quot;{facts[&#x27;place&#x27;]}, {facts[&#x27;years&#x27;][0]} to {facts[&#x27;years&#x27;][1]} (newest earthquake drawn: {facts[&#x27;last_day&#x27;]}): &quot;
+      f&quot;{facts[&#x27;earthquakes&#x27;]:,} earthquakes of magnitude {facts[&#x27;min_magnitude&#x27;]:g} and above, {facts[&#x27;mean_per_year&#x27;]} a year&quot;)
+print(f&quot;busiest year: {facts[&#x27;busiest_year&#x27;][&#x27;year&#x27;]} ({facts[&#x27;busiest_year&#x27;][&#x27;count&#x27;]})&quot;)
+print(&quot;the largest:&quot;)
+for q in facts[&quot;largest&quot;]:
+    print(f&quot;  M {q[&#x27;magnitude&#x27;]:.1f}  {q[&#x27;day&#x27;]}  {q[&#x27;place&#x27;]}&quot;)
+
+# %% [markdown]
+# **The first and the last frame side by side.** `made[&quot;scene&quot;]` is the object that drew the frames:
+# `scene.draw(position, file, scale)` draws any moment again (position 0 is the first step, `scene.steps - 1` the
+# last). Every frame says what is not literal in it, shows the clock twice (the big date and the playhead of the
+# chart) and carries the credits of its data.
+
+# %%
+scene = made[&quot;scene&quot;]
+first = scene.draw(0, OUT / &quot;frame_first.png&quot;, 0.5)
+last = scene.draw(scene.steps - 1, OUT / &quot;frame_last.png&quot;, 0.5)
+nb.strip([first, last])
+print(&quot;made again with:&quot;, json.loads(made[&quot;json&quot;].read_text(encoding=&quot;utf-8&quot;))[&quot;command&quot;])
+
+# %% [markdown]
+# ## Check the outputs
+# The cell checks that every output asked for exists and is what it should be, and prints PASS or FAIL per check.
+
+# %%
+size = (3840, 2160) if FULL_SIZE else (1280, 720)
+checks = [(&quot;the record of the choices exists&quot;, made[&quot;json&quot;].exists()),
+          (&quot;the record names the author of the credit line&quot;, json.loads(made[&quot;json&quot;].read_text(encoding=&quot;utf-8&quot;))[&quot;author&quot;] == (AUTHOR.strip() or None))]
+if &quot;poster&quot; in OUTPUTS:
+    checks.append((f&quot;the poster is {size[0]} x {size[1]} px&quot;, made[&quot;poster&quot;] is not None and nb.image_size(made[&quot;poster&quot;]) == size))
+if &quot;video&quot; in OUTPUTS:
+    checks.append((&quot;the video exists and is not empty&quot;, made[&quot;video&quot;] is not None and made[&quot;video&quot;].stat().st_size &gt; 20_000))
+if &quot;gif&quot; in OUTPUTS:
+    checks.append((&quot;the GIF exists and is not empty&quot;, made[&quot;gif&quot;] is not None and made[&quot;gif&quot;].stat().st_size &gt; 20_000))
+checks += [(&quot;there are earthquakes on the map&quot;, facts[&quot;earthquakes&quot;] &gt;= 3),
+           (&quot;the largest is at least the smallest magnitude asked for&quot;, facts[&quot;largest&quot;][0][&quot;magnitude&quot;] &gt;= facts[&quot;min_magnitude&quot;])]
+if PRESET == &quot;world_m6&quot;:
+    checks.append((&quot;the two largest are the magnitude 9.1 earthquakes of 2004 (Sumatra) and 2011 (Tohoku)&quot;,
+                   {q[&quot;day&quot;] for q in facts[&quot;largest&quot;][:2]} == {&quot;2004-12-26&quot;, &quot;2011-03-11&quot;}))
+nb.verify(checks)
+
+# %% [markdown]
+# ## Download (Google Colab)
+# On Colab this zips the pictures and videos of the output folder and offers them as one download; anywhere else it
+# only says where they are.
+
+# %%
+nb.download(OUT)
+
+# %% [markdown]
+# ## Change it
+# * **A country**: `PRESET = &quot;none&quot;`, `REGION = &quot;Chile&quot;`, `MIN_MAGNITUDE = 5.5`.
+# * **A place you tap**: tap the map of step 1 (or `POINT = &quot;38.3, 142.4&quot;`) and set `RADIUS_KM = 600`,
+#   `MIN_MAGNITUDE = 4.5`: the code asks the USGS for that circle.
+# * **A longer history**: `YEARS = &quot;1900-2026&quot;` with `MIN_MAGNITUDE = 7`: only the largest earthquakes are on record
+#   that far back.
+# * **In Python**: `themes.make(&quot;quakes&quot;, region=&quot;Turkey&quot;, min_magnitude=5.0, years=&quot;1990-latest&quot;)`.
+# * **Credits to keep**: ANSS Comprehensive Catalog (ComCat), U.S. Geological Survey; Natural Earth; geoBoundaries
+#   when districts are drawn.
+</code></pre></details>
+<details><summary>The full Python code: the module that draws it (gismaps/themes/quakes.py)</summary><pre><code>&quot;&quot;&quot;Earthquakes: every earthquake above a magnitude, added up as light, year after year.
+
+Data: the ANSS Comprehensive Earthquake Catalog (ComCat) of the U.S. Geological Survey, read from its public event
+service (no key; U.S. public domain). A reduced copy of the world&#x27;s earthquakes of magnitude 5.5 and above since 1960
+ships with the repository; any other choice (a lower magnitude for a country, a circle round a point) is read live.
+
+The light is additive: every earthquake adds the same small dot, so the plate boundaries draw themselves from how
+often the ground breaks there. The largest earthquakes get a ring when they happen and a name on the poster.
+&quot;&quot;&quot;
+from __future__ import annotations
+
+import csv
+import datetime as dt
+import io
+
+import numpy as np
+
+from .native_look import col as _nl_col
+
+from . import core as K
+from . import placenames as PN
+from ..styles import common as C
+
+TITLE = &quot;Earthquakes&quot;
+API = &quot;https://earthquake.usgs.gov/fdsnws/event/1/{what}?format={fmt}&amp;starttime={a}&amp;endtime={b}&amp;minmagnitude={m}&amp;orderby=time-asc&amp;eventtype=earthquake&quot;
+CREDIT = &quot;Earthquakes: ANSS Comprehensive Catalog (ComCat), U.S. Geological Survey (public domain)&quot;
+SHIP = dict(name=&quot;quakes_m55_1960.npz&quot;, min_mag=5.5, first=1960)
+LIMIT = 19000
+
+PARAMS = {
+    &quot;region&quot;: dict(default=&quot;world&quot;, help=&quot;the map: &quot; + &quot;, &quot;.join(K.REGIONS) + &quot;, or a country&quot;, choices=list(K.REGIONS), free=True),
+    &quot;point&quot;: dict(default=&quot;&quot;, help=&#x27;or a point &quot;lat, lon&quot;: the earthquakes within radius_km of it&#x27;),
+    &quot;radius_km&quot;: dict(default=800.0, help=&quot;the radius round the point, in km&quot;),
+    &quot;years&quot;: dict(default=&quot;1973-latest&quot;, help=&quot;first and last year (the further back, the fewer moderate earthquakes are on record)&quot;),
+    &quot;min_magnitude&quot;: dict(default=6.0, help=&quot;the smallest magnitude to draw (5.5 and above come from the shipped file)&quot;),
+    &quot;boundaries&quot;: dict(default=&quot;default&quot;, help=&quot;boundary lines: default (country borders; districts on a country map), none, country, admin1, admin2&quot;),
+}
+PRESETS = {
+    &quot;world_m6&quot;: dict(title=&quot;Every earthquake of magnitude 6 and above, 1973 to 2026&quot;,
+                     blurb=&quot;About 140 a year: the Pacific rim and the Alpine-Himalayan belt draw themselves in light.&quot;,
+                     params=dict(region=&quot;world&quot;, min_magnitude=6.0, years=&quot;1973-2026&quot;)),
+    &quot;japan&quot;: dict(title=&quot;Japan: earthquakes of magnitude 5.5 and above, 1973 to 2026&quot;,
+                  blurb=&quot;A country on four plates, with the March 2011 Tohoku earthquake and its aftershocks as one burst.&quot;,
+                  params=dict(region=&quot;Japan&quot;, min_magnitude=5.5, years=&quot;1973-2026&quot;)),
+    &quot;sumatra&quot;: dict(title=&quot;Around Sumatra: earthquakes within 1,500 km of the 2004 rupture&quot;,
+                    blurb=&quot;The Sunda trench before and after 26 December 2004.&quot;,
+                    params=dict(point=&quot;3.3, 95.98&quot;, radius_km=1500.0, min_magnitude=5.5, years=&quot;1973-2026&quot;)),
+}
+
+
+def listing() -&gt; str:
+    return (f&quot;Shipped: the world&#x27;s earthquakes of magnitude {SHIP[&#x27;min_mag&#x27;]} and above since {SHIP[&#x27;first&#x27;]} (no download).\n&quot;
+            &quot;Lower magnitudes and later days are read from the USGS event service in pieces of at most 20,000 events.&quot;)
+
+
+# ------------------------------------------------------------------------------------------------------------- the data
+def _query(a: dt.date, b: dt.date, m: float, extra: str, log=print) -&gt; list[tuple]:
+    &quot;&quot;&quot;Events from a (inclusive) to b (exclusive); split in two when the service would refuse the size.&quot;&quot;&quot;
+    tag = f&quot;{a}_{b}_{m:g}&quot; + ((&quot;_&quot; + K.slug(extra)) if extra else &quot;&quot;)
+    url = API.format(what=&quot;count&quot;, fmt=&quot;text&quot;, a=a, b=b, m=m) + extra
+    try:
+        n = int(K.fetch(url, f&quot;quakes/count_{tag}.txt&quot;, 0.01, &quot;an earthquake count&quot;, log=lambda *x: None).read_text().strip())
+    except (OSError, ValueError):
+        n = 0
+    if n &gt; LIMIT and (b - a).days &gt; 2:
+        mid = a + (b - a) / 2
+        return _query(a, mid, m, extra, log) + _query(mid, b, m, extra, log)
+    p = K.fetch(API.format(what=&quot;query&quot;, fmt=&quot;csv&quot;, a=a, b=b, m=m) + extra, f&quot;quakes/{tag}.csv&quot;, max(0.2, n * 2.2e-4),
+                f&quot;USGS earthquakes {a} to {b}&quot;, log=lambda *x: None)
+    rows = []
+    for r in csv.DictReader(io.StringIO(p.read_text(encoding=&quot;utf-8&quot;))):
+        try:
+            t = np.datetime64(r[&quot;time&quot;].rstrip(&quot;Z&quot;), &quot;s&quot;)
+            rows.append((t, float(r[&quot;latitude&quot;]), float(r[&quot;longitude&quot;]), float(r[&quot;depth&quot;] or 0), float(r[&quot;mag&quot;]), r.get(&quot;place&quot;) or &quot;&quot;))
+        except (ValueError, KeyError):
+            continue
+    return rows
+
+
+def catalogue(y0: int, y1: int, min_mag: float, extra: str = &quot;&quot;, log=print) -&gt; dict:
+    &quot;&quot;&quot;The earthquakes of y0..y1 at or above ``min_mag``: dict(time (datetime64[s]), lat, lon, depth, mag, place).
+    ``extra`` is appended to the query (a box or a circle).&quot;&quot;&quot;
+    today = dt.date.today()
+    rows = []
+    step = 10 if min_mag &gt;= 6 else (4 if min_mag &gt;= 5 else 1)
+    for a in range(y0, y1 + 1, step):
+        b = min(a + step, y1 + 1)
+        end = dt.date(b, 1, 1)
+        if end &gt; today:
+            end = today.replace(day=1)                               # (whole months: the cache file name stays the same for a month)
+        if end &lt;= dt.date(a, 1, 1):
+            continue
+        rows += _query(dt.date(a, 1, 1), end, min_mag, extra, log)
+    if not rows:
+        return dict(time=np.array([], &quot;datetime64[s]&quot;), lat=np.array([]), lon=np.array([]), depth=np.array([]), mag=np.array([]), place=np.array([], str))
+    t, la, lo, de, ma, pl = zip(*rows)
+    return dict(time=np.array(t, &quot;datetime64[s]&quot;), lat=np.array(la), lon=np.array(lo), depth=np.array(de), mag=np.array(ma), place=np.array(pl, str))
+
+
+def save(d: dict, path) -&gt; None:
+    big = d[&quot;mag&quot;] &gt;= 7.0
+    np.savez_compressed(path, time=d[&quot;time&quot;].astype(&quot;datetime64[s]&quot;).astype(np.int64), lat=d[&quot;lat&quot;].astype(np.float32), lon=d[&quot;lon&quot;].astype(np.float32),
+                        depth=d[&quot;depth&quot;].astype(np.float32), mag=d[&quot;mag&quot;].astype(np.float32), big=np.where(big)[0].astype(np.int32),
+                        place=np.array([str(p) for p in d[&quot;place&quot;][big]]), source=CREDIT)
+
+
+def load(path) -&gt; dict:
+    with np.load(path, allow_pickle=False) as z:
+        place = np.full(len(z[&quot;mag&quot;]), &quot;&quot;, dtype=&quot;U120&quot;)
+        place[z[&quot;big&quot;]] = z[&quot;place&quot;]
+        return dict(time=z[&quot;time&quot;].astype(&quot;datetime64[s]&quot;), lat=z[&quot;lat&quot;].astype(float), lon=z[&quot;lon&quot;].astype(float), depth=z[&quot;depth&quot;].astype(float),
+                    mag=z[&quot;mag&quot;].astype(float), place=place)
+
+
+def events(y0: int, y1: int, min_mag: float, box=None, circle=None, log=print) -&gt; dict:
+    &quot;&quot;&quot;The earthquakes of a map. The shipped world file answers magnitude 5.5 and above up to its last day; anything
+    else is read from the USGS (cached).&quot;&quot;&quot;
+    d = None
+    if min_mag &gt;= SHIP[&quot;min_mag&quot;] and y0 &gt;= SHIP[&quot;first&quot;]:
+        p = K.shipped(SHIP[&quot;name&quot;], log)
+        if p is not None:
+            d = load(p)
+            last = d[&quot;time&quot;].max().astype(&quot;datetime64[D]&quot;).astype(object)
+            if y1 &gt; last.year:                                       # newer years than the file holds: add them live
+                try:
+                    more = catalogue(last.year + 1, y1, max(min_mag, SHIP[&quot;min_mag&quot;]), &quot;&quot;, log)
+                    d = {k: np.concatenate([d[k], more[k]]) for k in d}
+                except OSError as err:
+                    log(f&quot;the newest earthquakes could not be read ({err}); the map ends on {last}&quot;)
+    if d is None:
+        extra = &quot;&quot;
+        if circle is not None:
+            extra = f&quot;&amp;latitude={circle[0]:.3f}&amp;longitude={circle[1]:.3f}&amp;maxradiuskm={circle[2]:.0f}&quot;
+        elif box is not None and box[1] - box[0] &lt; 200:
+            w, e = box[0], box[1]
+            extra = f&quot;&amp;minlatitude={box[2]:.2f}&amp;maxlatitude={box[3]:.2f}&amp;minlongitude={w:.2f}&amp;maxlongitude={e:.2f}&quot;
+        d = catalogue(y0, y1, min_mag, extra, log)
+    yr = d[&quot;time&quot;].astype(&quot;datetime64[Y]&quot;).astype(int) + 1970
+    keep = (d[&quot;mag&quot;] &gt;= min_mag - 1e-6) &amp; (yr &gt;= y0) &amp; (yr &lt;= y1)
+    if circle is not None:
+        keep &amp;= PN.km(circle[0], circle[1], d[&quot;lat&quot;], d[&quot;lon&quot;]) &lt;= circle[2]
+    elif box is not None and box[1] - box[0] &lt; 200:
+        mid = (box[0] + box[1]) / 2
+        lon = (d[&quot;lon&quot;] - mid + 180) % 360 - 180 + mid
+        keep &amp;= (lon &gt;= box[0]) &amp; (lon &lt;= box[1]) &amp; (d[&quot;lat&quot;] &gt;= box[2]) &amp; (d[&quot;lat&quot;] &lt;= box[3])
+    order = np.argsort(d[&quot;time&quot;][keep])
+    return {k: v[keep][order] for k, v in d.items()}
+
+
+def short_place(place: str) -&gt; str:
+    &quot;&quot;&quot;The USGS place text without its distance prefix (&quot;94 km SSE of X, Japan&quot; -&gt; &quot;near X, Japan&quot;).&quot;&quot;&quot;
+    import re
+
+    m = re.match(r&quot;^\s*\d+\s*km\s+[NSEW]{1,3}\s+of\s+(.*)$&quot;, place)
+    return (&quot;near &quot; + m.group(1)) if m else place
+
+
+# ------------------------------------------------------------------------------------------------------------ the scene
+class Quakes(K.Scene):
+    topic = &quot;quakes&quot;
+
+    def __init__(self, region=&quot;world&quot;, point=&quot;&quot;, radius_km=800.0, years=&quot;1973-latest&quot;, min_magnitude=6.0, boundaries=&quot;default&quot;, log=print):
+        self.log, self.boundaries = log, boundaries
+        self.mmin = float(min_magnitude)
+        if not 2.5 &lt;= self.mmin &lt;= 8.5:
+            raise ValueError(&quot;min_magnitude is between 2.5 and 8.5&quot;)
+        pt = K.parse_point(point)
+        self.circle = None
+        if pt is not None:
+            r = float(radius_km)
+            self.circle = (pt[0], pt[1], r)
+            self.place = K.resolve_place(None, pt, 2 * r / 111.0 * 1.12, None)
+            self.place[&quot;name&quot;] = f&quot;within {r:,.0f} km of {abs(pt[0]):.1f}°{&#x27;N&#x27; if pt[0] &gt;= 0 else &#x27;S&#x27;}, {abs(pt[1]):.1f}°{&#x27;E&#x27; if pt[1] &gt;= 0 else &#x27;W&#x27;}&quot;
+        else:
+            self.place = K.resolve_place(None, None, 20, region)
+        this_year = dt.date.today().year
+        y0, y1 = K.parse_years(years, 1900, this_year)
+        if self.place[&quot;kind&quot;] == &quot;world&quot; and self.mmin &lt; 4.5:
+            raise ValueError(&quot;for the whole world use min_magnitude 4.5 or more (there are too many smaller earthquakes for one map)&quot;)
+        self.world = self.place[&quot;kind&quot;] == &quot;world&quot;
+        d = events(y0, y1, self.mmin, None if self.world else self.place[&quot;box&quot;], self.circle, log)
+        if len(d[&quot;mag&quot;]) &lt; 3:
+            raise ValueError(f&quot;fewer than three earthquakes of magnitude {self.mmin:g} and above here in {y0}-{y1}; lower min_magnitude&quot;)
+        self.d = d
+        self.y0, self.y1 = y0, y1
+        self.last_day = d[&quot;time&quot;].max().astype(&quot;datetime64[D]&quot;)
+        self.t = (d[&quot;time&quot;] - np.datetime64(f&quot;{y0}-01-01&quot;, &quot;s&quot;)).astype(float) / (365.2425 * 86400.0)      # years since the start
+        self.span = float(min(y1 + 1 - y0, (np.datetime64(dt.date.today()) - np.datetime64(f&quot;{y0}-01-01&quot;)).astype(float) / 365.2425))
+        self.steps = int(np.ceil(self.span * 12)) + 1                  # one step a month
+        yr = d[&quot;time&quot;].astype(&quot;datetime64[Y]&quot;).astype(int) + 1970
+        self.years = list(range(y0, y1 + 1))
+        self.per_year = np.array([(yr == y).sum() for y in self.years], float)
+        self.big = np.argsort(-d[&quot;mag&quot;], kind=&quot;stable&quot;)[: 6]
+        self.ring_mag = float(max(self.mmin + 1.0, np.sort(d[&quot;mag&quot;])[-min(len(d[&quot;mag&quot;]), 40)]))
+        k = int(self.big[0])
+        self.poster_pos = float(self.steps - 1)
+        what = f&quot;magnitude {self.mmin:g} and above&quot;
+        where = &quot;the world&quot; if self.world else self.place[&quot;name&quot;]
+        self.title = (f&quot;Every earthquake of {what}, {y0} to {y1}&quot; if self.world else f&quot;Earthquakes of {what}: {where}, {y0} to {y1}&quot;)
+        self.subtitle = &quot;Each earthquake adds one dot of light, so the brightest places are where the ground breaks most often. Rings mark the largest.&quot;
+        self.stem = f&quot;quakes_{self.place[&#x27;key&#x27;]}_m{str(self.mmin).replace(&#x27;.&#x27;, &#x27;p&#x27;)}&quot;
+        self.facts = dict(place=where, years=[y0, y1], last_day=str(self.last_day),
+                          data_version=f&quot;USGS ComCat, read {dt.date.today()}; newest earthquake drawn {self.last_day}&quot;, min_magnitude=self.mmin, earthquakes=int(len(d[&quot;mag&quot;])),
+                          mean_per_year=round(float(len(d[&quot;mag&quot;]) / self.span), 1),
+                          busiest_year=dict(year=int(self.years[int(np.argmax(self.per_year))]), count=int(self.per_year.max())),
+                          largest=[dict(magnitude=round(float(d[&quot;mag&quot;][j]), 1), day=str(d[&quot;time&quot;][j].astype(&quot;datetime64[D]&quot;)), place=str(d[&quot;place&quot;][j]),
+                                        lat=float(d[&quot;lat&quot;][j]), lon=float(d[&quot;lon&quot;][j])) for j in self.big])
+        self.credits = [CREDIT, &quot;Coast and borders: Natural Earth (public domain)&quot;]
+        self._static = {}
+
+    def timeline(self, fast, fps):
+        return K.linear_timeline(self.steps, fps, 9.0 if fast else 26.0, 1.5 if fast else 4.0)
+
+    def static(self, scale: float) -&gt; dict:
+        key = round(scale, 3)
+        if key in self._static:
+            return self._static[key]
+        w, h = int(round(K.MAP[2] * scale)), int(round(K.MAP[3] * scale))
+        if self.world:
+            g = K.fit_grid((-30.0, 330.0, -60.0, 82.0), w, h, proj=&quot;+proj=eqearth +lon_0=150&quot;)
+            valid = g.valid()
+        else:
+            g = K.fit_grid(self.place[&quot;box&quot;], w, h)
+            valid = np.ones((h, w), bool)
+        ground = g.ground()
+        ground[~valid] = C.rgb(C.BG)
+        lines, credits = K.boundary_layer(g, self.place, self.boundaries, k=scale, log=self.log)
+        for c in credits:
+            if c != &quot;Natural Earth&quot; and f&quot;Boundaries: {c}&quot; not in self.credits:
+                self.credits.append(f&quot;Boundaries: {c}&quot;)
+        x, y = g.xy(self.d[&quot;lon&quot;], self.d[&quot;lat&quot;])
+        st = dict(grid=g, ground=ground, lines=lines, x=np.nan_to_num(x, nan=-9.0), y=np.nan_to_num(y, nan=-9.0),
+                  places=[] if self.world else [(n, px / scale, py / scale) for n, px, py in K.places(g, 6, 160 * scale, 80 * scale)])
+        full = C.glow(np.c_[st[&quot;x&quot;], st[&quot;y&quot;]], np.ones(len(st[&quot;x&quot;]), np.float32), (h, w), core=1.1 * scale, halo=5.0 * scale, halo_gain=0.55)
+        st[&quot;gain&quot;] = 2.4 / max(float(np.percentile(full[full &gt; 0], 99.5)), 1e-6)
+        if self.circle is not None:
+            th = np.radians(np.arange(0, 361, 2))
+            la0, lo0, r = self.circle
+            lat = np.degrees(np.arcsin(np.sin(np.radians(la0)) * np.cos(r / 6371) + np.cos(np.radians(la0)) * np.sin(r / 6371) * np.cos(th)))
+            lon = lo0 + np.degrees(np.arctan2(np.sin(th) * np.sin(r / 6371) * np.cos(np.radians(la0)), np.cos(r / 6371) - np.sin(np.radians(la0)) * np.sin(np.radians(lat))))
+            cx, cy = g.xy(lon, lat)
+            st[&quot;circle&quot;] = (cx / scale, cy / scale)
+        self._static[key] = st
+        return st
+
+    def draw(self, pos: float, path, scale: float = 1.0):
+        st = self.static(scale)
+        g = st[&quot;grid&quot;]
+        now = float(pos) / 12.0                                        # years since the start
+        n = int(np.searchsorted(self.t, now, side=&quot;right&quot;))
+        buf = C.glow(np.c_[st[&quot;x&quot;][:n], st[&quot;y&quot;][:n]], np.ones(n, np.float32), (g.h, g.w), core=1.1 * scale, halo=5.0 * scale, halo_gain=0.55)
+        lum = C.tone(buf, st[&quot;gain&quot;])
+        img = st[&quot;ground&quot;] * 0.85
+        img = np.clip(img * (1 - 0.75 * lum[..., None]) + _quake_cmap()(lum)[..., :3].astype(np.float32) * lum[..., None], 0, 1)
+        img = K.put(img, st[&quot;lines&quot;])
+        fig, ax = C.canvas(K.W, K.H, scale=scale)
+        K.header(ax, self.title, self.subtitle)
+        C.show(ax, img, K.MAP[0], K.MAP[1], K.MAP[2], K.MAP[3])
+        K.map_frame(ax)
+        if st[&quot;places&quot;]:
+            K.label_places(ax, st[&quot;places&quot;], size=16, colour=_nl_col(&quot;#b9c2d6&quot;), dot=_nl_col(&quot;#b9c2d6&quot;))
+        if &quot;circle&quot; in st:
+            ax.plot(K.MAP[0] + st[&quot;circle&quot;][0], K.MAP[1] + st[&quot;circle&quot;][1], color=C.MUTED, lw=1.0, ls=(0, (5, 5)), zorder=5)
+        d = self.d
+        px, py = st[&quot;x&quot;] / scale, st[&quot;y&quot;] / scale
+        final = pos &gt;= self.steps - 1 - 1e-6
+        # ---- rings: a large earthquake rings for a year, then leaves a small circle
+        for j in np.where((d[&quot;mag&quot;][:n] &gt;= self.ring_mag))[0]:
+            age = now - self.t[j]
+            if not (0 &lt; px[j] &lt; K.MAP[2] and 0 &lt; py[j] &lt; K.MAP[3]):
+                continue
+            size = 5 + (d[&quot;mag&quot;][j] - self.ring_mag + 0.5) * 9
+            ax.plot([K.MAP[0] + px[j]], [K.MAP[1] + py[j]], &quot;o&quot;, ms=size * 0.55, mfc=&quot;none&quot;, mec=_nl_col(&quot;#fff3c9&quot;), mew=1.0, alpha=0.75, zorder=7)
+            if age &lt; 1.0:
+                ax.plot([K.MAP[0] + px[j]], [K.MAP[1] + py[j]], &quot;o&quot;, ms=size * (0.6 + 2.4 * age), mfc=&quot;none&quot;, mec=C.INK, mew=2.0, alpha=float(1 - age), zorder=8)
+        # ---- names: the largest so far; on the last frame the six largest
+        shown = [j for j in self.big if j &lt; n][: (6 if final else 1)]
+        boxes = []
+        for j in shown:
+            x, y = px[j], py[j]
+            if not (0 &lt; x &lt; K.MAP[2] and 0 &lt; y &lt; K.MAP[3]):
+                continue
+            day = d[&quot;time&quot;][j].astype(&quot;datetime64[D]&quot;).astype(object)
+            lab = f&quot;M {d[&#x27;mag&#x27;][j]:.1f} · {day.day} {[&#x27;Jan&#x27;, &#x27;Feb&#x27;, &#x27;Mar&#x27;, &#x27;Apr&#x27;, &#x27;May&#x27;, &#x27;Jun&#x27;, &#x27;Jul&#x27;, &#x27;Aug&#x27;, &#x27;Sep&#x27;, &#x27;Oct&#x27;, &#x27;Nov&#x27;, &#x27;Dec&#x27;][day.month - 1]} {day.year}&quot;
+            right = x &lt; K.MAP[2] - 260
+            ty = y - 16
+            while any(abs(ty - by) &lt; 24 and abs(x - bx) &lt; 300 for bx, by in boxes):
+                ty += 24
+            boxes.append((x, ty))
+            C.halo(C.text(ax, K.MAP[0] + x + (14 if right else -14), K.MAP[1] + ty, lab, 17, colour=C.AMBER, ha=&quot;left&quot; if right else &quot;right&quot;, zorder=10), 3.0)
+        date = np.datetime64(f&quot;{self.y0}-01-01&quot;) + np.timedelta64(int(min(now, self.span) * 365.2425), &quot;D&quot;)
+        date = min(date, self.last_day)
+        do = date.astype(object)
+        y = K.clock(ax, f&quot;{do.year}&quot;, [&quot;January&quot;, &quot;February&quot;, &quot;March&quot;, &quot;April&quot;, &quot;May&quot;, &quot;June&quot;, &quot;July&quot;, &quot;August&quot;, &quot;September&quot;, &quot;October&quot;, &quot;November&quot;, &quot;December&quot;][do.month - 1])
+        y = K.counter(ax, f&quot;{n:,}&quot;, f&quot;earthquakes of magnitude {self.mmin:g} and above so far, since {self.y0}&quot;, y + 6)
+        if n:
+            j = int(np.argmax(d[&quot;mag&quot;][:n]))
+            dj = d[&quot;time&quot;][j].astype(&quot;datetime64[D]&quot;).astype(object)
+            where = short_place(str(d[&quot;place&quot;][j])) or PN.now_over(float(d[&quot;lat&quot;][j]), float(d[&quot;lon&quot;][j]))[&quot;text&quot;]
+            y = K.counter(ax, f&quot;M {d[&#x27;mag&#x27;][j]:.1f}&quot;, f&quot;the largest so far: {dj.day}.{dj.month}.{dj.year}, {where}&quot;[:110], y)
+        yrs = np.array(self.years)
+        lab = [str(v) if v % 10 == 0 else &quot;&quot; for v in yrs]
+        K.bar_chart(ax, y + 64, 150, lab, self.per_year, float(np.clip(now - 0.5, 0, len(yrs) - 1)) if now &lt; len(yrs) else len(yrs) - 1,
+                    f&quot;Earthquakes of magnitude {self.mmin:g} and above each year&quot;, fmt=&quot;{:.0f}&quot;)
+        yb = y + 64 + 150 + 70
+        K.colourbar(ax, yb, _quake_cmap(), 0, 1, [], &quot;Brightness: how many earthquakes happened here so far&quot;)
+        from .population import _relabel
+
+        _relabel(ax, yb, [&quot;one&quot;, &quot;many&quot;], [0.0, 1.0])
+        K.notes(ax, [(&quot;note&quot;, &quot;Not literal: a dot is far smaller than the fault that broke, and every earthquake adds the same light whatever its size. &quot;
+                      &quot;The catalogue holds fewer moderate earthquakes in its early decades, when there were fewer instruments. The last year is not complete.&quot;),
+                     (&quot;data&quot;, &quot;; &quot;.join(self.credits) + f&quot;. The newest earthquake drawn: {self.last_day}.&quot;)], size=15)
+        return K.finish(fig, ax, path, self.author)
+
+
+def _quake_cmap():
+    from matplotlib.colors import LinearSegmentedColormap
+
+    return LinearSegmentedColormap.from_list(&quot;quakes&quot;, [_nl_col(&quot;#2a0f14&quot;), _nl_col(&quot;#8a1f1a&quot;), _nl_col(&quot;#e0531f&quot;), _nl_col(&quot;#f8b84a&quot;), _nl_col(&quot;#fff6d6&quot;)], N=256)
+
+
+def build(log=print, **params) -&gt; Quakes:
+    return Quakes(log=log, **params)
+</code></pre></details>
+<p class="what" style="font-size:14.5px;color:var(--muted);margin-top:12px">The shared pieces (frame, charts, the frame workers, the JSON record) are in <a href="https://github.com/shammun/gis-map-tutorials/blob/main/gismaps/themes/core.py" target="_blank" rel="noopener">gismaps/themes/core.py</a>.</p>
+</div>
+</article>
+</div></section>
+<div class="wrap"><div class="btns back"><a class="btn" href="explore-earthquakes.html">← Earthquakes</a><a class="btn" href="explore-themes.html">World in motion</a></div></div>
+</main>
+<footer id="about"><div class="wrap">
+<p><strong>Maps and code by Shammunul Islam.</strong> All maps, videos and code on this site are my own work on open data.</p>
+<p>Code: MIT licence. Data: each source keeps its own licence (listed on every page). Maps and videos may be reused with the credit lines they carry.</p>
+<p><a href="index.html" style="display:inline-flex;align-items:center;min-height:44px;margin-right:18px">← Back to the gallery</a><a href="https://github.com/shammun/gis-map-tutorials" style="display:inline-flex;align-items:center;min-height:44px">github.com/shammun/gis-map-tutorials</a></p>
+</div></footer>
+</body>
+</html>

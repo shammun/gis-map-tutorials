@@ -1,0 +1,36 @@
+{
+ "topic": "vortex",
+ "preset": "split_2018",
+ "theme": "paper_atlas",
+ "command": "python -m gismaps.themes vortex make --preset split_2018 --theme paper_atlas --outputs poster,gif,video --full",
+ "python": "from gismaps import themes\nmade = themes.make(\"vortex\", preset=\"split_2018\", theme=\"paper_atlas\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+ "poster_px": [
+  3840,
+  2160
+ ],
+ "film": "quick size (960 x 540); the command with --full makes it 1920 x 1080",
+ "drawn_by": "the Map Studio (gismaps.look)",
+ "files": {
+  "poster": "vortex_split_2018__paper_atlas.jpg"
+ },
+ "studio": {
+  "explorer": "vortex",
+  "theme": "paper_atlas",
+  "background": "paper",
+  "palette": "sepia",
+  "chart": "horizon",
+  "icon": "none",
+  "orientation": "landscape",
+  "title": "The polar vortex, winter 2017/18",
+  "subtitle": "Temperature and height of the 10 hPa level, every day from 1 November to 31 March. On 12 Feb 2018 the wind around 60°N turned from westerly to easterly: a sudden stratospheric warming.",
+  "credits": [
+   "10 hPa fields: ERA5 reanalysis, Copernicus Climate Change Service / ECMWF (contains modified Copernicus Climate Change Service information), via WeatherBench 2",
+   "Land, coast and borders: Natural Earth (public domain)"
+  ],
+  "winter": 2017,
+  "made": "2026-11-25",
+  "package": "gismaps 0.1.0",
+  "command": "python -m gismaps.studio make --explorer vortex --winter 2017 --theme paper_atlas --chart horizon --icon auto --outputs poster --full",
+  "python": "from gismaps import studio\n\nmade = studio.studio(\n    explorer=\"vortex\",\n    winter=2017,\n    theme=\"paper_atlas\",\n    chart=\"horizon\",\n    icon=\"auto\",\n    outputs=(\"poster\",),\n    fast=False,\n)\nprint(made[\"poster\"] or made[\"video\"] or made[\"gif\"])"
+ }
+}

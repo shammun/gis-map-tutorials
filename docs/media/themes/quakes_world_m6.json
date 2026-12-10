@@ -1,0 +1,94 @@
+{
+ "topic": "quakes",
+ "preset": "world_m6",
+ "parameters": {
+  "region": "world",
+  "point": "",
+  "radius_km": 800.0,
+  "years": "1973-2026",
+  "min_magnitude": 6.0,
+  "boundaries": "default",
+  "author": "Shammunul Islam"
+ },
+ "outputs": [
+  "poster",
+  "gif",
+  "video"
+ ],
+ "full_size": true,
+ "install": "pip install \"gismaps[themes] @ git+https://github.com/shammun/gis-map-tutorials\"",
+ "command": "python -m gismaps.themes quakes make --preset world_m6 --outputs poster,gif,video --full",
+ "python": "from gismaps import themes\n\nmade = themes.make('quakes', preset='world_m6', outputs=('poster', 'gif', 'video'), fast=False)\nprint(made[\"poster\"], made[\"video\"], made[\"gif\"])",
+ "gismaps_version": "0.1.0",
+ "title": "Every earthquake of magnitude 6 and above, 1973 to 2026",
+ "author": "Shammunul Islam",
+ "credit_line": "Map created by Shammunul Islam",
+ "facts": {
+  "place": "the world",
+  "years": [
+   1973,
+   2026
+  ],
+  "last_day": "2026-10-31",
+  "min_magnitude": 6.0,
+  "earthquakes": 7450,
+  "mean_per_year": 138.3,
+  "busiest_year": {
+   "year": 2011,
+   "count": 207
+  },
+  "largest": [
+   {
+    "magnitude": 9.100000381469727,
+    "day": "2004-12-26",
+    "place": "2004 Sumatra - Andaman Islands Earthquake",
+    "lat": 3.2950000762939453,
+    "lon": 95.98200225830078
+   },
+   {
+    "magnitude": 9.100000381469727,
+    "day": "2011-03-11",
+    "place": "2011 Great Tohoku Earthquake, Japan",
+    "lat": 38.297000885009766,
+    "lon": 142.3730010986328
+   },
+   {
+    "magnitude": 8.800000190734863,
+    "day": "2010-02-27",
+    "place": "2010 Maule, Chile Earthquake",
+    "lat": -36.12200164794922,
+    "lon": -72.89800262451172
+   },
+   {
+    "magnitude": 8.800000190734863,
+    "day": "2025-07-29",
+    "place": "2025 Kamchatka Peninsula, Russia Earthquake",
+    "lat": 52.49480056762695,
+    "lon": 160.239501953125
+   },
+   {
+    "magnitude": 8.600000381469727,
+    "day": "2005-03-28",
+    "place": "78 km WSW of Singkil, Indonesia",
+    "lat": 2.0850000381469727,
+    "lon": 97.10800170898438
+   },
+   {
+    "magnitude": 8.600000381469727,
+    "day": "2012-04-11",
+    "place": "2012 Wharton Basin Earthquake",
+    "lat": 2.3269999027252197,
+    "lon": 93.06300354003906
+   }
+  ]
+ },
+ "credits": [
+  "Earthquakes: ANSS Comprehensive Catalog (ComCat), U.S. Geological Survey (public domain)",
+  "Coast and borders: Natural Earth (public domain)"
+ ],
+ "files": {
+  "poster": "quakes_world_m6.png",
+  "video": "quakes_world_m6.mp4",
+  "gif": "quakes_world_m6.gif"
+ }
+}

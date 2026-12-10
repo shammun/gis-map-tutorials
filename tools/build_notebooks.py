@@ -165,6 +165,7 @@ def build(script: Path, execute: bool = True) -> float | None:
     took = None
     if execute:
         env = dict(os.environ, PYTHONPATH=str(ROOT) + os.pathsep + os.environ.get("PYTHONPATH", ""))
+        env.pop("GIS_OUT", None)                         # (a notebook writes into its own ./out, never into a render folder)
         t0 = time.time()
         subprocess.run([sys.executable, "-m", "nbconvert", "--to", "notebook", "--execute", "--inplace",
                         "--ExecutePreprocessor.timeout=3600", f"--ExecutePreprocessor.kernel_name={KERNEL}", str(out)],

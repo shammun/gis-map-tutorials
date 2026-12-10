@@ -1,0 +1,76 @@
+{
+ "topic": "quakes",
+ "preset": "world_m6",
+ "looks": [
+  {
+   "theme": "",
+   "title": "The topic's own look",
+   "picture": "media/themes/looks/default.jpg"
+  },
+  {
+   "theme": "classic_dark",
+   "title": "Classic dark",
+   "picture": "media/themes/looks/classic_dark.jpg"
+  },
+  {
+   "theme": "paper_atlas",
+   "title": "Paper atlas",
+   "picture": "media/themes/looks/paper_atlas.jpg"
+  },
+  {
+   "theme": "ocean_deep",
+   "title": "Ocean deep",
+   "picture": "media/themes/looks/ocean_deep.jpg"
+  },
+  {
+   "theme": "blueprint",
+   "title": "Blueprint",
+   "picture": "media/themes/looks/blueprint.jpg"
+  },
+  {
+   "theme": "risograph",
+   "title": "Risograph",
+   "picture": "media/themes/looks/risograph.jpg"
+  },
+  {
+   "theme": "pastel_morning",
+   "title": "Pastel morning",
+   "picture": "media/themes/looks/pastel_morning.jpg"
+  },
+  {
+   "theme": "nordic_light",
+   "title": "Nordic light",
+   "picture": "media/themes/looks/nordic_light.jpg"
+  },
+  {
+   "theme": "sand_terracotta",
+   "title": "Sand & terracotta",
+   "picture": "media/themes/looks/sand_terracotta.jpg"
+  },
+  {
+   "theme": "night_satellite",
+   "title": "Night satellite",
+   "picture": "media/themes/looks/night_satellite.jpg"
+  },
+  {
+   "theme": "mono_newspaper",
+   "title": "Mono newspaper",
+   "picture": "media/themes/looks/mono_newspaper.jpg"
+  },
+  {
+   "theme": "tropical",
+   "title": "Tropical",
+   "picture": "media/themes/looks/tropical.jpg"
+  },
+  {
+   "theme": "ink_wash",
+   "title": "Ink & wash",
+   "picture": "media/themes/looks/ink_wash.jpg"
+  },
+  {
+   "theme": "chalkboard",
+   "title": "Chalkboard",
+   "picture": "media/themes/looks/chalkboard.jpg"
+  }
+ ]
+}

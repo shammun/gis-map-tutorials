@@ -1,0 +1,59 @@
+{
+ "topic": "vortex",
+ "preset": "stable_2020",
+ "parameters": {
+  "winter": "2019-20",
+  "level": 10,
+  "variable": "height",
+  "start": "12-01",
+  "end": "02-28",
+  "boundaries": "country",
+  "author": "Shammunul Islam"
+ },
+ "outputs": [
+  "poster",
+  "gif",
+  "video"
+ ],
+ "full_size": true,
+ "install": "pip install \"gismaps[themes] @ git+https://github.com/shammun/gis-map-tutorials\"",
+ "command": "python -m gismaps.themes vortex make --preset stable_2020 --outputs poster,gif,video --full",
+ "python": "from gismaps import themes\n\nmade = themes.make('vortex', preset='stable_2020', outputs=('poster', 'gif', 'video'), fast=False)\nprint(made[\"poster\"], made[\"video\"], made[\"gif\"])",
+ "gismaps_version": "0.1.0",
+ "title": "The polar vortex holds: winter 2019-20",
+ "author": "Shammunul Islam",
+ "credit_line": "Map created by Shammunul Islam",
+ "facts": {
+  "winter": "2019-20",
+  "level_hPa": 10,
+  "variable": "height",
+  "days": [
+   "2019-12-01",
+   "2020-02-28"
+  ],
+  "sampling": "daily mean",
+  "wind_reverses_on": [],
+  "u60_10hPa_min_dec_feb": {
+   "value": 14.8,
+   "day": "2019-12-02"
+  },
+  "u60_10hPa_max_dec_feb": {
+   "value": 66.1,
+   "day": "2020-01-15"
+  },
+  "polar_cap_temperature_c": {
+   "min": -73.5,
+   "max": -44.9,
+   "warmest_day": "2020-02-05"
+  }
+ },
+ "credits": [
+  "ERA5 reanalysis: Copernicus Climate Change Service / ECMWF (contains modified Copernicus Climate Change Service information); ERA5 (WeatherBench 2 copy), daily means of 24 hourly fields",
+  "Coast and borders: Natural Earth (public domain)"
+ ],
+ "files": {
+  "poster": "vortex_stable_2020.png",
+  "video": "vortex_stable_2020.mp4",
+  "gif": "vortex_stable_2020.gif"
+ }
+}

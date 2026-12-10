@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Population change · GIS map tutorials</title>
+<meta name="description" content="Choose a country (or tap a point), the epochs and the view: people per km² as lit terraces, as light, or as a change map centred on zero.">
+<meta name="author" content="Shammunul Islam">
+<link rel="icon" href="data:,">
+<meta property="og:title" content="Population change · GIS map tutorials">
+<meta property="og:description" content="Choose a country (or tap a point), the epochs and the view: people per km² as lit terraces, as light, or as a change map centred on zero.">
+<meta property="og:image" content="https://shammun.github.io/gis-map-tutorials/media/themes/population_bangladesh_800.jpg">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{--bg:#0b1020;--bg2:#0e1528;--panel:#111a30;--line:#24304f;--ink:#f1ede4;--soft:#d9d4c7;--muted:#9aa3b8;
+--amber:#f2b33d;--orange:#e8833a;--teal:#2aa198;--serif:Georgia,"DejaVu Serif","Times New Roman",serif;
+--sans:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,"DejaVu Sans",sans-serif;
+--mono:Consolas,"SFMono-Regular",Menlo,"DejaVu Sans Mono",monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;
+-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+img,video{max-width:100%;height:auto}
+a{color:var(--amber);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+nav{position:sticky;top:0;z-index:1000;background:rgba(11,16,32,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:6px;min-height:48px}
+nav .brand{font-family:var(--serif);font-weight:bold;font-size:17px;color:var(--ink);white-space:nowrap;padding:12px 8px 12px 0}
+nav .links{display:flex;gap:2px;margin-left:auto;min-width:0;font-size:15px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+nav .links::-webkit-scrollbar{display:none}
+nav .links a{color:var(--muted);padding:13px 10px;display:inline-block}
+nav .links a:hover{color:var(--ink);text-decoration:none}
+header.hero{padding:44px 0 36px;border-bottom:1px solid var(--line);
+background:radial-gradient(1100px 420px at 78% -10%,rgba(242,179,61,.13),transparent 60%),
+radial-gradient(900px 380px at 8% 0%,rgba(42,161,152,.10),transparent 60%)}
+.eyebrow{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+h1{font-family:var(--serif);font-size:clamp(34px,6.2vw,72px);line-height:1.06;margin:0 0 18px;font-weight:bold;letter-spacing:-.01em}
+h1 em{color:var(--orange);font-style:italic}
+.lede{font-family:var(--serif);font-style:italic;font-size:clamp(18px,2.1vw,24px);color:var(--soft);max-width:860px;margin:0 0 16px}
+.intro{max-width:820px;color:var(--soft);margin:0 0 12px}
+.stats{display:flex;flex-wrap:wrap;gap:12px 26px;margin:24px 0 0;padding:0;list-style:none;color:var(--muted);font-size:15px}
+.stats b{display:block;font-family:var(--serif);font-size:28px;color:var(--amber);font-weight:bold;line-height:1.1}
+section{padding:44px 0 10px}
+section h2{font-family:var(--serif);font-size:clamp(26px,3.6vw,42px);margin:0 0 10px;line-height:1.15}
+section .sub{color:var(--soft);max-width:840px;margin:0 0 12px}
+.strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;margin:20px 0 4px}
+.strip a{display:block;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel);aspect-ratio:16/10;min-height:44px}
+.strip img{width:100%;height:100%;object-fit:cover;display:block}
+.card{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;padding:30px 0;border-top:1px solid var(--line)}
+.card>div{min-width:0}
+.media figure{margin:0 0 14px}
+.media img.poster,.media video{width:100%;display:block;border-radius:10px;border:1px solid var(--line);background:#05070d}
+.media figcaption{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.media .under{display:flex;flex-wrap:wrap;gap:0 4px;font-size:14.5px}
+.media .under a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px 0 0}
+.card.portrait .media{max-width:520px}
+.kicker{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin:2px 0 8px}
+.card h3{font-family:var(--serif);font-size:clamp(24px,2.7vw,34px);line-height:1.15;margin:0 0 12px}
+.card p.what{color:var(--soft);margin:0 0 16px}
+.card h4{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:18px 0 8px;font-weight:600}
+ul.data{margin:0;padding:0;list-style:none;font-size:15px;color:var(--soft)}
+ul.data li{padding:0 0 8px}
+ul.data .lic{display:block;color:var(--muted);font-size:14px}
+ol.steps{margin:0;padding:0 0 0 22px;color:var(--soft);font-size:15.5px}
+ol.steps li{padding:0 0 7px}
+ol.steps li::marker{color:var(--teal);font-weight:700}
+p.tools{font-size:15px;color:var(--soft);margin:0}
+p.note{font-size:15px;color:var(--ink);background:#1b2440;border-left:4px solid var(--orange);padding:10px 12px;border-radius:4px;margin:14px 0 0}
+ul.credits{margin:0;padding:0;list-style:none;font-size:14px;color:var(--muted)}
+ul.credits li.author{color:var(--ink);font-weight:600;font-size:15px}
+pre{background:#070b17;border:1px solid var(--line);border-radius:8px;padding:12px 14px;overflow-x:auto;font-size:13.5px;
+line-height:1.5;color:#dfe6f5;font-family:var(--mono);margin:8px 0 0;max-width:100%;-webkit-overflow-scrolling:touch}
+code{font-family:var(--mono);font-size:.92em;color:#e9dfc6;overflow-wrap:anywhere}
+pre code{overflow-wrap:normal}
+details{border:1px solid var(--line);border-radius:8px;margin:14px 0 0;background:var(--panel)}
+details summary{cursor:pointer;min-height:44px;display:flex;flex-wrap:wrap;align-items:center;padding:8px 14px;font-size:15px;color:var(--ink);list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"▸";color:var(--amber);margin-right:10px}
+details[open] summary::before{content:"▾"}
+details pre{margin:0;border:0;border-top:1px solid var(--line);border-radius:0 0 8px 8px;max-height:70vh;overflow:auto}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border-radius:999px;
+border:1px solid var(--line);color:var(--ink);font-size:15px;background:var(--panel);font-family:var(--sans);cursor:pointer}
+.btn:hover{border-color:var(--amber);text-decoration:none;background:#16213d}
+.btn.primary{background:var(--amber);border-color:var(--amber);color:#1a1405;font-weight:700;font-size:16px;width:100%;min-height:52px}
+.btn.primary:hover{background:#ffc655}
+.tut{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:20px 0 0}
+.tut article{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:16px 16px 6px}
+.tut .n{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+.tut h3{font-family:var(--serif);font-size:20px;margin:4px 0 6px;line-height:1.25}
+.tut p{font-size:15px;color:var(--soft);margin:0 0 4px}
+.tut .l{display:flex;flex-wrap:wrap;gap:0 6px;font-size:15px}
+.tut .l a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px 0 0}
+.two{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.two>div{min-width:0}
+.two h3{font-family:var(--serif);font-size:21px;margin:0 0 8px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin-top:8px;min-width:560px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase}
+td{color:var(--soft)}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+#citymap{width:100%;height:60vh;min-height:320px;border-radius:10px;border:1px solid var(--line);background:#0e1528;margin:12px 0;z-index:1}
+.form{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:14px 0 0}
+.form label{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block;margin:0 0 4px}
+.form select,.form input[type=text]{width:100%;min-height:46px;border-radius:8px;border:1px solid var(--line);background:#070b17;
+color:var(--ink);font-size:16px;padding:0 12px;font-family:var(--sans)}
+.row{display:flex;gap:8px}
+.row input{flex:1;min-width:0}
+.checks{display:flex;flex-wrap:wrap;gap:6px 18px}
+.checks label{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:16px;text-transform:none;letter-spacing:0;color:var(--ink);margin:0}
+.checks input{width:22px;height:22px;accent-color:var(--amber)}
+#chosen{font-size:17px;color:var(--ink);margin:10px 0 0;font-weight:600}
+footer{margin-top:44px;border-top:1px solid var(--line);background:var(--bg2);padding:32px 0 48px;color:var(--muted);font-size:15px}
+footer p{max-width:900px;margin:0 0 10px}
+footer strong{color:var(--ink)}
+@media (min-width:720px){
+ .wrap{padding:0 28px}
+ body{font-size:17px}
+ header.hero{padding:76px 0 52px}
+ section{padding:64px 0 20px}
+ .card{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:36px;padding:42px 0;align-items:start}
+ .card.portrait{grid-template-columns:minmax(0,.8fr) minmax(0,1fr)}
+ .card.portrait .media{max-width:none}
+ .media{position:sticky;top:64px}
+ .btn.primary{width:auto}
+ .tut{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+ .two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .strip{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+ .form{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .form .wide{grid-column:1 / -1}
+ table{min-width:0}
+}
+
+.crumbs{font-size:14.5px;color:var(--muted);padding:14px 0 0;display:flex;flex-wrap:wrap;gap:0 8px;align-items:center}
+.crumbs a{display:inline-flex;align-items:center;min-height:44px;color:var(--amber)}
+.tiles{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin:22px 0 6px}
+.tile{display:block;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg2);color:var(--ink);min-width:0}
+.tile:hover{border-color:var(--amber);text-decoration:none}
+.tile .im{aspect-ratio:16/10;background:#05070d;overflow:hidden}
+.tile img{width:100%;height:100%;object-fit:cover;display:block}
+.tile.tall .im{aspect-ratio:16/13}
+.tile .tx{padding:12px 14px 14px}
+.tile .k{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin:0 0 4px}
+.tile h3{font-family:var(--serif);font-size:20px;line-height:1.2;margin:0 0 4px}
+.tile p{margin:0;color:var(--soft);font-size:15px;line-height:1.45}
+.feature{border:1px solid #3d3520;border-radius:14px;background:linear-gradient(180deg,rgba(242,179,61,.10),rgba(242,179,61,.02));padding:20px 18px 18px;margin-top:8px}
+.feature h2{margin-top:0}
+.feature .nums{display:flex;flex-wrap:wrap;gap:10px 26px;margin:14px 0 4px;padding:0;list-style:none;color:var(--muted);font-size:15px}
+.feature .nums b{display:block;font-family:var(--serif);font-size:26px;color:var(--amber);line-height:1.1}
+.back{margin:26px 0 0}
+.vars{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;margin:18px 0 10px}
+.var{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;border-top:1px solid var(--line);padding-top:18px}
+.var>div{min-width:0}
+.var h3{font-family:var(--serif);font-size:22px;margin:0 0 8px}
+.var p.what{margin:0 0 10px;color:var(--soft)}
+@media (min-width:481px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:860px){.var{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:26px}}
+@media (min-width:980px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}.tiles.four{grid-template-columns:repeat(4,minmax(0,1fr))}.feature{padding:28px 28px 24px}}
+
+.pick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+.pick>div{min-width:0}
+label.t{display:block;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.pick select,.pick input[type=text],.pick input[type=number]{width:100%;min-height:46px;background:var(--panel);color:var(--ink);
+border:1px solid var(--line);border-radius:8px;padding:0 12px;font-size:16px;font-family:var(--sans)}
+#xmap{height:340px;border:1px solid var(--line);border-radius:10px;margin-top:14px;background:var(--panel);z-index:1}
+#xlist{max-height:320px;overflow-y:auto;border:1px solid var(--line);border-radius:10px;margin-top:12px;background:var(--bg2)}
+#xlist button{display:flex;gap:8px;justify-content:space-between;align-items:center;width:100%;min-height:46px;padding:6px 12px;
+background:none;border:0;border-bottom:1px solid var(--line);color:var(--ink);font-size:15.5px;text-align:left;cursor:pointer;font-family:var(--sans)}
+#xlist button.on{background:rgba(242,179,61,.16)}
+#xlist button span.m{color:var(--muted);font-size:13.5px;text-align:right}
+#xcount,#xchosen,#xmsg{color:var(--soft);margin:10px 0 0;min-height:1.2em}
+.ticks{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.ticks label{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 12px;border:1px solid var(--line);
+border-radius:8px;background:var(--panel);font-size:15.5px;cursor:pointer}
+.ticks input{width:20px;height:20px;accent-color:var(--amber)}
+h4.s{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:22px 0 0}
+ul.choose{margin:10px 0 0;padding:0 0 0 20px;color:var(--soft)}
+ul.choose li{padding:0 0 4px}
+.open{font-size:18px!important;padding:14px 26px!important;min-height:56px!important}
+nav .links a.here{color:var(--ink)}
+@media (max-width:860px){.pick{grid-template-columns:repeat(2,minmax(0,1fr))}#xmap{height:300px}}
+@media (max-width:420px){.pick{grid-template-columns:minmax(0,1fr)}}
+
+.facts{display:flex;flex-wrap:wrap;gap:10px 26px;margin:6px 0 14px;padding:0;list-style:none;color:var(--muted);font-size:15px}
+.facts b{display:block;font-family:var(--serif);font-size:24px;color:var(--amber);line-height:1.15}
+.gifbox img{width:100%;max-width:520px;border-radius:10px;border:1px solid var(--line);display:block}
+.looks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.look{display:block;position:relative;border:2px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel);cursor:pointer;min-height:44px}
+.look img{width:100%;height:auto;display:block}
+.look span{display:block;padding:8px 10px 10px 38px;font-size:15px;min-height:44px}
+.look input{position:absolute;left:10px;bottom:11px;width:20px;height:20px;accent-color:var(--amber)}
+.look:has(input:checked){border-color:var(--amber)}
+@media (min-width:720px){.looks{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:1100px){.looks{grid-template-columns:repeat(5,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="brand" href="index.html">GIS map tutorials</a>
+<div class="links"><a href="index.html">Home</a><a href="explore-themes.html">World in motion</a><a href="explore-population.html" class=here>Population</a><a href="explore-economy.html">Economy</a><a href="explore-animals.html">Animals</a><a href="explore-polar-vortex.html">Polar vortex</a><a href="explore-sea-ice.html">Sea ice</a><a href="explore-earthquakes.html">Earthquakes</a><a href="https://github.com/shammun/gis-map-tutorials" target="_blank" rel="noopener">GitHub</a></div></div></nav>
+<div class="wrap"><div class="crumbs"><a href="index.html">Gallery</a><span>›</span><a href="explore-themes.html">World in motion</a><span>›</span><span>Population change</span></div></div>
+<main>
+<section><div class="wrap">
+<p class="eyebrow">World in motion · Where people live</p>
+<h1 style="font-size:clamp(30px,5vw,54px)">Population change</h1>
+<p class="lede">Choose a country (or tap a point), the epochs and the view: people per km² as lit terraces, as light, or as a change map centred on zero.</p>
+<h4 class="s" style="margin-top:6px">What you choose</h4>
+<ul class="choose"><li>a country by name, or a tap on the map</li><li>epochs from 1975 to 2030, every 5, 10 or 15 years</li><li>view: relief (terraces), glow, or change since the first epoch</li><li>boundary lines: country + districts by default; none, country, admin 1 to 3</li><li>poster, GIF, video</li></ul>
+<div class="btns"><a class="btn primary open" href="https://colab.research.google.com/github/shammun/gis-map-tutorials/blob/main/tutorials/themes/01_population_colab.ipynb" target="_blank" rel="noopener">Reproduce these maps: Open in Colab</a>
+<a class="btn" href="https://colab.research.google.com/github/shammun/gis-map-tutorials/blob/main/tutorials/themes/07_world_custom_colab.ipynb" target="_blank" rel="noopener">Make your own: Open in Colab</a>
+<a class="btn" href="#make">Set it up here</a><a class="btn" href="#presets">Ready-made maps</a><a class="btn" href="tutorials/01_population.html">Read the notebook</a>
+<a class="btn" href="tutorials/07_world_custom.html">Read the make-your-own notebook</a></div>
+</div></section>
+<section id="presets"><div class="wrap">
+<h2>Ready-made maps</h2>
+<p class="sub">Each tile opens its own page: the poster, the video, what it shows, and the one command that makes it again.</p>
+<div class="tiles"><a class="tile" href="item-themes-population-bangladesh.html" id="preset-population-bangladesh"><div class="im"><img loading="lazy" width="640" height="360" src="media/themes/population_bangladesh_thumb.jpg" alt="Where the people of Bangladesh live, 1975 to 2030"></div><div class="tx"><p class="k">Where people live</p><h3>Where the people of Bangladesh live, 1975 to 2030</h3><p>People per km² as lit terraces, every five years: the plain fills in and Dhaka rises.</p></div></a><a class="tile" href="item-themes-population-nigeria.html" id="preset-population-nigeria"><div class="im"><img loading="lazy" width="640" height="360" src="media/themes/population_nigeria_thumb.jpg" alt="Where the people of Nigeria live, 1975 to 2030"></div><div class="tx"><p class="k">Where people live</p><h3>Where the people of Nigeria live, 1975 to 2030</h3><p>Lagos, Kano and the south-east grow into ridges while the count passes 200 million.</p></div></a><a class="tile" href="item-themes-population-bangladesh_change.html" id="preset-population-bangladesh_change"><div class="im"><img loading="lazy" width="640" height="360" src="media/themes/population_bangladesh_change_thumb.jpg" alt="Bangladesh: more or fewer people per km² than in 1975"></div><div class="tx"><p class="k">Where people live</p><h3>Bangladesh: more or fewer people per km² than in 1975</h3><p>A change map centred on zero: orange where people were added, blue where there are fewer.</p></div></a></div>
+</div></section>
+<section id="make"><div class="wrap">
+<h2>Make your own</h2>
+<p class="sub">Choose here; this page writes the values for the form of the Colab notebook and the command for your own machine. The pictures are drawn by the recipe, in Colab or on your machine, with Python alone: no key and no account are needed.</p>
+<h4 class="s">Your choices</h4>
+<div class="pick"><div><label class="t" for="f_PRESET">Ready-made map</label><select id="f_PRESET"><option value="none">None: my own choices below</option><option value="bangladesh" selected>Where the people of Bangladesh live, 1975 to 2030</option><option value="nigeria">Where the people of Nigeria live, 1975 to 2030</option><option value="bangladesh_change">Bangladesh: more or fewer people per km² than in 1975</option></select></div><div><label class="t" for="f_country">Country (name or ISO code)</label><input type="text" id="f_country" value="Bangladesh" autocomplete="off"></div><div><label class="t" for="f_point">Or a point: lat, lon (tap the map)</label><input type="text" id="f_point" value="" autocomplete="off" placeholder="e.g. 23.7, 90.4"></div><div><label class="t" for="f_span">Map height round the point (degrees)</label><select id="f_span"><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="6" selected>6</option><option value="8">8</option><option value="10">10</option><option value="15">15</option><option value="20">20</option></select></div><div><label class="t" for="f_view">View</label><select id="f_view"><option value="relief" selected>Relief: lit terraces</option><option value="glow">Glow: people as light</option><option value="change">Change since the first epoch</option></select></div><div><label class="t" for="f_years">Epochs (1975 to 2030)</label><input type="text" id="f_years" value="1975-2030" autocomplete="off"></div><div><label class="t" for="f_every">Years between epochs</label><select id="f_every"><option value="5" selected>5</option><option value="10">10</option><option value="15">15</option></select></div><div><label class="t" for="f_boundaries">Boundary lines</label><select id="f_boundaries"><option value="default" selected>Default: country + districts</option><option value="none">None</option><option value="country">Country border</option><option value="admin1">Border + first-level divisions</option><option value="admin2">Border + districts (admin 2)</option><option value="admin3">Border + sub-districts (admin 3)</option></select></div><div><label class="t" for="f_author">Credit line: Map created by …</label><input type="text" id="f_author" value="Shammunul Islam" autocomplete="off"></div></div>
+<p class="sub" style="margin-top:14px">Tap the map to choose a point; the box or circle shows about what will be drawn.</p><div id="xmap" aria-label="Map: tap to choose the place"></div>
+<p id="xmsg" style="color:var(--amber)" aria-live="polite"></p>
+<h4 class="s">Style: pick a look by its picture</h4>
+<p class="sub" style="margin:6px 0 0">The same map (the world's earthquakes) in this section's own look and in thirteen themes. Tap one: the command and the Python call below get <code>--theme</code>. A themed map is drawn from the inputs that ship with the package, so it takes fewer choices (the notebook says which).</p>
+<div class="looks"><label class="look"><input type="radio" name="x_theme" value="" checked><img loading="lazy" width="320" height="180" src="media/themes/looks/default.jpg" alt="The map in the look own look"><span>own look</span></label><label class="look"><input type="radio" name="x_theme" value="classic_dark"><img loading="lazy" width="320" height="180" src="media/themes/looks/classic_dark.jpg" alt="The map in the look classic_dark"><span>classic dark</span></label><label class="look"><input type="radio" name="x_theme" value="paper_atlas"><img loading="lazy" width="320" height="180" src="media/themes/looks/paper_atlas.jpg" alt="The map in the look paper_atlas"><span>paper atlas</span></label><label class="look"><input type="radio" name="x_theme" value="ocean_deep"><img loading="lazy" width="320" height="180" src="media/themes/looks/ocean_deep.jpg" alt="The map in the look ocean_deep"><span>ocean deep</span></label><label class="look"><input type="radio" name="x_theme" value="blueprint"><img loading="lazy" width="320" height="180" src="media/themes/looks/blueprint.jpg" alt="The map in the look blueprint"><span>blueprint</span></label><label class="look"><input type="radio" name="x_theme" value="risograph"><img loading="lazy" width="320" height="180" src="media/themes/looks/risograph.jpg" alt="The map in the look risograph"><span>risograph</span></label><label class="look"><input type="radio" name="x_theme" value="pastel_morning"><img loading="lazy" width="320" height="180" src="media/themes/looks/pastel_morning.jpg" alt="The map in the look pastel_morning"><span>pastel morning</span></label><label class="look"><input type="radio" name="x_theme" value="nordic_light"><img loading="lazy" width="320" height="180" src="media/themes/looks/nordic_light.jpg" alt="The map in the look nordic_light"><span>nordic light</span></label><label class="look"><input type="radio" name="x_theme" value="sand_terracotta"><img loading="lazy" width="320" height="180" src="media/themes/looks/sand_terracotta.jpg" alt="The map in the look sand_terracotta"><span>sand terracotta</span></label><label class="look"><input type="radio" name="x_theme" value="night_satellite"><img loading="lazy" width="320" height="180" src="media/themes/looks/night_satellite.jpg" alt="The map in the look night_satellite"><span>night satellite</span></label><label class="look"><input type="radio" name="x_theme" value="mono_newspaper"><img loading="lazy" width="320" height="180" src="media/themes/looks/mono_newspaper.jpg" alt="The map in the look mono_newspaper"><span>mono newspaper</span></label><label class="look"><input type="radio" name="x_theme" value="tropical"><img loading="lazy" width="320" height="180" src="media/themes/looks/tropical.jpg" alt="The map in the look tropical"><span>tropical</span></label><label class="look"><input type="radio" name="x_theme" value="ink_wash"><img loading="lazy" width="320" height="180" src="media/themes/looks/ink_wash.jpg" alt="The map in the look ink_wash"><span>ink wash</span></label><label class="look"><input type="radio" name="x_theme" value="chalkboard"><img loading="lazy" width="320" height="180" src="media/themes/looks/chalkboard.jpg" alt="The map in the look chalkboard"><span>chalkboard</span></label></div>
+<h4 class="s">Outputs</h4>
+<div class="ticks"><label><input type="checkbox" name="x_out" value="poster" checked> Poster (PNG)</label><label><input type="checkbox" name="x_out" value="gif" checked> GIF</label><label><input type="checkbox" name="x_out" value="video" checked> Video (MP4)</label><label><input type="checkbox" id="x_full"> Full size (slower)</label></div>
+<h4 class="s">1 · For Google Colab</h4>
+<p class="sub" style="margin:6px 0 0">Colab cannot take values from a link. Open the notebook, set the form of the Settings cell to these values (or paste these lines over the same lines of that cell), then Runtime ▸ Run all.</p>
+<pre id="xcolab"></pre>
+<div class="btns"><button class="btn" type="button" data-copy="xcolab">Copy</button> <a class="btn primary open" href="https://colab.research.google.com/github/shammun/gis-map-tutorials/blob/main/tutorials/themes/01_population_colab.ipynb" target="_blank" rel="noopener">Open in Colab</a>
+<a class="btn" id="xcolab_own" style="display:none" href="https://colab.research.google.com/github/shammun/gis-map-tutorials/blob/main/tutorials/themes/07_world_custom_colab.ipynb" target="_blank" rel="noopener">Make your own: Open in Colab</a></div>
+<h4 class="s">2 · Or on your own machine</h4>
+<pre>pip install &quot;gismaps[themes] @ git+https://github.com/shammun/gis-map-tutorials&quot;</pre>
+<pre id="xcli"></pre>
+<div class="btns"><button class="btn" type="button" data-copy="xcli">Copy</button></div>
+<h4 class="s">3 · Or in Python</h4>
+<pre id="xpy"></pre>
+<div class="btns"><button class="btn" type="button" data-copy="xpy">Copy</button></div>
+<p class="note">GHSL spreads census counts over built-up areas seen by satellite: a cell is an estimate, not a head count. 2025 and 2030 are projections.</p>
+</div></section>
+<section><div class="wrap two">
+<div><h3>Data and credits</h3><ul class="data"><li><a href="https://human-settlement.emergency.copernicus.eu/ghs_pop2023.php" target="_blank" rel="noopener">GHS-POP R2023A, Global Human Settlement Layer population grid 1975-2030, European Commission Joint Research Centre</a><span class="lic">CC BY 4.0; cite Schiavina, Freire, Carioli and MacManus (2023), doi:10.2905/2FF68A52-5B5B-4A22-8F40-C41DA8332CFE</span></li><li><a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth land, coast, borders and places</a><span class="lic">public domain</span></li><li><a href="https://www.geoboundaries.org" target="_blank" rel="noopener">Boundary lines of districts: geoBoundaries gbOpen (drawn on country maps)</a><span class="lic">each layer under its own open licence, named on the frame (most are CC BY 4.0); cite Runfola et al. (2020)</span></li></ul></div>
+<div><h3>How it is made</h3><ol class="steps"><li>Read the 10-degree GHSL tiles that cover the country for each epoch (30 arc seconds, people per cell) and add up blocks of cells so the map has at most about 1,100 cells a side</li><li>Divide by the area of each cell: people per km²; mark the cells inside the country&#x27;s 1:10m outline and add them up for the counter</li><li>Build an equal-area pixel grid of the country (Lambert azimuthal) and sample the density onto it</li><li>Cut the density into eleven bands (1, 10, 50 ... 25,000 people per km²), turn the bands into terraces and light them from the north-west</li><li>Dim the land outside the country; draw the country and district lines on top</li><li>Add the year, the counter, the share above 1,500 people per km², the bars of every epoch and the credits; save the poster</li><li>For the video, blend from epoch to epoch with a rest on each; the GIF is made from the video</li></ol><p class="tools" style="margin-top:10px">numpy · scipy · rasterio · pyproj · shapely · cartopy · matplotlib · ffmpeg</p></div>
+</div></section>
+<div class="wrap"><div class="btns back"><a class="btn" href="explore-themes.html">← World in motion</a><a class="btn" href="index.html">The gallery</a></div></div>
+</main>
+<script>
+var TOPIC = "population", FORM = [{"p": "country", "c": "COUNTRY", "d": "Bangladesh", "num": false}, {"p": "point", "c": "POINT", "d": "", "num": false}, {"p": "span", "c": "SPAN_DEG", "d": 6.0, "num": true}, {"p": "view", "c": "VIEW", "d": "relief", "num": false}, {"p": "years", "c": "YEARS", "d": "1975-2030", "num": false}, {"p": "every", "c": "EVERY", "d": 5, "num": true}, {"p": "boundaries", "c": "BOUNDARIES", "d": "default", "num": false}, {"p": "author", "c": "AUTHOR", "d": "Shammunul Islam", "num": false}], MAPCFG = {"start": [23.7, 90.4], "zoom": 5, "radius": null, "span": "span"}, LEAFLET_JS = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
+
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  function vals(){ var v = {}; FORM.forEach(function(f){ v[f.p] = ($("f_"+f.p).value||"").trim(); }); return v; }
+  function ticks(){ return [].filter.call(document.querySelectorAll('input[name="x_out"]'), function(x){ return x.checked; }).map(function(x){ return x.value; }); }
+  function q(s){ return (/[\s,]/.test(s) || /^-/.test(s)) ? '="'+s+'"' : " "+s; }
+  function out(){
+    var v = vals(), o = ticks(), full = $("x_full").checked, preset = $("f_PRESET").value; if(!o.length){ o = ["poster"]; }
+    var T = function(k){ return o.indexOf(k) >= 0 ? "True" : "False"; };
+    var lines = ['PRESET = "'+preset+'"'], cli = "python -m gismaps.themes "+TOPIC+" make", py = [];
+    if(preset !== "none"){ cli += " --preset "+preset; py.push('preset="'+preset+'"'); }
+    else { FORM.forEach(function(f){
+        var s = v[f.p], num = f.num && s !== "" && !isNaN(+s);
+        lines.push(f.c+" = "+(num ? s : '"'+s+'"'));
+        if(f.p === "author" && s === ""){ cli += " --no-author"; py.push("author=None"); }
+        else if(s !== "" && s !== String(f.d)){ cli += " --"+f.p.replace(/_/g,"-")+q(s); py.push(f.p+"="+(num ? s : '"'+s+'"')); } }); }
+    var th = (document.querySelector('input[name="x_theme"]:checked')||{}).value || "";
+    if(th){ cli += " --theme "+th; py.push('theme="'+th+'"'); }
+    lines = lines.concat(["MAKE_POSTER = "+T("poster"), "MAKE_GIF = "+T("gif"), "MAKE_VIDEO = "+T("video"), "FULL_SIZE = "+(full?"True":"False")]);
+    if(th){ lines = ["# a theme is set in the make-your-own notebook (button below):", 'TOPIC = "'+TOPIC+'"', 'THEME = "'+th+'"', "# then the place, the years and the other choices in that notebook's form", "MAKE_POSTER = "+T("poster"), "MAKE_GIF = "+T("gif"), "MAKE_VIDEO = "+T("video"), "FULL_SIZE = "+(full?"True":"False")]; }
+    $("xcolab_own").style.display = th ? "inline-flex" : "none";
+    $("xcolab").textContent = lines.join("\n");
+    $("xcli").textContent = cli+" --outputs "+o.join(",")+(full?" --full":"");
+    $("xpy").textContent = "from gismaps import themes\n\nmade = themes.make(\""+TOPIC+"\", "+py.concat(['outputs=("'+o.join('", "')+'",)', "fast="+(full?"False":"True")]).join(", ")+")";
+    $("xmsg").textContent = preset !== "none" ? "A ready-made map is selected: the choices below it are not used. Choose “None” to use your own." : "";
+    if(typeof draw === "function"){ draw(v); }
+  }
+  [].forEach.call(document.querySelectorAll('[id^="f_"], input[name="x_out"], input[name="x_theme"], #x_full'), function(x){ x.addEventListener("change", out); x.addEventListener("input", out); });
+  [].forEach.call(document.querySelectorAll("[data-copy]"), function(b){ b.addEventListener("click", function(){
+    var t = $(b.getAttribute("data-copy")).textContent;
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function(){ b.textContent = "Copied"; setTimeout(function(){ b.textContent = "Copy"; }, 1400); })
+      .catch(function(){ var r = document.createRange(); r.selectNodeContents($(b.getAttribute("data-copy"))); var s = getSelection(); s.removeAllRanges(); s.addRange(r); }); }); });
+  var map = null, shapes = [], draw = null;
+  function clear(){ shapes.forEach(function(s){ map.removeLayer(s); }); shapes = []; }
+  function add(s){ shapes.push(s.addTo(map)); return s; }
+  function point(v){ var m = /^\s*(-?\d+(?:\.\d+)?)\s*[,;]\s*(-?\d+(?:\.\d+)?)\s*$/.exec(v.point||""); return m ? [+m[1], +m[2]] : null; }
+  function ensureMap(){ if(map || !window.L || !MAPCFG) return;
+    map = L.map("xmap",{scrollWheelZoom:false,worldCopyJump:true}).setView(MAPCFG.start, MAPCFG.zoom);
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:9,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
+    map.on("click", function(e){ var lon = ((e.latlng.lng + 540) % 360) - 180; $("f_point").value = e.latlng.lat.toFixed(2)+", "+lon.toFixed(2);
+      if($("f_PRESET").value !== "none"){ $("f_PRESET").value = "none"; } out(); });
+    draw = function(v){ clear(); var p = point(v); if(!p) return; add(L.marker(p));
+      if(MAPCFG.radius && v[MAPCFG.radius]){ add(L.circle(p,{radius:+v[MAPCFG.radius]*1000,color:"#f2b33d",weight:2,fillOpacity:0.06})); }
+      else if(MAPCFG.span && v[MAPCFG.span]){ var s = +v[MAPCFG.span], h = Math.min(s/2*1.38/Math.max(Math.cos(Math.min(Math.abs(p[0]),75)*Math.PI/180),0.2),179);
+        add(L.rectangle([[p[0]-s/2,p[1]-h],[p[0]+s/2,p[1]+h]],{color:"#f2b33d",weight:2,fillOpacity:0.06})); } };
+    out(); }
+  if(MAPCFG){ var s = document.createElement("script"); s.src = LEAFLET_JS; s.onload = ensureMap; document.head.appendChild(s); }
+  out();
+})();
+
+</script>
+<footer id="about"><div class="wrap">
+<p><strong>Maps and code by Shammunul Islam.</strong> All maps, videos and code on this site are my own work on open data.</p>
+<p>Code: MIT licence. Data: each source keeps its own licence (listed on every page). Maps and videos may be reused with the credit lines they carry.</p>
+<p><a href="index.html" style="display:inline-flex;align-items:center;min-height:44px;margin-right:18px">← Back to the gallery</a><a href="https://github.com/shammun/gis-map-tutorials" style="display:inline-flex;align-items:center;min-height:44px">github.com/shammun/gis-map-tutorials</a></p>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,40 @@
+{
+ "topic": "quakes",
+ "preset": "world_m6",
+ "theme": "paper_atlas",
+ "command": "python -m gismaps.themes quakes make --preset world_m6 --theme paper_atlas --outputs poster,gif,video --full",
+ "python": "from gismaps import themes\nmade = themes.make(\"quakes\", preset=\"world_m6\", theme=\"paper_atlas\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+ "poster_px": [
+  3840,
+  2160
+ ],
+ "film": "full size, 1920 x 1080",
+ "drawn_by": "the Map Studio (gismaps.look)",
+ "files": {
+  "poster": "quakes_world_m6__paper_atlas.jpg",
+  "gif": "quakes_world_m6__paper_atlas.gif",
+  "video": "quakes_world_m6__paper_atlas.mp4"
+ },
+ "studio": {
+  "explorer": "quakes",
+  "theme": "paper_atlas",
+  "background": "paper",
+  "palette": "sepia",
+  "chart": "beeswarm",
+  "icon": "earthquake",
+  "orientation": "landscape",
+  "title": "Where the Earth quakes: the world",
+  "subtitle": "7 429 earthquakes of magnitude 6 and above, 1973 to 2026. Each one appears on its day; a bigger dot is a bigger earthquake.",
+  "credits": [
+   "Earthquakes: ANSS Comprehensive Earthquake Catalog (ComCat), U.S. Geological Survey (public domain)",
+   "Land, coast and borders: Natural Earth (public domain)"
+  ],
+  "region": "world",
+  "years": "1973-2026",
+  "min_mag": 6.0,
+  "made": "2026-11-20",
+  "package": "gismaps 0.1.0",
+  "command": "python -m gismaps.studio make --explorer quakes --region world --years 1973-2026 --min-mag 6.0 --theme paper_atlas --chart beeswarm --icon auto --outputs poster --full",
+  "python": "from gismaps import studio\n\nmade = studio.studio(\n    explorer=\"quakes\",\n    region=\"world\",\n    years=\"1973-2026\",\n    min_mag=6.0,\n    theme=\"paper_atlas\",\n    chart=\"beeswarm\",\n    icon=\"auto\",\n    outputs=(\"poster\",),\n    fast=False,\n)\nprint(made[\"poster\"] or made[\"video\"] or made[\"gif\"])"
+ }
+}

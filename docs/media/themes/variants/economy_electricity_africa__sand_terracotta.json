@@ -1,0 +1,38 @@
+{
+ "topic": "economy",
+ "preset": "electricity_africa",
+ "theme": "sand_terracotta",
+ "command": "python -m gismaps.themes economy make --preset electricity_africa --theme sand_terracotta --outputs poster,gif,video --full",
+ "python": "from gismaps import themes\nmade = themes.make(\"economy\", preset=\"electricity_africa\", theme=\"sand_terracotta\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+ "poster_px": [
+  3840,
+  2160
+ ],
+ "film": "quick size (960 x 540); the command with --full makes it 1920 x 1080",
+ "drawn_by": "the Map Studio (gismaps.look)",
+ "files": {
+  "poster": "economy_electricity_africa__sand_terracotta.jpg"
+ },
+ "studio": {
+  "explorer": "economy",
+  "theme": "sand_terracotta",
+  "background": "paper",
+  "palette": "terracotta",
+  "chart": "dumbbell",
+  "icon": "none",
+  "orientation": "landscape",
+  "title": "People with electricity: Africa",
+  "subtitle": "People with electricity (% of people), 2000 to 2023, for 49 countries. The chart shows the countries that changed most and least.",
+  "credits": [
+   "People with electricity: World Bank, World Development Indicators, EG.ELC.ACCS.ZS (CC BY 4.0)",
+   "Land, coast and borders: Natural Earth (public domain)"
+  ],
+  "indicator": "electricity",
+  "region": "africa",
+  "years": "2000-2023",
+  "made": "2026-11-20",
+  "package": "gismaps 0.1.0",
+  "command": "python -m gismaps.studio make --explorer economy --indicator electricity --region africa --years 2000-2023 --theme sand_terracotta --chart dumbbell --icon auto --outputs poster --full",
+  "python": "from gismaps import studio\n\nmade = studio.studio(\n    explorer=\"economy\",\n    indicator=\"electricity\",\n    region=\"africa\",\n    years=\"2000-2023\",\n    theme=\"sand_terracotta\",\n    chart=\"dumbbell\",\n    icon=\"auto\",\n    outputs=(\"poster\",),\n    fast=False,\n)\nprint(made[\"poster\"] or made[\"video\"] or made[\"gif\"])"
+ }
+}

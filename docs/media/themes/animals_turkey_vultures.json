@@ -1,0 +1,67 @@
+{
+ "topic": "animals",
+ "preset": "turkey_vultures",
+ "parameters": {
+  "study": "turkey_vultures",
+  "years": "",
+  "months": "1-12",
+  "point": "",
+  "span": 40.0,
+  "boundaries": "country",
+  "author": "Shammunul Islam"
+ },
+ "outputs": [
+  "poster",
+  "gif",
+  "video"
+ ],
+ "full_size": true,
+ "install": "pip install \"gismaps[themes] @ git+https://github.com/shammun/gis-map-tutorials\"",
+ "command": "python -m gismaps.themes animals make --preset turkey_vultures --outputs poster,gif,video --full",
+ "python": "from gismaps import themes\n\nmade = themes.make('animals', preset='turkey_vultures', outputs=('poster', 'gif', 'video'), fast=False)\nprint(made[\"poster\"], made[\"video\"], made[\"gif\"])",
+ "gismaps_version": "0.1.0",
+ "title": "A year of turkey vultures: 19 tagged animals, every tracked year on one calendar",
+ "author": "Shammunul Islam",
+ "credit_line": "Map created by Shammunul Islam",
+ "facts": {
+  "study": "Turkey vultures across the Americas",
+  "doi": "10.5441/001/1.46ft1k05",
+  "species": "Cathartes aura",
+  "animals": 19,
+  "animal_years": 139,
+  "tracked": [
+   2003,
+   2013
+  ],
+  "days_tracked": 18105,
+  "km_a_day_by_month": {
+   "Jan": 13.8,
+   "Feb": 8.7,
+   "Mar": 29.4,
+   "Apr": 61.6,
+   "May": 14.8,
+   "Jun": 6.6,
+   "Jul": 7.1,
+   "Aug": 7.6,
+   "Sep": 17.3,
+   "Oct": 68.0,
+   "Nov": 39.0,
+   "Dec": 18.0
+  },
+  "busiest_month": "Oct",
+  "longest_track": {
+   "animal": "Steamhouse 1",
+   "year": 2010,
+   "km": 19406
+  }
+ },
+ "credits": [
+  "Tracks: Bildstein, Barber and Bechard 2014, Movebank Data Repository, doi:10.5441/001/1.46ft1k05 (Dodge et al. 2014); CC0 1.0",
+  "Coast and borders: Natural Earth (public domain)"
+ ],
+ "files": {
+  "poster": "animals_turkey_vultures.png",
+  "video": "animals_turkey_vultures.mp4",
+  "gif": "animals_turkey_vultures.gif"
+ }
+}

@@ -1,0 +1,98 @@
+{
+ "topic": "population",
+ "preset": "bangladesh_change",
+ "theme": "blueprint",
+ "command": "python -m gismaps.themes population make --preset bangladesh_change --theme blueprint --outputs poster,gif,video --full",
+ "python": "from gismaps import themes\nmade = themes.make(\"population\", preset=\"bangladesh_change\", theme=\"blueprint\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+ "poster_px": [
+  3840,
+  2160
+ ],
+ "film": "quick size (1280 x 720); the command with --full makes it 1920 x 1080",
+ "drawn_by": "the topic's own layout in the colours of the theme (gismaps.themes.native_look)",
+ "files": {
+  "poster": "population_bangladesh_change__blueprint.jpg"
+ },
+ "studio": {
+  "topic": "population",
+  "preset": "bangladesh_change",
+  "parameters": {
+   "country": "Bangladesh",
+   "point": "",
+   "span": 6.0,
+   "view": "change",
+   "years": "1975-2030",
+   "every": 5,
+   "boundaries": "default",
+   "author": "Shammunul Islam"
+  },
+  "full_size": true,
+  "install": "pip install \"gismaps[themes] @ git+https://github.com/shammun/gis-map-tutorials\"",
+  "command": "python -m gismaps.themes population make --preset bangladesh_change --theme blueprint --outputs poster --full",
+  "python": "from gismaps import themes\n\nmade = themes.make('population', preset='bangladesh_change', theme='blueprint', outputs=('poster',), fast=False)\nprint(made[\"poster\"], made[\"video\"], made[\"gif\"])",
+  "gismaps_version": "0.1.0",
+  "title": "Bangladesh: more or fewer people per km² than in 1975",
+  "author": "Shammunul Islam",
+  "credit_line": "Map created by Shammunul Islam",
+  "facts": {
+   "place": "Bangladesh",
+   "epochs": [
+    1975,
+    1980,
+    1985,
+    1990,
+    1995,
+    2000,
+    2005,
+    2010,
+    2015,
+    2020,
+    2025,
+    2030
+   ],
+   "people_million": {
+    "1975": 74.56,
+    "1980": 83.8,
+    "1985": 95.82,
+    "1990": 107.01,
+    "1995": 117.65,
+    "2000": 129.03,
+    "2005": 140.71,
+    "2010": 148.18,
+    "2015": 157.55,
+    "2020": 167.01,
+    "2025": 175.96,
+    "2030": 183.93
+   },
+   "share_above_1500_per_km2": {
+    "1975": 0.601,
+    "1980": 0.568,
+    "1985": 0.562,
+    "1990": 0.577,
+    "1995": 0.606,
+    "2000": 0.633,
+    "2005": 0.653,
+    "2010": 0.659,
+    "2015": 0.668,
+    "2020": 0.673,
+    "2025": 0.694,
+    "2030": 0.706
+   },
+   "cell_km": 0.93,
+   "densest_cell_per_km2": 231881,
+   "projections": [
+    2025,
+    2030
+   ]
+  },
+  "credits": [
+   "Population: GHS-POP R2023A, European Commission, Joint Research Centre (CC BY 4.0)",
+   "Coast, borders and places: Natural Earth (public domain)",
+   "Boundaries: geoBoundaries (BGD ADM2, CC BY 3.0 IGO)"
+  ],
+  "look": {
+   "theme": "blueprint",
+   "drawn_by": "the topic's own layout in the colours of the theme (gismaps.themes.native_look)"
+  }
+ }
+}

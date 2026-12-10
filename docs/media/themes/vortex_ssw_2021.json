@@ -1,0 +1,61 @@
+{
+ "topic": "vortex",
+ "preset": "ssw_2021",
+ "parameters": {
+  "winter": "2020-21",
+  "level": 10,
+  "variable": "height",
+  "start": "12-01",
+  "end": "02-28",
+  "boundaries": "country",
+  "author": "Shammunul Islam"
+ },
+ "outputs": [
+  "poster",
+  "gif",
+  "video"
+ ],
+ "full_size": true,
+ "install": "pip install \"gismaps[themes] @ git+https://github.com/shammun/gis-map-tutorials\"",
+ "command": "python -m gismaps.themes vortex make --preset ssw_2021 --outputs poster,gif,video --full",
+ "python": "from gismaps import themes\n\nmade = themes.make('vortex', preset='ssw_2021', outputs=('poster', 'gif', 'video'), fast=False)\nprint(made[\"poster\"], made[\"video\"], made[\"gif\"])",
+ "gismaps_version": "0.1.0",
+ "title": "The polar vortex breaks down: winter 2020-21",
+ "author": "Shammunul Islam",
+ "credit_line": "Map created by Shammunul Islam",
+ "facts": {
+  "winter": "2020-21",
+  "level_hPa": 10,
+  "variable": "height",
+  "days": [
+   "2020-12-01",
+   "2021-02-28"
+  ],
+  "sampling": "daily mean",
+  "wind_reverses_on": [
+   "2021-01-05"
+  ],
+  "u60_10hPa_min_dec_feb": {
+   "value": -9.3,
+   "day": "2021-01-15"
+  },
+  "u60_10hPa_max_dec_feb": {
+   "value": 46.4,
+   "day": "2020-12-01"
+  },
+  "polar_cap_temperature_c": {
+   "min": -72.1,
+   "max": -35.5,
+   "warmest_day": "2021-01-04"
+  }
+ },
+ "credits": [
+  "ERA5 reanalysis: Copernicus Climate Change Service / ECMWF (contains modified Copernicus Climate Change Service information); ERA5 (WeatherBench 2 copy), daily means of 24 hourly fields",
+  "Coast and borders: Natural Earth (public domain)"
+ ],
+ "files": {
+  "poster": "vortex_ssw_2021.png",
+  "video": "vortex_ssw_2021.mp4",
+  "gif": "vortex_ssw_2021.gif"
+ }
+}

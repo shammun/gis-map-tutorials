@@ -326,3 +326,11 @@ def command(card: dict) -> str:
     return (f"pip install -e .\n"
             f"python tutorials/{stem}.py                  # the layers + the pure-Python clip, into ./out/\n"
             + card.get("remotion_cmd", ""))
+
+
+# the "World in motion" topics (their entries live in catalog_themes.py)
+try:
+    from catalog_themes import TUTORIALS as _THEME_TUTORIALS
+except ImportError:                                  # imported as tools.catalog
+    from .catalog_themes import TUTORIALS as _THEME_TUTORIALS
+TUTORIALS.update(_THEME_TUTORIALS)

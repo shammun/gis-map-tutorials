@@ -1,0 +1,37 @@
+{
+ "topic": "animals",
+ "preset": "ospreys",
+ "theme": "night_satellite",
+ "command": "python -m gismaps.themes animals make --preset ospreys --theme night_satellite --outputs poster,gif,video --full",
+ "python": "from gismaps import themes\nmade = themes.make(\"animals\", preset=\"ospreys\", theme=\"night_satellite\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+ "poster_px": [
+  3840,
+  2160
+ ],
+ "film": "quick size (960 x 540); the command with --full makes it 1920 x 1080",
+ "drawn_by": "the Map Studio (gismaps.look)",
+ "files": {
+  "poster": "animals_ospreys__night_satellite.jpg"
+ },
+ "studio": {
+  "explorer": "animals",
+  "theme": "night_satellite",
+  "background": "stars",
+  "palette": "ember",
+  "chart": "year_clock",
+  "icon": "bird",
+  "orientation": "landscape",
+  "title": "The ospreys' flyway",
+  "subtitle": "105 tagged ospreys, 1995 to 2002: one position a day, between North and South America. Each path draws from its first day to its last.",
+  "credits": [
+   "Osprey positions: Martell and Douglas 2019, Movebank Data Repository, doi:10.5441/001/1.sv6335t3 (CC0 1.0)",
+   "Land, coast and borders: Natural Earth (public domain)"
+  ],
+  "dataset": "ospreys",
+  "years": "all",
+  "made": "2026-11-20",
+  "package": "gismaps 0.1.0",
+  "command": "python -m gismaps.studio make --explorer animals --dataset ospreys --years all --theme night_satellite --chart year_clock --icon auto --outputs poster --full",
+  "python": "from gismaps import studio\n\nmade = studio.studio(\n    explorer=\"animals\",\n    dataset=\"ospreys\",\n    years=\"all\",\n    theme=\"night_satellite\",\n    chart=\"year_clock\",\n    icon=\"auto\",\n    outputs=(\"poster\",),\n    fast=False,\n)\nprint(made[\"poster\"] or made[\"video\"] or made[\"gif\"])"
+ }
+}

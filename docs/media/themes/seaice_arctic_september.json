@@ -1,0 +1,103 @@
+{
+ "topic": "seaice",
+ "preset": "arctic_september",
+ "parameters": {
+  "hemisphere": "north",
+  "month": 9,
+  "years": "1979-2026",
+  "boundaries": "none",
+  "author": "Shammunul Islam"
+ },
+ "outputs": [
+  "poster",
+  "gif",
+  "video"
+ ],
+ "full_size": true,
+ "install": "pip install \"gismaps[themes] @ git+https://github.com/shammun/gis-map-tutorials\"",
+ "command": "python -m gismaps.themes seaice make --preset arctic_september --outputs poster,gif,video --full",
+ "python": "from gismaps import themes\n\nmade = themes.make('seaice', preset='arctic_september', outputs=('poster', 'gif', 'video'), fast=False)\nprint(made[\"poster\"], made[\"video\"], made[\"gif\"])",
+ "gismaps_version": "0.1.0",
+ "title": "Arctic sea ice in September, 1979 to 2026",
+ "author": "Shammunul Islam",
+ "credit_line": "Map created by Shammunul Islam",
+ "facts": {
+  "hemisphere": "north",
+  "month": "September",
+  "years": [
+   1979,
+   2026
+  ],
+  "extent_million_km2": {
+   "1979": 7.05,
+   "1980": 7.67,
+   "1981": 7.14,
+   "1982": 7.3,
+   "1983": 7.39,
+   "1984": 6.81,
+   "1985": 6.7,
+   "1986": 7.41,
+   "1987": 7.28,
+   "1988": 7.37,
+   "1989": 7.01,
+   "1990": 6.14,
+   "1991": 6.47,
+   "1992": 7.47,
+   "1993": 6.4,
+   "1994": 7.14,
+   "1995": 6.08,
+   "1996": 7.58,
+   "1997": 6.69,
+   "1998": 6.54,
+   "1999": 6.12,
+   "2000": 6.25,
+   "2001": 6.73,
+   "2002": 5.83,
+   "2003": 6.12,
+   "2004": 5.98,
+   "2005": 5.5,
+   "2006": 5.86,
+   "2007": 4.27,
+   "2008": 4.69,
+   "2009": 5.26,
+   "2010": 4.87,
+   "2011": 4.56,
+   "2012": 3.57,
+   "2013": 5.21,
+   "2014": 5.22,
+   "2015": 4.62,
+   "2016": 4.53,
+   "2017": 4.82,
+   "2018": 4.79,
+   "2019": 4.36,
+   "2020": 4.0,
+   "2021": 4.95,
+   "2022": 4.9,
+   "2023": 4.38,
+   "2024": 4.35,
+   "2025": 4.75,
+   "2026": 4.81
+  },
+  "least": {
+   "year": 2012,
+   "extent": 3.57
+  },
+  "most": {
+   "year": 1980,
+   "extent": 7.67
+  },
+  "trend_million_km2_per_decade": -0.741,
+  "trend_percent_per_decade_of_first_ten_years": -10.3,
+  "data_version": "Sea Ice Index v4.0, September table read 2026-11-25; newest year on record 2026",
+  "newest_year_on_record": 2026
+ },
+ "credits": [
+  "Sea ice: NOAA/NSIDC Sea Ice Index, Version 4 (Fetterer et al.), National Snow and Ice Data Center",
+  "Coast: Natural Earth (public domain)"
+ ],
+ "files": {
+  "poster": "seaice_arctic_september.png",
+  "video": "seaice_arctic_september.mp4",
+  "gif": "seaice_arctic_september.gif"
+ }
+}

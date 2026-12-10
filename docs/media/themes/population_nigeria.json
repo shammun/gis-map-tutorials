@@ -1,0 +1,88 @@
+{
+ "topic": "population",
+ "preset": "nigeria",
+ "parameters": {
+  "country": "Nigeria",
+  "point": "",
+  "span": 6.0,
+  "view": "relief",
+  "years": "1975-2030",
+  "every": 5,
+  "boundaries": "default",
+  "author": "Shammunul Islam"
+ },
+ "outputs": [
+  "poster",
+  "gif",
+  "video"
+ ],
+ "full_size": true,
+ "install": "pip install \"gismaps[themes] @ git+https://github.com/shammun/gis-map-tutorials\"",
+ "command": "python -m gismaps.themes population make --preset nigeria --outputs poster,gif,video --full",
+ "python": "from gismaps import themes\n\nmade = themes.make('population', preset='nigeria', outputs=('poster', 'gif', 'video'), fast=False)\nprint(made[\"poster\"], made[\"video\"], made[\"gif\"])",
+ "gismaps_version": "0.1.0",
+ "title": "Where the people of Nigeria live, 1975 to 2030",
+ "author": "Shammunul Islam",
+ "credit_line": "Map created by Shammunul Islam",
+ "facts": {
+  "place": "Nigeria",
+  "epochs": [
+   1975,
+   1980,
+   1985,
+   1990,
+   1995,
+   2000,
+   2005,
+   2010,
+   2015,
+   2020,
+   2025,
+   2030
+  ],
+  "people_million": {
+   "1975": 62.81,
+   "1980": 72.91,
+   "1985": 83.56,
+   "1990": 95.2,
+   "1995": 108.2,
+   "2000": 122.88,
+   "2005": 140.55,
+   "2010": 161.05,
+   "2015": 184.13,
+   "2020": 208.5,
+   "2025": 234.82,
+   "2030": 262.89
+  },
+  "share_above_1500_per_km2": {
+   "1975": 0.566,
+   "1980": 0.566,
+   "1985": 0.566,
+   "1990": 0.572,
+   "1995": 0.595,
+   "2000": 0.614,
+   "2005": 0.625,
+   "2010": 0.638,
+   "2015": 0.648,
+   "2020": 0.643,
+   "2025": 0.641,
+   "2030": 0.645
+  },
+  "cell_km": 1.85,
+  "densest_cell_per_km2": 84804,
+  "projections": [
+   2025,
+   2030
+  ]
+ },
+ "credits": [
+  "Population: GHS-POP R2023A, European Commission, Joint Research Centre (CC BY 4.0)",
+  "Coast, borders and places: Natural Earth (public domain)",
+  "Boundaries: geoBoundaries (NGA ADM2, CC BY 4.0)"
+ ],
+ "files": {
+  "poster": "population_nigeria.png",
+  "video": "population_nigeria.mp4",
+  "gif": "population_nigeria.gif"
+ }
+}

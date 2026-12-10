@@ -1,0 +1,88 @@
+{
+ "topic": "economy",
+ "preset": "lights_bangladesh",
+ "theme": "chalkboard",
+ "command": "python -m gismaps.themes economy make --preset lights_bangladesh --theme chalkboard --outputs poster,gif,video --full",
+ "python": "from gismaps import themes\nmade = themes.make(\"economy\", preset=\"lights_bangladesh\", theme=\"chalkboard\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+ "poster_px": [
+  3840,
+  2160
+ ],
+ "film": "quick size (1280 x 720); the command with --full makes it 1920 x 1080",
+ "drawn_by": "the topic's own layout in the colours of the theme (gismaps.themes.native_look)",
+ "files": {
+  "poster": "economy_lights_bangladesh__chalkboard.jpg"
+ },
+ "studio": {
+  "topic": "economy",
+  "preset": "lights_bangladesh",
+  "parameters": {
+   "indicator": "night_lights",
+   "region": "Bangladesh",
+   "point": "",
+   "span": 8.0,
+   "years": "1992-2024",
+   "rank": "top",
+   "min_people": 1.0,
+   "every": 4,
+   "view": "glow",
+   "boundaries": "default",
+   "author": "Shammunul Islam"
+  },
+  "full_size": true,
+  "install": "pip install \"gismaps[themes] @ git+https://github.com/shammun/gis-map-tutorials\"",
+  "command": "python -m gismaps.themes economy make --preset lights_bangladesh --theme chalkboard --outputs poster --full",
+  "python": "from gismaps import themes\n\nmade = themes.make('economy', preset='lights_bangladesh', theme='chalkboard', outputs=('poster',), fast=False)\nprint(made[\"poster\"], made[\"video\"], made[\"gif\"])",
+  "gismaps_version": "0.1.0",
+  "title": "Bangladesh at night, 1992 to 2024",
+  "author": "Shammunul Islam",
+  "credit_line": "Map created by Shammunul Islam",
+  "facts": {
+   "place": "Bangladesh",
+   "years": [
+    1992,
+    1996,
+    2000,
+    2004,
+    2008,
+    2012,
+    2016,
+    2020,
+    2024
+   ],
+   "sum_of_lights_index": {
+    "1992": 100.0,
+    "1996": 116.3,
+    "2000": 153.8,
+    "2004": 198.1,
+    "2008": 144.2,
+    "2012": 218.5,
+    "2016": 276.2,
+    "2020": 678.9,
+    "2024": 1179.2
+   },
+   "lit_share": {
+    "1992": 0.0408,
+    "1996": 0.0474,
+    "2000": 0.0705,
+    "2004": 0.0999,
+    "2008": 0.0663,
+    "2012": 0.1051,
+    "2016": 0.1533,
+    "2020": 0.426,
+    "2024": 0.7218
+   },
+   "newest_year_of_series": 2024,
+   "data_version": "Harmonized DMSP-VIIRS night lights (figshare 9828827), file list read 2026-11-20; newest year 2024"
+  },
+  "credits": [
+   "Night lights: harmonised DMSP + VIIRS series, Li, Zhou, Zhao and Zhao 2020, figshare (CC BY 4.0)",
+   "Coast, borders and places: Natural Earth (public domain)",
+   "Boundaries: geoBoundaries (BGD ADM2, CC BY 3.0 IGO)"
+  ],
+  "look": {
+   "theme": "chalkboard",
+   "drawn_by": "the topic's own layout in the colours of the theme (gismaps.themes.native_look)"
+  }
+ }
+}

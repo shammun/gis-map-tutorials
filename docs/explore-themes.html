@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>World in motion · GIS map tutorials</title>
+<meta name="description" content="Maps of things that change: where people live, how economies grow, how animals travel, how the polar vortex breaks down, how the Arctic ice shrinks, where the Earth quakes. Each one is a poster, a GIF and a short video, made by one command on open data that needs no key and no account.">
+<meta name="author" content="Shammunul Islam">
+<link rel="icon" href="data:,">
+<meta property="og:title" content="World in motion · GIS map tutorials">
+<meta property="og:description" content="Maps of things that change: where people live, how economies grow, how animals travel, how the polar vortex breaks down, how the Arctic ice shrinks, where the Earth quakes. Each one is a poster, a GIF and a short video, made by one command on open data that needs no key and no account.">
+<meta property="og:image" content="https://shammun.github.io/gis-map-tutorials/media/themes/population_bangladesh_800.jpg">
+<style>
+:root{--bg:#0b1020;--bg2:#0e1528;--panel:#111a30;--line:#24304f;--ink:#f1ede4;--soft:#d9d4c7;--muted:#9aa3b8;
+--amber:#f2b33d;--orange:#e8833a;--teal:#2aa198;--serif:Georgia,"DejaVu Serif","Times New Roman",serif;
+--sans:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,"DejaVu Sans",sans-serif;
+--mono:Consolas,"SFMono-Regular",Menlo,"DejaVu Sans Mono",monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;
+-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+img,video{max-width:100%;height:auto}
+a{color:var(--amber);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+nav{position:sticky;top:0;z-index:1000;background:rgba(11,16,32,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:6px;min-height:48px}
+nav .brand{font-family:var(--serif);font-weight:bold;font-size:17px;color:var(--ink);white-space:nowrap;padding:12px 8px 12px 0}
+nav .links{display:flex;gap:2px;margin-left:auto;min-width:0;font-size:15px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+nav .links::-webkit-scrollbar{display:none}
+nav .links a{color:var(--muted);padding:13px 10px;display:inline-block}
+nav .links a:hover{color:var(--ink);text-decoration:none}
+header.hero{padding:44px 0 36px;border-bottom:1px solid var(--line);
+background:radial-gradient(1100px 420px at 78% -10%,rgba(242,179,61,.13),transparent 60%),
+radial-gradient(900px 380px at 8% 0%,rgba(42,161,152,.10),transparent 60%)}
+.eyebrow{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+h1{font-family:var(--serif);font-size:clamp(34px,6.2vw,72px);line-height:1.06;margin:0 0 18px;font-weight:bold;letter-spacing:-.01em}
+h1 em{color:var(--orange);font-style:italic}
+.lede{font-family:var(--serif);font-style:italic;font-size:clamp(18px,2.1vw,24px);color:var(--soft);max-width:860px;margin:0 0 16px}
+.intro{max-width:820px;color:var(--soft);margin:0 0 12px}
+.stats{display:flex;flex-wrap:wrap;gap:12px 26px;margin:24px 0 0;padding:0;list-style:none;color:var(--muted);font-size:15px}
+.stats b{display:block;font-family:var(--serif);font-size:28px;color:var(--amber);font-weight:bold;line-height:1.1}
+section{padding:44px 0 10px}
+section h2{font-family:var(--serif);font-size:clamp(26px,3.6vw,42px);margin:0 0 10px;line-height:1.15}
+section .sub{color:var(--soft);max-width:840px;margin:0 0 12px}
+.strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;margin:20px 0 4px}
+.strip a{display:block;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel);aspect-ratio:16/10;min-height:44px}
+.strip img{width:100%;height:100%;object-fit:cover;display:block}
+.card{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;padding:30px 0;border-top:1px solid var(--line)}
+.card>div{min-width:0}
+.media figure{margin:0 0 14px}
+.media img.poster,.media video{width:100%;display:block;border-radius:10px;border:1px solid var(--line);background:#05070d}
+.media figcaption{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.media .under{display:flex;flex-wrap:wrap;gap:0 4px;font-size:14.5px}
+.media .under a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px 0 0}
+.card.portrait .media{max-width:520px}
+.kicker{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin:2px 0 8px}
+.card h3{font-family:var(--serif);font-size:clamp(24px,2.7vw,34px);line-height:1.15;margin:0 0 12px}
+.card p.what{color:var(--soft);margin:0 0 16px}
+.card h4{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:18px 0 8px;font-weight:600}
+ul.data{margin:0;padding:0;list-style:none;font-size:15px;color:var(--soft)}
+ul.data li{padding:0 0 8px}
+ul.data .lic{display:block;color:var(--muted);font-size:14px}
+ol.steps{margin:0;padding:0 0 0 22px;color:var(--soft);font-size:15.5px}
+ol.steps li{padding:0 0 7px}
+ol.steps li::marker{color:var(--teal);font-weight:700}
+p.tools{font-size:15px;color:var(--soft);margin:0}
+p.note{font-size:15px;color:var(--ink);background:#1b2440;border-left:4px solid var(--orange);padding:10px 12px;border-radius:4px;margin:14px 0 0}
+ul.credits{margin:0;padding:0;list-style:none;font-size:14px;color:var(--muted)}
+ul.credits li.author{color:var(--ink);font-weight:600;font-size:15px}
+pre{background:#070b17;border:1px solid var(--line);border-radius:8px;padding:12px 14px;overflow-x:auto;font-size:13.5px;
+line-height:1.5;color:#dfe6f5;font-family:var(--mono);margin:8px 0 0;max-width:100%;-webkit-overflow-scrolling:touch}
+code{font-family:var(--mono);font-size:.92em;color:#e9dfc6;overflow-wrap:anywhere}
+pre code{overflow-wrap:normal}
+details{border:1px solid var(--line);border-radius:8px;margin:14px 0 0;background:var(--panel)}
+details summary{cursor:pointer;min-height:44px;display:flex;flex-wrap:wrap;align-items:center;padding:8px 14px;font-size:15px;color:var(--ink);list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"▸";color:var(--amber);margin-right:10px}
+details[open] summary::before{content:"▾"}
+details pre{margin:0;border:0;border-top:1px solid var(--line);border-radius:0 0 8px 8px;max-height:70vh;overflow:auto}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border-radius:999px;
+border:1px solid var(--line);color:var(--ink);font-size:15px;background:var(--panel);font-family:var(--sans);cursor:pointer}
+.btn:hover{border-color:var(--amber);text-decoration:none;background:#16213d}
+.btn.primary{background:var(--amber);border-color:var(--amber);color:#1a1405;font-weight:700;font-size:16px;width:100%;min-height:52px}
+.btn.primary:hover{background:#ffc655}
+.tut{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:20px 0 0}
+.tut article{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:16px 16px 6px}
+.tut .n{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+.tut h3{font-family:var(--serif);font-size:20px;margin:4px 0 6px;line-height:1.25}
+.tut p{font-size:15px;color:var(--soft);margin:0 0 4px}
+.tut .l{display:flex;flex-wrap:wrap;gap:0 6px;font-size:15px}
+.tut .l a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px 0 0}
+.two{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.two>div{min-width:0}
+.two h3{font-family:var(--serif);font-size:21px;margin:0 0 8px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin-top:8px;min-width:560px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase}
+td{color:var(--soft)}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+#citymap{width:100%;height:60vh;min-height:320px;border-radius:10px;border:1px solid var(--line);background:#0e1528;margin:12px 0;z-index:1}
+.form{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:14px 0 0}
+.form label{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block;margin:0 0 4px}
+.form select,.form input[type=text]{width:100%;min-height:46px;border-radius:8px;border:1px solid var(--line);background:#070b17;
+color:var(--ink);font-size:16px;padding:0 12px;font-family:var(--sans)}
+.row{display:flex;gap:8px}
+.row input{flex:1;min-width:0}
+.checks{display:flex;flex-wrap:wrap;gap:6px 18px}
+.checks label{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:16px;text-transform:none;letter-spacing:0;color:var(--ink);margin:0}
+.checks input{width:22px;height:22px;accent-color:var(--amber)}
+#chosen{font-size:17px;color:var(--ink);margin:10px 0 0;font-weight:600}
+footer{margin-top:44px;border-top:1px solid var(--line);background:var(--bg2);padding:32px 0 48px;color:var(--muted);font-size:15px}
+footer p{max-width:900px;margin:0 0 10px}
+footer strong{color:var(--ink)}
+@media (min-width:720px){
+ .wrap{padding:0 28px}
+ body{font-size:17px}
+ header.hero{padding:76px 0 52px}
+ section{padding:64px 0 20px}
+ .card{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:36px;padding:42px 0;align-items:start}
+ .card.portrait{grid-template-columns:minmax(0,.8fr) minmax(0,1fr)}
+ .card.portrait .media{max-width:none}
+ .media{position:sticky;top:64px}
+ .btn.primary{width:auto}
+ .tut{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+ .two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .strip{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+ .form{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .form .wide{grid-column:1 / -1}
+ table{min-width:0}
+}
+
+.crumbs{font-size:14.5px;color:var(--muted);padding:14px 0 0;display:flex;flex-wrap:wrap;gap:0 8px;align-items:center}
+.crumbs a{display:inline-flex;align-items:center;min-height:44px;color:var(--amber)}
+.tiles{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin:22px 0 6px}
+.tile{display:block;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg2);color:var(--ink);min-width:0}
+.tile:hover{border-color:var(--amber);text-decoration:none}
+.tile .im{aspect-ratio:16/10;background:#05070d;overflow:hidden}
+.tile img{width:100%;height:100%;object-fit:cover;display:block}
+.tile.tall .im{aspect-ratio:16/13}
+.tile .tx{padding:12px 14px 14px}
+.tile .k{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin:0 0 4px}
+.tile h3{font-family:var(--serif);font-size:20px;line-height:1.2;margin:0 0 4px}
+.tile p{margin:0;color:var(--soft);font-size:15px;line-height:1.45}
+.feature{border:1px solid #3d3520;border-radius:14px;background:linear-gradient(180deg,rgba(242,179,61,.10),rgba(242,179,61,.02));padding:20px 18px 18px;margin-top:8px}
+.feature h2{margin-top:0}
+.feature .nums{display:flex;flex-wrap:wrap;gap:10px 26px;margin:14px 0 4px;padding:0;list-style:none;color:var(--muted);font-size:15px}
+.feature .nums b{display:block;font-family:var(--serif);font-size:26px;color:var(--amber);line-height:1.1}
+.back{margin:26px 0 0}
+.vars{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;margin:18px 0 10px}
+.var{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;border-top:1px solid var(--line);padding-top:18px}
+.var>div{min-width:0}
+.var h3{font-family:var(--serif);font-size:22px;margin:0 0 8px}
+.var p.what{margin:0 0 10px;color:var(--soft)}
+@media (min-width:481px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:860px){.var{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:26px}}
+@media (min-width:980px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}.tiles.four{grid-template-columns:repeat(4,minmax(0,1fr))}.feature{padding:28px 28px 24px}}
+
+.pick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+.pick>div{min-width:0}
+label.t{display:block;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.pick select,.pick input[type=text],.pick input[type=number]{width:100%;min-height:46px;background:var(--panel);color:var(--ink);
+border:1px solid var(--line);border-radius:8px;padding:0 12px;font-size:16px;font-family:var(--sans)}
+#xmap{height:340px;border:1px solid var(--line);border-radius:10px;margin-top:14px;background:var(--panel);z-index:1}
+#xlist{max-height:320px;overflow-y:auto;border:1px solid var(--line);border-radius:10px;margin-top:12px;background:var(--bg2)}
+#xlist button{display:flex;gap:8px;justify-content:space-between;align-items:center;width:100%;min-height:46px;padding:6px 12px;
+background:none;border:0;border-bottom:1px solid var(--line);color:var(--ink);font-size:15.5px;text-align:left;cursor:pointer;font-family:var(--sans)}
+#xlist button.on{background:rgba(242,179,61,.16)}
+#xlist button span.m{color:var(--muted);font-size:13.5px;text-align:right}
+#xcount,#xchosen,#xmsg{color:var(--soft);margin:10px 0 0;min-height:1.2em}
+.ticks{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.ticks label{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 12px;border:1px solid var(--line);
+border-radius:8px;background:var(--panel);font-size:15.5px;cursor:pointer}
+.ticks input{width:20px;height:20px;accent-color:var(--amber)}
+h4.s{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:22px 0 0}
+ul.choose{margin:10px 0 0;padding:0 0 0 20px;color:var(--soft)}
+ul.choose li{padding:0 0 4px}
+.open{font-size:18px!important;padding:14px 26px!important;min-height:56px!important}
+nav .links a.here{color:var(--ink)}
+@media (max-width:860px){.pick{grid-template-columns:repeat(2,minmax(0,1fr))}#xmap{height:300px}}
+@media (max-width:420px){.pick{grid-template-columns:minmax(0,1fr)}}
+
+.facts{display:flex;flex-wrap:wrap;gap:10px 26px;margin:6px 0 14px;padding:0;list-style:none;color:var(--muted);font-size:15px}
+.facts b{display:block;font-family:var(--serif);font-size:24px;color:var(--amber);line-height:1.15}
+.gifbox img{width:100%;max-width:520px;border-radius:10px;border:1px solid var(--line);display:block}
+.looks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.look{display:block;position:relative;border:2px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel);cursor:pointer;min-height:44px}
+.look img{width:100%;height:auto;display:block}
+.look span{display:block;padding:8px 10px 10px 38px;font-size:15px;min-height:44px}
+.look input{position:absolute;left:10px;bottom:11px;width:20px;height:20px;accent-color:var(--amber)}
+.look:has(input:checked){border-color:var(--amber)}
+@media (min-width:720px){.looks{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:1100px){.looks{grid-template-columns:repeat(5,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="brand" href="index.html">GIS map tutorials</a>
+<div class="links"><a href="index.html">Home</a><a href="explore-themes.html" class=here>World in motion</a><a href="explore-population.html">Population</a><a href="explore-economy.html">Economy</a><a href="explore-animals.html">Animals</a><a href="explore-polar-vortex.html">Polar vortex</a><a href="explore-sea-ice.html">Sea ice</a><a href="explore-earthquakes.html">Earthquakes</a><a href="https://github.com/shammun/gis-map-tutorials" target="_blank" rel="noopener">GitHub</a></div></div></nav>
+<div class="wrap"><div class="crumbs"><a href="index.html">Gallery</a><span>›</span><span>World in motion</span></div></div>
+<main>
+<header class="hero" style="padding-top:26px"><div class="wrap">
+<p class="eyebrow">A thematic section</p>
+<h1>World <em>in motion</em></h1>
+<p class="lede">Maps of things that change: where people live, how economies grow, how animals travel, how the polar vortex breaks down, how the Arctic ice shrinks, where the Earth quakes. Each one is a poster, a GIF and a short video, made by one command on open data that needs no key and no account.</p>
+<ul class="stats"><li><b>6</b>topics</li><li><b>18</b>ready-made maps</li><li><b>3</b>outputs each: poster, GIF, video</li><li><b>0</b>keys needed</li></ul>
+</div></header>
+<section id="topics"><div class="wrap">
+<h2>Choose a topic</h2>
+<p class="sub">Every topic has an explorer: choose the place, the time and the variable, and the page writes the Colab values and the one command that draws your map.</p>
+<p class="sub">Two kinds of notebook: each topic's own notebook reproduces its maps exactly as shown here, and one <a href="tutorials/07_world_custom.html">make-your-own notebook</a> (<a href="https://colab.research.google.com/github/shammun/gis-map-tutorials/blob/main/tutorials/themes/07_world_custom_colab.ipynb" target="_blank" rel="noopener">open in Colab</a>) takes any topic with every option in one form, prints the code for your choice and runs it.</p>
+<div class="tiles"><a class="tile" href="explore-population.html" id="topic-population"><div class="im"><img loading="lazy" width="640" height="360" src="media/themes/population_bangladesh_thumb.jpg" alt="Population change"></div><div class="tx"><p class="k">Where people live</p><h3>Population change</h3><p>Choose a country (or tap a point), the epochs and the view: people per km² as lit terraces, as light, or as a change map centred on zero.</p></div></a><a class="tile" href="explore-economy.html" id="topic-economy"><div class="im"><img loading="lazy" width="640" height="360" src="media/themes/economy_gdp_world_thumb.jpg" alt="Economic activity and indicators"></div><div class="tx"><p class="k">How economies change</p><h3>Economic activity and indicators</h3><p>Choose an indicator, a region and the years: the map colours each country by its class while the ten highest (or lowest) race beside it. Or watch a country&#x27;s lights at night.</p></div></a><a class="tile" href="explore-animals.html" id="topic-animals"><div class="im"><img loading="lazy" width="640" height="360" src="media/themes/animals_turkey_vultures_thumb.jpg" alt="Animal movement"></div><div class="tx"><p class="k">How animals travel</p><h3>Animal movement</h3><p>Choose a tracking study and the months: the tracks of every tagged animal glow as they add up through one calendar year.</p></div></a><a class="tile" href="explore-polar-vortex.html" id="topic-vortex"><div class="im"><img loading="lazy" width="640" height="360" src="media/themes/vortex_ssw_2021_thumb.jpg" alt="Polar vortex"></div><div class="tx"><p class="k">How the vortex breaks</p><h3>Polar vortex</h3><p>Choose a winter, a level and a variable: the vortex turns over the pole while the chart shows the 60° N wind; when it falls below zero, the vortex has broken down.</p></div></a><a class="tile" href="explore-sea-ice.html" id="topic-seaice"><div class="im"><img loading="lazy" width="640" height="360" src="media/themes/seaice_arctic_september_thumb.jpg" alt="Sea ice"></div><div class="tx"><p class="k">How the ice shrinks</p><h3>Sea ice</h3><p>Choose the hemisphere, the month and the years: the ice of every year in turn, under the ice edge of the first year.</p></div></a><a class="tile" href="explore-earthquakes.html" id="topic-quakes"><div class="im"><img loading="lazy" width="640" height="360" src="media/themes/quakes_world_m6_thumb.jpg" alt="Earthquakes"></div><div class="tx"><p class="k">Where the Earth quakes</p><h3>Earthquakes</h3><p>Choose the world, a country or a circle round a tapped point, the years and the smallest magnitude: the earthquakes add up as light.</p></div></a></div>
+</div></section>
+<section id="maps"><div class="wrap">
+<h2>Ready-made maps</h2>
+<p class="sub">Each one has its own page with the poster, the video, the numbers it shows, and how to make it again.</p>
+<div class="tiles"><a class="tile" href="item-themes-population-bangladesh.html" id="preset-population-bangladesh"><div class="im"><img loading="lazy" width="640" height="360" src="media/themes/population_bangladesh_thumb.jpg" alt="Where the people of Bangladesh live, 1975 to 2030"></div><div class="tx"><p class="k">Population change</p><h3>Where the people of Bangladesh live, 1975 to 2030</h3><p>People per km² as lit terraces, every five years: the plain fills in and Dhaka rises.</p></div></a><a class="tile" href="item-themes-population-nigeria.html" id="preset-population-nigeria"><div class="im"><img loading="lazy" width="640" height="360" src="media/themes/population_nigeria_thumb.jpg" alt="Where the people of Nigeria live, 1975 to 2030"></div><div class="tx"><p class="k">Population change</p><h3>Where the people of Nigeria live, 1975 to 2030</h3><p>Lagos, Kano and the south-east grow into ridges while the count passes 200 million.</p></div></a><a class="tile" href="item-themes-population-bangladesh_change.html" id="preset-population-bangladesh_change"><div class="im"><img loading="lazy" width="640" height="360" src="media/themes/population_bangladesh_change_thumb.jpg" alt="Bangladesh: more or fewer people per km² than in 1975"></div><div class="tx"><p class="k">Population change</p><h3>Bangladesh: more or fewer people per km² than in 1975</h3><p>A change map centred on zero: orange where people were added, blue where there are fewer.</p></div></a><a class="tile" href="item-themes-economy-gdp_world.html" id="preset-economy-gdp_world"><div class="im"><img loading="lazy" width="640" height="360" src="media/themes/economy_gdp_world_thumb.jpg" alt="GDP per person, country by country, 1990 to 2023"></div><div class="tx"><p class="k">Economic activity and indicators</p><h3>GDP per person, country by country, 1990 to 2023</h3><p>Income per person in comparable dollars: the map brightens from East Asia to Eastern Europe while the race reorders.</p></div></a><a class="tile" href="item-themes-economy-electricity_africa.html" id="preset-economy-electricity_africa"><div class="im"><img loading="lazy" width="640" height="360" src="media/themes/economy_electricity_africa_thumb.jpg" alt="Who has electricity: Africa, 2000 to 2023"></div><div class="tx"><p class="k">Economic activity and indicators</p><h3>Who has electricity: Africa, 2000 to 2023</h3><p>Share of people with electricity at home, with the ten countries where it is rarest.</p></div></a><a class="tile" href="item-themes-economy-lights_bangladesh.html" id="preset-economy-lights_bangladesh"><div class="im"><img loading="lazy" width="640" height="360" src="media/themes/economy_lights_bangladesh_thumb.jpg" alt="Bangladesh at night, 1992 to 2024"></div><div class="tx"><p class="k">Economic activity and indicators</p><h3>Bangladesh at night, 1992 to 2024</h3><p>Lights seen from space, every four years: the glow spreads from Dhaka and Chattogram along the roads.</p></div></a><a class="tile" href="item-themes-animals-turkey_vultures.html" id="preset-animals-turkey_vultures"><div class="im"><img loading="lazy" width="640" height="360" src="media/themes/animals_turkey_vultures_thumb.jpg" alt="A year of turkey vultures: tracks across the Americas"></div><div class="tx"><p class="k">Animal movement</p><h3>A year of turkey vultures: tracks across the Americas</h3><p>Nineteen tagged birds, every tracked year on one calendar: the migrants pour through Central America in October and again in April.</p></div></a><a class="tile" href="item-themes-animals-humpback_whales.html" id="preset-animals-humpback_whales"><div class="im"><img loading="lazy" width="640" height="360" src="media/themes/animals_humpback_whales_thumb.jpg" alt="A year of humpback whales: from the Great Barrier Reef to the Antarctic ice"></div><div class="tx"><p class="k">Animal movement</p><h3>A year of humpback whales: from the Great Barrier Reef to the Antarctic ice</h3><p>Satellite-tagged whales of Australia&#x27;s east coast: north to breed in winter, south to feed in summer.</p></div></a><a class="tile" href="item-themes-animals-ospreys.html" id="preset-animals-ospreys"><div class="im"><img loading="lazy" width="640" height="360" src="media/themes/animals_ospreys_thumb.jpg" alt="A year of ospreys: from North America to the Amazon"></div><div class="tx"><p class="k">Animal movement</p><h3>A year of ospreys: from North America to the Amazon</h3><p>Satellite-tracked ospreys of 1995 to 2002 leave in September and return in March and April.</p></div></a><a class="tile" href="item-themes-vortex-ssw_2021.html" id="preset-vortex-ssw_2021"><div class="im"><img loading="lazy" width="640" height="360" src="media/themes/vortex_ssw_2021_thumb.jpg" alt="The polar vortex breaks down: winter 2020-21"></div><div class="tx"><p class="k">Polar vortex</p><h3>The polar vortex breaks down: winter 2020-21</h3><p>The 10 hPa vortex is pushed off the pole and torn; the wind at 60° N turns easterly on 5 January 2021.</p></div></a><a class="tile" href="item-themes-vortex-stable_2020.html" id="preset-vortex-stable_2020"><div class="im"><img loading="lazy" width="640" height="360" src="media/themes/vortex_stable_2020_thumb.jpg" alt="The polar vortex holds: winter 2019-20"></div><div class="tx"><p class="k">Polar vortex</p><h3>The polar vortex holds: winter 2019-20</h3><p>For contrast: a cold, round vortex that sits on the pole all winter; the wind never reverses.</p></div></a><a class="tile" href="item-themes-vortex-split_2018.html" id="preset-vortex-split_2018"><div class="im"><img loading="lazy" width="640" height="360" src="media/themes/vortex_split_2018_thumb.jpg" alt="The polar vortex splits in two: February 2018"></div><div class="tx"><p class="k">Polar vortex</p><h3>The polar vortex splits in two: February 2018</h3><p>Temperature at 10 hPa: the cap over the pole warms by tens of degrees in days as the vortex splits.</p></div></a><a class="tile" href="item-themes-seaice-arctic_september.html" id="preset-seaice-arctic_september"><div class="im"><img loading="lazy" width="640" height="360" src="media/themes/seaice_arctic_september_thumb.jpg" alt="The Arctic&#x27;s summer ice, every September since 1979"></div><div class="tx"><p class="k">Sea ice</p><h3>The Arctic&#x27;s summer ice, every September since 1979</h3><p>The yearly minimum of the Arctic ice cover, with the ice edge of 1979 kept as a line.</p></div></a><a class="tile" href="item-themes-seaice-arctic_march.html" id="preset-seaice-arctic_march"><div class="im"><img loading="lazy" width="640" height="360" src="media/themes/seaice_arctic_march_thumb.jpg" alt="The Arctic&#x27;s winter ice, every March since 1979"></div><div class="tx"><p class="k">Sea ice</p><h3>The Arctic&#x27;s winter ice, every March since 1979</h3><p>The yearly maximum changes far less than the minimum: the ice still grows back each winter.</p></div></a><a class="tile" href="item-themes-seaice-antarctic_february.html" id="preset-seaice-antarctic_february"><div class="im"><img loading="lazy" width="640" height="360" src="media/themes/seaice_antarctic_february_thumb.jpg" alt="Antarctic sea ice at its summer minimum, every February since 1979"></div><div class="tx"><p class="k">Sea ice</p><h3>Antarctic sea ice at its summer minimum, every February since 1979</h3><p>Little trend for decades, then the four lowest Februaries of the record, 2022 to 2025.</p></div></a><a class="tile" href="item-themes-quakes-world_m6.html" id="preset-quakes-world_m6"><div class="im"><img loading="lazy" width="640" height="360" src="media/themes/quakes_world_m6_thumb.jpg" alt="Every earthquake of magnitude 6 and above, 1973 to 2026"></div><div class="tx"><p class="k">Earthquakes</p><h3>Every earthquake of magnitude 6 and above, 1973 to 2026</h3><p>About 140 a year: the Pacific rim and the Alpine-Himalayan belt draw themselves in light.</p></div></a><a class="tile" href="item-themes-quakes-japan.html" id="preset-quakes-japan"><div class="im"><img loading="lazy" width="640" height="360" src="media/themes/quakes_japan_thumb.jpg" alt="Japan: earthquakes of magnitude 5.5 and above, 1973 to 2026"></div><div class="tx"><p class="k">Earthquakes</p><h3>Japan: earthquakes of magnitude 5.5 and above, 1973 to 2026</h3><p>A country on four plates, with the March 2011 Tohoku earthquake and its aftershocks as one burst.</p></div></a><a class="tile" href="item-themes-quakes-sumatra.html" id="preset-quakes-sumatra"><div class="im"><img loading="lazy" width="640" height="360" src="media/themes/quakes_sumatra_thumb.jpg" alt="Around Sumatra: earthquakes within 1,500 km of the 2004 rupture"></div><div class="tx"><p class="k">Earthquakes</p><h3>Around Sumatra: earthquakes within 1,500 km of the 2004 rupture</h3><p>The Sunda trench before and after 26 December 2004.</p></div></a></div>
+</div></section>
+<section id="how"><div class="wrap">
+<h2>One command each</h2>
+<p class="sub">Install once, then every map of this section is one line. The first run downloads the open data it needs and keeps it in <code>gismaps_work/</code>.</p>
+<pre>pip install &quot;gismaps[themes] @ git+https://github.com/shammun/gis-map-tutorials&quot;
+python -m gismaps.themes list
+python -m gismaps.themes population make --preset bangladesh --outputs poster,gif,video
+python -m gismaps.themes vortex make --winter 2018-19 --variable temperature --outputs poster</pre>
+<p class="sub" style="margin-top:14px">Every frame follows the same rules: the title says what the picture shows; the clock is shown twice (the big date and the playhead of the chart); colour maps are ordered by lightness, and a change is drawn on a diverging scale centred on zero; a line on each frame says what is not literal; the data credits carry their licences.</p>
+<div class="tablewrap"><table><thead><tr><th>Topic</th><th>Main data source</th><th>Licence</th></tr></thead><tbody><tr><td><a href="explore-population.html">Population change</a></td><td>GHS-POP R2023A, Global Human Settlement Layer population grid 1975-2030, European Commission Joint Research Centre</td><td>CC BY 4.0; cite Schiavina, Freire, Carioli and MacManus (2023), doi:10.2905/2FF68A52-5B5B-4A22-8F40-C41DA8332CFE</td></tr><tr><td><a href="explore-economy.html">Economic activity and indicators</a></td><td>World Bank Open Data: World Development Indicators, read from the Indicators API</td><td>CC BY 4.0</td></tr><tr><td><a href="explore-animals.html">Animal movement</a></td><td>Turkey vultures in North and South America: Bildstein, Barber and Bechard (2014), Movebank Data Repository</td><td>CC0 1.0; cite the data package and Dodge et al. (2014), doi:10.1098/rstb.2013.0195</td></tr><tr><td><a href="explore-polar-vortex.html">Polar vortex</a></td><td>ERA5 reanalysis (Copernicus Climate Change Service / ECMWF), read from the public WeatherBench 2 and ARCO-ERA5 stores on Google Cloud</td><td>Copernicus licence (CC BY 4.0): &quot;Contains modified Copernicus Climate Change Service information&quot;; cite Hersbach et al. (2020), Rasp et al. (2024), Carver and Merose (2023)</td></tr><tr><td><a href="explore-sea-ice.html">Sea ice</a></td><td>Sea Ice Index, Version 4 (G02135): Fetterer, Knowles, Meier, Savoie, Windnagel and Stafford, NOAA / National Snow and Ice Data Center</td><td>free to use; NSIDC asks for the citation, doi:10.7265/a98x-0f50</td></tr><tr><td><a href="explore-earthquakes.html">Earthquakes</a></td><td>ANSS Comprehensive Earthquake Catalog (ComCat), U.S. Geological Survey</td><td>U.S. public domain; credit the USGS</td></tr></tbody></table></div>
+</div></section>
+<div class="wrap"><div class="btns back"><a class="btn" href="index.html">← Back to the gallery</a></div></div>
+</main>
+<footer id="about"><div class="wrap">
+<p><strong>Maps and code by Shammunul Islam.</strong> All maps, videos and code on this site are my own work on open data.</p>
+<p>Code: MIT licence. Data: each source keeps its own licence (listed on every page). Maps and videos may be reused with the credit lines they carry.</p>
+<p><a href="index.html" style="display:inline-flex;align-items:center;min-height:44px;margin-right:18px">← Back to the gallery</a><a href="https://github.com/shammun/gis-map-tutorials" style="display:inline-flex;align-items:center;min-height:44px">github.com/shammun/gis-map-tutorials</a></p>
+</div></footer>
+</body>
+</html>

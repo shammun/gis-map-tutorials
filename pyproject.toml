@@ -30,9 +30,10 @@ dependencies = [
 [project.optional-dependencies]
 cloud = ["zarr", "gcsfs", "h5netcdf", "pydap", "icechunk"]   # ERA5 from ARCO-ERA5, ETOPO through OPeNDAP, GFS from dynamical.org
 satellite = ["pystac-client", "rasterio"]               # style 7, public STAC route
+themes = ["rasterio", "zarr", "gcsfs"]                 # "World in motion": GHSL tiles and night lights (rasterio), ERA5 winters from the cloud (zarr, gcsfs)
 gee = ["earthengine-api"]                               # style 7, optional Google Earth Engine route
 notebooks = ["jupyterlab", "nbconvert", "ipykernel", "ipywidgets"]   # ipywidgets: the optional place picker panel
-all = ["gismaps[cloud,satellite,gee,notebooks]"]
+all = ["gismaps[cloud,satellite,themes,gee,notebooks]"]
 
 [project.urls]
 Homepage = "https://shammun.github.io/gis-map-tutorials/"

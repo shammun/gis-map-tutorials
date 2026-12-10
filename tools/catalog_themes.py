@@ -1,0 +1,198 @@
+"""The catalogue of the "World in motion" section: one entry per topic (tutorial, data sources with licences, steps,
+what the picture does not show literally) and the notebooks' first-cell entries. Shared by the notebooks
+(build_notebooks.py through catalog.TUTORIALS), the pages (themes_site.py), the checks and the README."""
+from __future__ import annotations
+
+SECTION = "World in motion"
+SECTION_LEDE = ("Maps of things that change: where people live, how economies grow, how animals travel, how the polar vortex breaks "
+                "down, how the Arctic ice shrinks, where the Earth quakes. Each one is a poster, a GIF and a short video, made by one "
+                "command on open data that needs no key and no account.")
+PIP = 'pip install "gismaps[themes] @ git+https://github.com/shammun/gis-map-tutorials"'
+NE = ("Natural Earth land, coast, borders and places", "https://www.naturalearthdata.com", "public domain")
+GB = ("Boundary lines of districts: geoBoundaries gbOpen (drawn on country maps)", "https://www.geoboundaries.org",
+      "each layer under its own open licence, named on the frame (most are CC BY 4.0); cite Runfola et al. (2020)")
+
+TOPICS = {
+    "population": dict(
+        n=1, stem="themes/01_population", title="Population change", kicker="Where people live",
+        one="Where the people of a country live, every five years from 1975 to 2030: lit terraces of people per km², a counter, and a change map centred on zero.",
+        lede="Choose a country (or tap a point), the epochs and the view: people per km² as lit terraces, as light, or as a change map centred on zero.",
+        chooser=["a country by name, or a tap on the map", "epochs from 1975 to 2030, every 5, 10 or 15 years",
+                 "view: relief (terraces), glow, or change since the first epoch",
+                 "boundary lines: country + districts by default; none, country, admin 1 to 3", "poster, GIF, video"],
+        data=[("GHS-POP R2023A, Global Human Settlement Layer population grid 1975-2030, European Commission Joint Research Centre",
+               "https://human-settlement.emergency.copernicus.eu/ghs_pop2023.php",
+               "CC BY 4.0; cite Schiavina, Freire, Carioli and MacManus (2023), doi:10.2905/2FF68A52-5B5B-4A22-8F40-C41DA8332CFE"), NE, GB],
+        steps=["Read the 10-degree GHSL tiles that cover the country for each epoch (30 arc seconds, people per cell) and add up blocks of cells so the map has at most about 1,100 cells a side",
+               "Divide by the area of each cell: people per km²; mark the cells inside the country's 1:10m outline and add them up for the counter",
+               "Build an equal-area pixel grid of the country (Lambert azimuthal) and sample the density onto it",
+               "Cut the density into eleven bands (1, 10, 50 ... 25,000 people per km²), turn the bands into terraces and light them from the north-west",
+               "Dim the land outside the country; draw the country and district lines on top",
+               "Add the year, the counter, the share above 1,500 people per km², the bars of every epoch and the credits; save the poster",
+               "For the video, blend from epoch to epoch with a rest on each; the GIF is made from the video"],
+        tools="numpy · scipy · rasterio · pyproj · shapely · cartopy · matplotlib · ffmpeg",
+        caution="GHSL spreads census counts over built-up areas seen by satellite: a cell is an estimate, not a head count. 2025 and 2030 are projections.",
+        pip=""),
+    "economy": dict(
+        n=2, stem="themes/02_economy", title="Economic activity and indicators", kicker="How economies change",
+        one="Any World Bank indicator as an animated country map beside a bar-chart race, and a country's lights at night year by year.",
+        lede="Choose an indicator, a region and the years: the map colours each country by its class while the ten highest (or lowest) race beside it. Or watch a country's lights at night.",
+        chooser=["GDP per person, electricity, urban share, life expectancy, Internet use, births per woman, or any World Bank code",
+                 "the world, a continent or a region", "years from 1960 to the newest on record", "the ten highest or the ten lowest",
+                 "night lights of a country or a tapped point, 1992 to 2024", "poster, GIF, video"],
+        data=[("World Bank Open Data: World Development Indicators, read from the Indicators API", "https://data.worldbank.org", "CC BY 4.0"),
+              ("Harmonised DMSP + VIIRS night lights 1992-2024 (Li, Zhou, Zhao and Zhao 2020), figshare",
+               "https://doi.org/10.6084/m9.figshare.9828827", "CC BY 4.0; cite Li et al., Scientific Data 7, 168 (2020)"), NE, GB],
+        steps=["Ask the Indicators API for every country and year of one indicator (one request, no key)",
+               "Match the World Bank's ISO codes to the Natural Earth countries; fill a missing year between two known years along a straight line, never beyond",
+               "Rasterise the countries once as an index picture on a lat/lon grid and sample it through the map projection (Equal Earth for the world, Lambert azimuthal for a region)",
+               "Give every country the colour of its class for the year; grey where there is no value",
+               "Rank the countries with at least one million people; draw the ten highest or lowest as bars whose order glides between years",
+               "Add the year, the middle country (median) with its line and playhead, the colour classes and the credits",
+               "Night lights: download one yearly picture per chosen year, keep the country's window, draw it as light and add up the lit cells"],
+        tools="numpy · pyproj · shapely · cartopy · matplotlib · rasterio (night lights) · ffmpeg",
+        caution="A country is one colour although the number differs inside it. The night-light series joins two kinds of satellite at 2013/2014.",
+        pip=""),
+    "animals": dict(
+        n=3, stem="themes/03_animals", title="Animal movement", kicker="How animals travel",
+        one="Tagged vultures, ospreys and humpback whales: every tracked year on one calendar, the tracks adding up as light, with the distance travelled a day in each month.",
+        lede="Choose a tracking study and the months: the tracks of every tagged animal glow as they add up through one calendar year.",
+        chooser=["turkey vultures, ospreys or humpback whales (CC0 studies of the Movebank Data Repository)", "all tracked years or some of them",
+                 "the whole year or some months", "the whole range or a tapped point", "poster, GIF, video"],
+        data=[("Turkey vultures in North and South America: Bildstein, Barber and Bechard (2014), Movebank Data Repository",
+               "https://doi.org/10.5441/001/1.46ft1k05", "CC0 1.0; cite the data package and Dodge et al. (2014), doi:10.1098/rstb.2013.0195"),
+              ("Osprey in North and South America 1995-2002: Martell and Douglas (2019), Movebank Data Repository",
+               "https://doi.org/10.5441/001/1.sv6335t3", "CC0 1.0; cite the data package and Martell et al. (2001)"),
+              ("Movements of Australia's east coast humpback whales: Andrews-Goff et al. (2023), Movebank Data Repository",
+               "https://doi.org/10.5441/001/1.294", "CC0 1.0; cite the data package and Andrews-Goff et al. (2023), doi:10.3897/BDJ.11.e114729"), NE],
+        steps=["Download the study as published; drop the rows its owners hid or marked as outliers",
+               "Keep one position a day for every animal (the median of the day's fixes)",
+               "Cut the positions into one track per animal and calendar year; join gaps of up to six days with straight lines",
+               "Lay every track on one calendar and project it onto an equal-area map of all the tracks",
+               "For each frame, add the light of every piece of track up to that day (an additive buffer blurred at two scales) and tone-map it",
+               "Draw the animals of the day as dots with ten-day tails; ring the longest traveller and say where it is",
+               "Add the day, the counters, the twelve monthly bars of km a day and the citation of the study"],
+        tools="pandas · numpy · scipy · pyproj · cartopy · matplotlib · ffmpeg",
+        caution="Years are folded onto one calendar, so animals of different years fly together. A few tagged animals are not the whole species.",
+        pip=""),
+    "vortex": dict(
+        n=4, stem="themes/04_polar_vortex", title="Polar vortex", kicker="How the vortex breaks",
+        one="The winter stratosphere seen from above the North Pole, day by day, with the 60° N wind at 10 hPa: a sudden stratospheric warming and a quiet winter for contrast.",
+        lede="Choose a winter, a level and a variable: the vortex turns over the pole while the chart shows the 60° N wind; when it falls below zero, the vortex has broken down.",
+        chooser=["any winter from 1959-60 (three ship with the repository)", "10 hPa or 50 hPa", "height, temperature or west-to-east wind",
+                 "the first and last day", "poster, GIF, video"],
+        data=[("ERA5 reanalysis (Copernicus Climate Change Service / ECMWF), read from the public WeatherBench 2 and ARCO-ERA5 stores on Google Cloud",
+               "https://cloud.google.com/storage/docs/public-datasets/era5",
+               "Copernicus licence (CC BY 4.0): \"Contains modified Copernicus Climate Change Service information\"; cite Hersbach et al. (2020), Rasp et al. (2024), Carver and Merose (2023)"), NE],
+        steps=["Read geopotential, temperature and west-to-east wind at the level for 1 November to 31 March (daily means of the hourly fields)",
+               "Average the wind round the 60° N circle at 10 hPa: the number that defines a sudden stratospheric warming",
+               "Reduce the fields to a small northern grid (1.4° × 2.8°) and store them as 16-bit numbers",
+               "Project onto a Lambert azimuthal map centred on the North Pole, down to 10° N",
+               "Cut the field into colour steps, lift the steps with a little shading, draw a contour on every step and the 60° N ring",
+               "Add the day, the 60° N wind with its zero line and playhead, the mean temperature north of 60° N, and the credits",
+               "Find the day the wind first turns easterly and mark it on the chart"],
+        tools="xarray · zarr · gcsfs · numpy · scipy · pyproj · cmocean · matplotlib · ffmpeg",
+        caution="The reversal date is the first daily mean with easterly wind at 60° N and 10 hPa; final warmings in spring are not told apart from mid-winter ones.",
+        pip=""),
+    "seaice": dict(
+        n=5, stem="themes/05_sea_ice", title="Sea ice", kicker="How the ice shrinks",
+        one="The Arctic (or Antarctic) ice cover of one month, year after year since 1979, with the first year's ice edge kept as a line and the extent as bars.",
+        lede="Choose the hemisphere, the month and the years: the ice of every year in turn, under the ice edge of the first year.",
+        chooser=["Arctic or Antarctic", "any month (September = Arctic minimum, March = maximum)", "years from 1979", "poster, GIF, video"],
+        data=[("Sea Ice Index, Version 4 (G02135): Fetterer, Knowles, Meier, Savoie, Windnagel and Stafford, NOAA / National Snow and Ice Data Center",
+               "https://nsidc.org/data/g02135", "free to use; NSIDC asks for the citation, doi:10.7265/a98x-0f50"), NE],
+        steps=["Download the monthly mean concentration picture of the chosen month for every year (25 km polar grid, 0.7 MB each) and the table of monthly extent",
+               "Read the 16-bit pictures (concentration in tenths of a per cent; codes for pole hole, coast, land)",
+               "Draw them in their own polar stereographic projection, ice from 15 % upwards on a dark sea",
+               "Trace the 15 % edge of the first year and keep it on every frame",
+               "Add the year, the extent, the change since the first year, the bars of every year and the credits",
+               "For the video, blend from year to year; the poster shows the year with the least ice"],
+        tools="numpy · scipy · pyproj · cmocean · cartopy · matplotlib · ffmpeg",
+        caution="A monthly mean, not one day. Extent counts every cell with at least 15 % ice as ice, so it is larger than the ice area. From 2025 the index is made from a newer sensor (AMSR2).",
+        pip=""),
+    "quakes": dict(
+        n=6, stem="themes/06_earthquakes", title="Earthquakes", kicker="Where the Earth quakes",
+        one="Every earthquake above a magnitude added up as light since 1973: the plate boundaries draw themselves, the largest get a ring, and the bars count each year.",
+        lede="Choose the world, a country or a circle round a tapped point, the years and the smallest magnitude: the earthquakes add up as light.",
+        chooser=["the world, a region, a country, or a tap on the map with a radius", "years from 1900 (fewer moderate earthquakes on record early on)",
+                 "the smallest magnitude", "boundary lines", "poster, GIF, video"],
+        data=[("ANSS Comprehensive Earthquake Catalog (ComCat), U.S. Geological Survey", "https://earthquake.usgs.gov/earthquakes/search/",
+               "U.S. public domain; credit the USGS"), NE, GB],
+        steps=["Take the earthquakes from the shipped catalogue (magnitude 5.5 and above since 1960) or ask the USGS event service, in pieces of at most 20,000",
+               "Project the epicentres onto the map (Equal Earth centred on the Pacific for the world, Lambert azimuthal for a region)",
+               "For each frame, add one dot of light for every earthquake so far (an additive buffer blurred at two scales) and tone-map it",
+               "Ring the largest earthquakes for a year when they happen; name the largest so far",
+               "Add the year, the count, the bars of every year and the credits; on the poster name the six largest"],
+        tools="numpy · scipy · pyproj · cartopy · matplotlib · ffmpeg",
+        caution="A dot is far smaller than the fault that broke. The catalogue holds fewer moderate earthquakes in its early decades, when there were fewer instruments.",
+        pip=""),
+}
+
+#: first-cell entries of the notebooks (the form of catalog.TUTORIALS)
+TUTORIALS = {t["stem"]: dict(n=f"World in motion {t['n']}", title=t["title"], one=t["one"],
+                             pip="rasterio zarr gcsfs" if k in ("population", "economy", "vortex") else "")
+             for k, t in TOPICS.items()}
+
+#: the "make your own" notebook of the whole section
+CUSTOM = dict(stem="themes/07_world_custom", n=7, title="Make your own",
+              one="Choose a topic and fill in its options (any World Bank indicator, any country, any winter, any years, your name in the credit line): "
+                  "the notebook writes the code and the command for your choice, runs it and shows the result, with three worked examples.")
+TUTORIALS[CUSTOM["stem"]] = dict(n="World in motion 7", title=CUSTOM["title"], one=CUSTOM["one"], pip="rasterio zarr gcsfs")
+
+#: the form of each tutorial: (parameter of themes.make, name in the Colab form, label on the page, kind, options)
+#: kind: "text", "number", "select"; the page builds the Colab values and the command from these
+FORMS = {
+    "population": [("country", "COUNTRY", "Country (name or ISO code)", "text", "Bangladesh"),
+                   ("point", "POINT", "Or a point: lat, lon (tap the map)", "point", ""),
+                   ("span", "SPAN_DEG", "Map height round the point (degrees)", "select", [2, 3, 4, 6, 8, 10, 15, 20]),
+                   ("view", "VIEW", "View", "select", [("relief", "Relief: lit terraces"), ("glow", "Glow: people as light"), ("change", "Change since the first epoch")]),
+                   ("years", "YEARS", "Epochs (1975 to 2030)", "text", "1975-2030"),
+                   ("every", "EVERY", "Years between epochs", "select", [5, 10, 15]),
+                   ("boundaries", "BOUNDARIES", "Boundary lines", "select", [("default", "Default: country + districts"), ("none", "None"), ("country", "Country border"),
+                                                                             ("admin1", "Border + first-level divisions"), ("admin2", "Border + districts (admin 2)"), ("admin3", "Border + sub-districts (admin 3)")])],
+    "economy": [("indicator", "INDICATOR", "Indicator (short name or World Bank code)", "combo",
+                 [("gdp_per_person", "GDP per person (PPP)"), ("electricity", "People with electricity (%)"), ("urban", "People in towns and cities (%)"),
+                  ("life_expectancy", "Life expectancy (years)"), ("internet", "People using the Internet (%)"), ("fertility", "Births per woman"),
+                  ("night_lights", "Night lights of a country")]),
+                ("region", "REGION", "Region (or a country, for night lights)", "combo",
+                 [("world", "The world"), ("africa", "Africa"), ("europe", "Europe"), ("asia", "Asia"), ("south_asia", "South Asia"), ("southeast_asia", "South-East Asia"),
+                  ("east_asia", "East Asia"), ("middle_east", "Middle East"), ("north_america", "North America"), ("south_america", "South America"),
+                  ("americas", "The Americas"), ("oceania", "Australia and Oceania")]),
+                ("years", "YEARS", "Years", "text", "1990-2023"),
+                ("rank", "RANK", "The race shows", "select", [("top", "The ten highest"), ("bottom", "The ten lowest")]),
+                ("min_people", "MIN_PEOPLE_MILLION", "Leave out countries below (million people)", "select", [0, 1, 5, 10]),
+                ("every", "EVERY", "Night lights: years between pictures", "select", [1, 2, 4, 8]),
+                ("view", "VIEW", "Night lights: view", "select", [("glow", "Glow: the lights of each year"), ("change", "Change: last year minus first")])],
+    "animals": [("study", "STUDY", "Tracking study", "select", [("turkey_vultures", "Turkey vultures, the Americas"), ("ospreys", "Ospreys, the Americas"),
+                                                               ("humpback_whales", "Humpback whales, east Australia")]),
+                ("years", "YEARS", "Years (empty = all)", "text", ""),
+                ("months", "MONTHS", "Months of the calendar", "text", "1-12"),
+                ("point", "POINT", "Centre on a point: lat, lon (tap the map)", "point", ""),
+                ("span", "SPAN_DEG", "Map height round the point (degrees)", "select", [10, 15, 20, 25, 30, 40, 60, 80, 100, 120])],
+    "vortex": [("winter", "WINTER", "Winter", "combo", [("2020-21", "2020-21: breakdown, 5 January 2021"), ("2019-20", "2019-20: a winter that held"),
+                                                       ("2017-18", "2017-18: split, February 2018"), ("2018-19", "2018-19"), ("2012-13", "2012-13"), ("2008-09", "2008-09")]),
+               ("level", "LEVEL_HPA", "Level", "select", [(10, "10 hPa (about 31 km)"), (50, "50 hPa (about 20 km)")]),
+               ("variable", "VARIABLE", "Variable", "select", [("height", "Height of the pressure surface"), ("temperature", "Temperature"), ("wind", "West-to-east wind")]),
+               ("start", "START", "First day (month-day)", "text", "12-01"),
+               ("end", "END", "Last day (month-day)", "text", "02-28")],
+    "seaice": [("hemisphere", "HEMISPHERE", "Hemisphere", "select", [("north", "North: the Arctic"), ("south", "South: the Antarctic")]),
+               ("month", "MONTH", "Month", "select", [(1, "January"), (2, "February"), (3, "March"), (4, "April"), (5, "May"), (6, "June"), (7, "July"),
+                                                     (8, "August"), (9, "September"), (10, "October"), (11, "November"), (12, "December")]),
+               ("years", "YEARS", "Years (from 1979)", "text", "1979-2026"),
+               ("boundaries", "BOUNDARIES", "Boundary lines", "select", [("none", "None: the coast alone"), ("country", "Country borders")])],
+    "quakes": [("region", "REGION", "Region or country", "combo",
+                [("world", "The world"), ("pacific_rim", "The Pacific rim"), ("asia", "Asia"), ("south_asia", "South Asia"), ("southeast_asia", "South-East Asia"),
+                 ("east_asia", "East Asia"), ("middle_east", "Middle East"), ("europe", "Europe"), ("africa", "Africa"), ("north_america", "North America"),
+                 ("south_america", "South America"), ("oceania", "Australia and Oceania"), ("Japan", "Japan"), ("Indonesia", "Indonesia"), ("Chile", "Chile"),
+                 ("Turkey", "Turkey"), ("Nepal", "Nepal"), ("Bangladesh", "Bangladesh")]),
+               ("point", "POINT", "Or a point: lat, lon (tap the map)", "point", ""),
+               ("radius_km", "RADIUS_KM", "Radius round the point (km)", "select", [200, 400, 600, 800, 1000, 1500, 2000, 3000]),
+               ("years", "YEARS", "Years", "text", "1973-2026"),
+               ("min_magnitude", "MIN_MAGNITUDE", "Smallest magnitude", "select", [4.5, 5.0, 5.5, 6.0, 6.5, 7.0, 7.5]),
+               ("boundaries", "BOUNDARIES", "Boundary lines", "select", [("default", "Default: borders; districts on a country map"), ("none", "None"), ("country", "Country borders"),
+                                                                         ("admin1", "Borders + first-level divisions"), ("admin2", "Borders + districts")])],
+}
+for _form in FORMS.values():
+    _form.append(("author", "AUTHOR", "Credit line: Map created by …", "text", "Shammunul Islam"))
+#: where the map of an explorer page starts: (lat, lon), zoom
+MAP_START = {"population": ((23.7, 90.4), 5), "animals": ((10.0, -80.0), 3), "quakes": ((20.0, 110.0), 3)}

@@ -1,0 +1,880 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bangladesh: more or fewer people per km² than in 1975 · GIS map tutorials</title>
+<meta name="description" content="A change map centred on zero: orange where people were added, blue where there are fewer.">
+<meta name="author" content="Shammunul Islam">
+<link rel="icon" href="data:,">
+<meta property="og:title" content="Bangladesh: more or fewer people per km² than in 1975 · GIS map tutorials">
+<meta property="og:description" content="A change map centred on zero: orange where people were added, blue where there are fewer.">
+<meta property="og:image" content="https://shammun.github.io/gis-map-tutorials/media/themes/population_bangladesh_change_800.jpg">
+<style>
+:root{--bg:#0b1020;--bg2:#0e1528;--panel:#111a30;--line:#24304f;--ink:#f1ede4;--soft:#d9d4c7;--muted:#9aa3b8;
+--amber:#f2b33d;--orange:#e8833a;--teal:#2aa198;--serif:Georgia,"DejaVu Serif","Times New Roman",serif;
+--sans:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,"DejaVu Sans",sans-serif;
+--mono:Consolas,"SFMono-Regular",Menlo,"DejaVu Sans Mono",monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;
+-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+img,video{max-width:100%;height:auto}
+a{color:var(--amber);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+nav{position:sticky;top:0;z-index:1000;background:rgba(11,16,32,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:6px;min-height:48px}
+nav .brand{font-family:var(--serif);font-weight:bold;font-size:17px;color:var(--ink);white-space:nowrap;padding:12px 8px 12px 0}
+nav .links{display:flex;gap:2px;margin-left:auto;min-width:0;font-size:15px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+nav .links::-webkit-scrollbar{display:none}
+nav .links a{color:var(--muted);padding:13px 10px;display:inline-block}
+nav .links a:hover{color:var(--ink);text-decoration:none}
+header.hero{padding:44px 0 36px;border-bottom:1px solid var(--line);
+background:radial-gradient(1100px 420px at 78% -10%,rgba(242,179,61,.13),transparent 60%),
+radial-gradient(900px 380px at 8% 0%,rgba(42,161,152,.10),transparent 60%)}
+.eyebrow{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+h1{font-family:var(--serif);font-size:clamp(34px,6.2vw,72px);line-height:1.06;margin:0 0 18px;font-weight:bold;letter-spacing:-.01em}
+h1 em{color:var(--orange);font-style:italic}
+.lede{font-family:var(--serif);font-style:italic;font-size:clamp(18px,2.1vw,24px);color:var(--soft);max-width:860px;margin:0 0 16px}
+.intro{max-width:820px;color:var(--soft);margin:0 0 12px}
+.stats{display:flex;flex-wrap:wrap;gap:12px 26px;margin:24px 0 0;padding:0;list-style:none;color:var(--muted);font-size:15px}
+.stats b{display:block;font-family:var(--serif);font-size:28px;color:var(--amber);font-weight:bold;line-height:1.1}
+section{padding:44px 0 10px}
+section h2{font-family:var(--serif);font-size:clamp(26px,3.6vw,42px);margin:0 0 10px;line-height:1.15}
+section .sub{color:var(--soft);max-width:840px;margin:0 0 12px}
+.strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;margin:20px 0 4px}
+.strip a{display:block;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel);aspect-ratio:16/10;min-height:44px}
+.strip img{width:100%;height:100%;object-fit:cover;display:block}
+.card{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;padding:30px 0;border-top:1px solid var(--line)}
+.card>div{min-width:0}
+.media figure{margin:0 0 14px}
+.media img.poster,.media video{width:100%;display:block;border-radius:10px;border:1px solid var(--line);background:#05070d}
+.media figcaption{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.media .under{display:flex;flex-wrap:wrap;gap:0 4px;font-size:14.5px}
+.media .under a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px 0 0}
+.card.portrait .media{max-width:520px}
+.kicker{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin:2px 0 8px}
+.card h3{font-family:var(--serif);font-size:clamp(24px,2.7vw,34px);line-height:1.15;margin:0 0 12px}
+.card p.what{color:var(--soft);margin:0 0 16px}
+.card h4{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:18px 0 8px;font-weight:600}
+ul.data{margin:0;padding:0;list-style:none;font-size:15px;color:var(--soft)}
+ul.data li{padding:0 0 8px}
+ul.data .lic{display:block;color:var(--muted);font-size:14px}
+ol.steps{margin:0;padding:0 0 0 22px;color:var(--soft);font-size:15.5px}
+ol.steps li{padding:0 0 7px}
+ol.steps li::marker{color:var(--teal);font-weight:700}
+p.tools{font-size:15px;color:var(--soft);margin:0}
+p.note{font-size:15px;color:var(--ink);background:#1b2440;border-left:4px solid var(--orange);padding:10px 12px;border-radius:4px;margin:14px 0 0}
+ul.credits{margin:0;padding:0;list-style:none;font-size:14px;color:var(--muted)}
+ul.credits li.author{color:var(--ink);font-weight:600;font-size:15px}
+pre{background:#070b17;border:1px solid var(--line);border-radius:8px;padding:12px 14px;overflow-x:auto;font-size:13.5px;
+line-height:1.5;color:#dfe6f5;font-family:var(--mono);margin:8px 0 0;max-width:100%;-webkit-overflow-scrolling:touch}
+code{font-family:var(--mono);font-size:.92em;color:#e9dfc6;overflow-wrap:anywhere}
+pre code{overflow-wrap:normal}
+details{border:1px solid var(--line);border-radius:8px;margin:14px 0 0;background:var(--panel)}
+details summary{cursor:pointer;min-height:44px;display:flex;flex-wrap:wrap;align-items:center;padding:8px 14px;font-size:15px;color:var(--ink);list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"▸";color:var(--amber);margin-right:10px}
+details[open] summary::before{content:"▾"}
+details pre{margin:0;border:0;border-top:1px solid var(--line);border-radius:0 0 8px 8px;max-height:70vh;overflow:auto}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border-radius:999px;
+border:1px solid var(--line);color:var(--ink);font-size:15px;background:var(--panel);font-family:var(--sans);cursor:pointer}
+.btn:hover{border-color:var(--amber);text-decoration:none;background:#16213d}
+.btn.primary{background:var(--amber);border-color:var(--amber);color:#1a1405;font-weight:700;font-size:16px;width:100%;min-height:52px}
+.btn.primary:hover{background:#ffc655}
+.tut{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:20px 0 0}
+.tut article{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:16px 16px 6px}
+.tut .n{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+.tut h3{font-family:var(--serif);font-size:20px;margin:4px 0 6px;line-height:1.25}
+.tut p{font-size:15px;color:var(--soft);margin:0 0 4px}
+.tut .l{display:flex;flex-wrap:wrap;gap:0 6px;font-size:15px}
+.tut .l a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px 0 0}
+.two{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.two>div{min-width:0}
+.two h3{font-family:var(--serif);font-size:21px;margin:0 0 8px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin-top:8px;min-width:560px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase}
+td{color:var(--soft)}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+#citymap{width:100%;height:60vh;min-height:320px;border-radius:10px;border:1px solid var(--line);background:#0e1528;margin:12px 0;z-index:1}
+.form{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:14px 0 0}
+.form label{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block;margin:0 0 4px}
+.form select,.form input[type=text]{width:100%;min-height:46px;border-radius:8px;border:1px solid var(--line);background:#070b17;
+color:var(--ink);font-size:16px;padding:0 12px;font-family:var(--sans)}
+.row{display:flex;gap:8px}
+.row input{flex:1;min-width:0}
+.checks{display:flex;flex-wrap:wrap;gap:6px 18px}
+.checks label{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:16px;text-transform:none;letter-spacing:0;color:var(--ink);margin:0}
+.checks input{width:22px;height:22px;accent-color:var(--amber)}
+#chosen{font-size:17px;color:var(--ink);margin:10px 0 0;font-weight:600}
+footer{margin-top:44px;border-top:1px solid var(--line);background:var(--bg2);padding:32px 0 48px;color:var(--muted);font-size:15px}
+footer p{max-width:900px;margin:0 0 10px}
+footer strong{color:var(--ink)}
+@media (min-width:720px){
+ .wrap{padding:0 28px}
+ body{font-size:17px}
+ header.hero{padding:76px 0 52px}
+ section{padding:64px 0 20px}
+ .card{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:36px;padding:42px 0;align-items:start}
+ .card.portrait{grid-template-columns:minmax(0,.8fr) minmax(0,1fr)}
+ .card.portrait .media{max-width:none}
+ .media{position:sticky;top:64px}
+ .btn.primary{width:auto}
+ .tut{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+ .two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .strip{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+ .form{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .form .wide{grid-column:1 / -1}
+ table{min-width:0}
+}
+
+.crumbs{font-size:14.5px;color:var(--muted);padding:14px 0 0;display:flex;flex-wrap:wrap;gap:0 8px;align-items:center}
+.crumbs a{display:inline-flex;align-items:center;min-height:44px;color:var(--amber)}
+.tiles{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin:22px 0 6px}
+.tile{display:block;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg2);color:var(--ink);min-width:0}
+.tile:hover{border-color:var(--amber);text-decoration:none}
+.tile .im{aspect-ratio:16/10;background:#05070d;overflow:hidden}
+.tile img{width:100%;height:100%;object-fit:cover;display:block}
+.tile.tall .im{aspect-ratio:16/13}
+.tile .tx{padding:12px 14px 14px}
+.tile .k{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin:0 0 4px}
+.tile h3{font-family:var(--serif);font-size:20px;line-height:1.2;margin:0 0 4px}
+.tile p{margin:0;color:var(--soft);font-size:15px;line-height:1.45}
+.feature{border:1px solid #3d3520;border-radius:14px;background:linear-gradient(180deg,rgba(242,179,61,.10),rgba(242,179,61,.02));padding:20px 18px 18px;margin-top:8px}
+.feature h2{margin-top:0}
+.feature .nums{display:flex;flex-wrap:wrap;gap:10px 26px;margin:14px 0 4px;padding:0;list-style:none;color:var(--muted);font-size:15px}
+.feature .nums b{display:block;font-family:var(--serif);font-size:26px;color:var(--amber);line-height:1.1}
+.back{margin:26px 0 0}
+.vars{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;margin:18px 0 10px}
+.var{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;border-top:1px solid var(--line);padding-top:18px}
+.var>div{min-width:0}
+.var h3{font-family:var(--serif);font-size:22px;margin:0 0 8px}
+.var p.what{margin:0 0 10px;color:var(--soft)}
+@media (min-width:481px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:860px){.var{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:26px}}
+@media (min-width:980px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}.tiles.four{grid-template-columns:repeat(4,minmax(0,1fr))}.feature{padding:28px 28px 24px}}
+
+.pick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+.pick>div{min-width:0}
+label.t{display:block;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.pick select,.pick input[type=text],.pick input[type=number]{width:100%;min-height:46px;background:var(--panel);color:var(--ink);
+border:1px solid var(--line);border-radius:8px;padding:0 12px;font-size:16px;font-family:var(--sans)}
+#xmap{height:340px;border:1px solid var(--line);border-radius:10px;margin-top:14px;background:var(--panel);z-index:1}
+#xlist{max-height:320px;overflow-y:auto;border:1px solid var(--line);border-radius:10px;margin-top:12px;background:var(--bg2)}
+#xlist button{display:flex;gap:8px;justify-content:space-between;align-items:center;width:100%;min-height:46px;padding:6px 12px;
+background:none;border:0;border-bottom:1px solid var(--line);color:var(--ink);font-size:15.5px;text-align:left;cursor:pointer;font-family:var(--sans)}
+#xlist button.on{background:rgba(242,179,61,.16)}
+#xlist button span.m{color:var(--muted);font-size:13.5px;text-align:right}
+#xcount,#xchosen,#xmsg{color:var(--soft);margin:10px 0 0;min-height:1.2em}
+.ticks{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.ticks label{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 12px;border:1px solid var(--line);
+border-radius:8px;background:var(--panel);font-size:15.5px;cursor:pointer}
+.ticks input{width:20px;height:20px;accent-color:var(--amber)}
+h4.s{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:22px 0 0}
+ul.choose{margin:10px 0 0;padding:0 0 0 20px;color:var(--soft)}
+ul.choose li{padding:0 0 4px}
+.open{font-size:18px!important;padding:14px 26px!important;min-height:56px!important}
+nav .links a.here{color:var(--ink)}
+@media (max-width:860px){.pick{grid-template-columns:repeat(2,minmax(0,1fr))}#xmap{height:300px}}
+@media (max-width:420px){.pick{grid-template-columns:minmax(0,1fr)}}
+
+.facts{display:flex;flex-wrap:wrap;gap:10px 26px;margin:6px 0 14px;padding:0;list-style:none;color:var(--muted);font-size:15px}
+.facts b{display:block;font-family:var(--serif);font-size:24px;color:var(--amber);line-height:1.15}
+.gifbox img{width:100%;max-width:520px;border-radius:10px;border:1px solid var(--line);display:block}
+.looks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.look{display:block;position:relative;border:2px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel);cursor:pointer;min-height:44px}
+.look img{width:100%;height:auto;display:block}
+.look span{display:block;padding:8px 10px 10px 38px;font-size:15px;min-height:44px}
+.look input{position:absolute;left:10px;bottom:11px;width:20px;height:20px;accent-color:var(--amber)}
+.look:has(input:checked){border-color:var(--amber)}
+@media (min-width:720px){.looks{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:1100px){.looks{grid-template-columns:repeat(5,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="brand" href="index.html">GIS map tutorials</a>
+<div class="links"><a href="index.html">Home</a><a href="explore-themes.html">World in motion</a><a href="explore-population.html" class=here>Population</a><a href="explore-economy.html">Economy</a><a href="explore-animals.html">Animals</a><a href="explore-polar-vortex.html">Polar vortex</a><a href="explore-sea-ice.html">Sea ice</a><a href="explore-earthquakes.html">Earthquakes</a><a href="https://github.com/shammun/gis-map-tutorials" target="_blank" rel="noopener">GitHub</a></div></div></nav>
+<div class="wrap"><div class="crumbs"><a href="index.html">Gallery</a><span>›</span><a href="explore-themes.html">World in motion</a><span>›</span><a href="explore-population.html">Population change</a><span>›</span><span>Bangladesh: more or fewer people per km² than in 1975</span></div></div>
+<main>
+<section style="padding-top:8px"><div class="wrap">
+<article class="card" id="population-bangladesh_change">
+<div class="media">
+<figure><figcaption>The poster (tap for full size)</figcaption><a id="v_plink" href="media/themes/population_bangladesh_change.jpg"><img id="v_poster" class="poster" width="800" height="450" src="media/themes/population_bangladesh_change_800.jpg" alt="Bangladesh: more or fewer people per km² than in 1975: the poster"></a></figure>
+<figure><figcaption id="v_vcap">The video</figcaption><video id="v_video" controls muted loop playsinline preload="none" poster="media/themes/population_bangladesh_change_800.jpg" width="800" height="450"><source src="media/themes/population_bangladesh_change.mp4" type="video/mp4"></video></figure>
+<figure id="v_giffig" style="display:none"><figcaption>The GIF</figcaption><img id="v_gif" class="poster" width="640" height="360" alt="Bangladesh: more or fewer people per km² than in 1975: the GIF"></figure>
+<div class="under"><a id="v_l_jpg" href="media/themes/population_bangladesh_change.jpg">Poster, full size (JPG)</a><a id="v_l_mp4" href="media/themes/population_bangladesh_change.mp4">Video (MP4)</a><a id="v_l_gif" href="media/themes/population_bangladesh_change.gif">GIF</a><a id="v_l_json" href="media/themes/population_bangladesh_change.json">Recorded parameters (JSON)</a></div>
+<h4 style="margin-top:14px">Looks: pick one by its picture</h4><p class="what" style="font-size:14.5px;color:var(--muted)">The same map in its own look and in 5 themes. Tap one: the poster changes (and the film and GIF, where that look has one), and so do the command and the Python call below (the only difference is <code>--theme</code>; the command makes the poster, the GIF and the film of that look on your machine).</p><div class="looks" style="grid-template-columns:repeat(2,minmax(0,1fr))"><label class="look"><input type="radio" name="v_look" value="0" checked><img loading="lazy" width="320" height="180" src="media/themes/population_bangladesh_change_800.jpg" alt="This map in the look own look"><span>own look</span></label><label class="look"><input type="radio" name="v_look" value="1"><img loading="lazy" width="320" height="180" src="media/themes/variants/population_bangladesh_change__chalkboard_480.jpg" alt="This map in the look chalkboard"><span>chalkboard</span></label><label class="look"><input type="radio" name="v_look" value="2"><img loading="lazy" width="320" height="180" src="media/themes/variants/population_bangladesh_change__night_satellite_480.jpg" alt="This map in the look night_satellite"><span>night satellite</span></label><label class="look"><input type="radio" name="v_look" value="3"><img loading="lazy" width="320" height="180" src="media/themes/variants/population_bangladesh_change__ocean_deep_480.jpg" alt="This map in the look ocean_deep"><span>ocean deep</span></label><label class="look"><input type="radio" name="v_look" value="4"><img loading="lazy" width="320" height="180" src="media/themes/variants/population_bangladesh_change__blueprint_480.jpg" alt="This map in the look blueprint"><span>blueprint</span></label><label class="look"><input type="radio" name="v_look" value="5"><img loading="lazy" width="320" height="180" src="media/themes/variants/population_bangladesh_change__risograph_dark_480.jpg" alt="This map in the look risograph_dark"><span>risograph dark</span></label></div><script type="application/json" id="v_data">[{"theme": "", "poster": "media/themes/population_bangladesh_change.jpg", "small": "media/themes/population_bangladesh_change_800.jpg", "video": "media/themes/population_bangladesh_change.mp4", "gif": "media/themes/population_bangladesh_change.gif", "json": "media/themes/population_bangladesh_change.json", "command": "python -m gismaps.themes population make --preset bangladesh_change --outputs poster,gif,video --full", "python": "from gismaps import themes\n\nmade = themes.make('population', preset='bangladesh_change', outputs=('poster', 'gif', 'video'), fast=False)\nprint(made[\"poster\"], made[\"video\"], made[\"gif\"])", "cap": "The video"}, {"theme": "chalkboard", "poster": "media/themes/variants/population_bangladesh_change__chalkboard.jpg", "small": "media/themes/variants/population_bangladesh_change__chalkboard.jpg", "video": "", "gif": "", "json": "media/themes/variants/population_bangladesh_change__chalkboard.json", "command": "python -m gismaps.themes population make --preset bangladesh_change --theme chalkboard --outputs poster,gif,video --full", "python": "from gismaps import themes\nmade = themes.make(\"population\", preset=\"bangladesh_change\", theme=\"chalkboard\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)", "cap": "The video (quick size, 1280 \u00d7 720; the command below makes it 1920 \u00d7 1080)"}, {"theme": "night_satellite", "poster": "media/themes/variants/population_bangladesh_change__night_satellite.jpg", "small": "media/themes/variants/population_bangladesh_change__night_satellite.jpg", "video": "", "gif": "", "json": "media/themes/variants/population_bangladesh_change__night_satellite.json", "command": "python -m gismaps.themes population make --preset bangladesh_change --theme night_satellite --outputs poster,gif,video --full", "python": "from gismaps import themes\nmade = themes.make(\"population\", preset=\"bangladesh_change\", theme=\"night_satellite\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)", "cap": "The video (quick size, 1280 \u00d7 720; the command below makes it 1920 \u00d7 1080)"}, {"theme": "ocean_deep", "poster": "media/themes/variants/population_bangladesh_change__ocean_deep.jpg", "small": "media/themes/variants/population_bangladesh_change__ocean_deep.jpg", "video": "", "gif": "", "json": "media/themes/variants/population_bangladesh_change__ocean_deep.json", "command": "python -m gismaps.themes population make --preset bangladesh_change --theme ocean_deep --outputs poster,gif,video --full", "python": "from gismaps import themes\nmade = themes.make(\"population\", preset=\"bangladesh_change\", theme=\"ocean_deep\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)", "cap": "The video (quick size, 1280 \u00d7 720; the command below makes it 1920 \u00d7 1080)"}, {"theme": "blueprint", "poster": "media/themes/variants/population_bangladesh_change__blueprint.jpg", "small": "media/themes/variants/population_bangladesh_change__blueprint.jpg", "video": "", "gif": "", "json": "media/themes/variants/population_bangladesh_change__blueprint.json", "command": "python -m gismaps.themes population make --preset bangladesh_change --theme blueprint --outputs poster,gif,video --full", "python": "from gismaps import themes\nmade = themes.make(\"population\", preset=\"bangladesh_change\", theme=\"blueprint\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)", "cap": "The video (quick size, 1280 \u00d7 720; the command below makes it 1920 \u00d7 1080)"}, {"theme": "risograph_dark", "poster": "media/themes/variants/population_bangladesh_change__risograph_dark.jpg", "small": "media/themes/variants/population_bangladesh_change__risograph_dark.jpg", "video": "", "gif": "", "json": "media/themes/variants/population_bangladesh_change__risograph_dark.json", "command": "python -m gismaps.themes population make --preset bangladesh_change --theme risograph_dark --outputs poster,gif,video --full", "python": "from gismaps import themes\nmade = themes.make(\"population\", preset=\"bangladesh_change\", theme=\"risograph_dark\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)", "cap": "The video (quick size, 1280 \u00d7 720; the command below makes it 1920 \u00d7 1080)"}]</script><script>(function(){
+  var V = JSON.parse(document.getElementById("v_data").textContent), $ = function(i){ return document.getElementById(i); };
+  function show(i){ var d = V[i], v = $("v_video");
+    $("v_poster").src = d.small; $("v_plink").href = d.poster; $("v_l_jpg").href = d.poster; $("v_l_mp4").href = d.video; $("v_l_json").href = d.json;
+    if($("v_l_gif")){ $("v_l_gif").href = d.gif || "#"; $("v_l_gif").style.display = d.gif ? "" : "none"; }
+    v.pause(); v.parentNode.style.display = d.video ? "" : "none"; $("v_l_mp4").style.display = d.video ? "" : "none";
+    if(d.video){ v.poster = d.small; v.querySelector("source").src = d.video; v.load(); } $("v_vcap").textContent = d.cap;
+    $("v_giffig").style.display = (d.theme && d.gif) ? "" : "none"; if(d.theme && d.gif){ $("v_gif").src = d.gif; }
+    $("v_cmd").textContent = d.command; $("v_py").textContent = d.python;
+    $("v_own_only").style.display = $("v_own_only2").style.display = d.theme ? "none" : ""; $("v_theme_only").style.display = d.theme ? "" : "none"; }
+  [].forEach.call(document.querySelectorAll('input[name="v_look"]'), function(x){ x.addEventListener("change", function(){ show(+x.value); }); });
+})();</script>
+</div>
+<div class="text">
+<p class="kicker">World in motion · Population change</p>
+<h3>Bangladesh: more or fewer people per km² than in 1975</h3>
+<ul class="facts"><li><b>75 M</b>people, 1975</li><li><b>167 M</b>people, 2020</li><li><b>67 %</b>above 1,500 per km²</li></ul>
+<p class="what">The colour is the change of people per km² since 1975: dark where nothing changed, orange where people were added, blue where there are fewer. The scale is symmetric round zero and logarithmic, so a village that doubled and a city that added ten thousand people per km² are both visible.</p><p class="what">The cells inside the outline of Bangladesh add up to 75 million people in 1975 and 167 million in 2020; the projection for 2030 is 184 million. The share living in cells above 1,500 people per km² goes from 60 % to 67 %.</p>
+<p class="note">GHSL spreads census counts over built-up areas seen by satellite: a cell is an estimate, not a head count. 2025 and 2030 are projections.</p>
+<div class="btns"><a class="btn primary" href="https://colab.research.google.com/github/shammun/gis-map-tutorials/blob/main/tutorials/themes/01_population_colab.ipynb" target="_blank" rel="noopener">Reproduce this: Open in Colab</a>
+<a class="btn" href="https://colab.research.google.com/github/shammun/gis-map-tutorials/blob/main/tutorials/themes/07_world_custom_colab.ipynb" target="_blank" rel="noopener">Make your own: Open in Colab</a>
+<a class="btn" href="explore-population.html#make">Set up your own here</a> <a class="btn" href="tutorials/01_population.html">Read the notebook</a></div>
+<h4>Make this one again</h4>
+<p class="what" style="font-size:15px">1 · Install (Python 3.10 or newer; no key, no account):</p>
+<pre>pip install &quot;gismaps[themes] @ git+https://github.com/shammun/gis-map-tutorials&quot;</pre>
+<p class="what" style="font-size:15px;margin-top:10px">2 · One command makes the poster, the GIF and the video of this page:</p>
+<pre id="v_cmd">python -m gismaps.themes population make --preset bangladesh_change --outputs poster,gif,video --full</pre>
+<div id="v_own_only"><p class="what" style="font-size:15px;margin-top:10px">The same as the tutorial script of the repository (from a clone):</p>
+<pre>python tutorials/themes/01_population.py --preset bangladesh_change --outputs poster,gif,video --full</pre></div>
+<p class="what" style="font-size:15px;margin-top:10px">In Python:</p>
+<pre id="v_py">from gismaps import themes
+
+made = themes.make(&#x27;population&#x27;, preset=&#x27;bangladesh_change&#x27;, outputs=(&#x27;poster&#x27;, &#x27;gif&#x27;, &#x27;video&#x27;), fast=False)
+print(made[&quot;poster&quot;], made[&quot;video&quot;], made[&quot;gif&quot;])</pre>
+<div id="v_own_only2"><p class="what" style="font-size:15px;margin-top:10px">Or in the Colab notebook: set the form of the Settings cell to these values, then Runtime ▸ Run all.</p>
+<pre>PRESET = &quot;bangladesh_change&quot;
+MAKE_POSTER = True
+MAKE_GIF = True
+MAKE_VIDEO = True
+FULL_SIZE = True</pre></div>
+<p class="what" id="v_theme_only" style="font-size:15px;margin-top:10px;display:none">In Colab: open the make-your-own notebook (button above), choose this topic and put the name of the look in <code>THEME</code>. The Map Studio has no scene for this map, so a theme keeps the map's own layout, data and numbers and changes its colours: the ground, land, coast, type, accent and the palette of the glow. The glow of light needs a dark ground, so this map takes the dark themes (ocean_deep, chalkboard, blueprint, night_satellite, classic_dark, and risograph_dark: the risograph look on a deep indigo ground). The record of each look is linked under the pictures.</p>
+<p class="what" style="font-size:14.5px;color:var(--muted)">The recorded parameters and the numbers printed on this picture: <a href="media/themes/population_bangladesh_change.json">population_bangladesh_change.json</a>. Without <code>--full</code> the same command makes a quick small version (1280 × 720).</p>
+<p class="what" style="font-size:14.5px;color:var(--muted)">Every picture and frame carries the line “Map created by Shammunul Islam”. When you change the map, put your own name: <code>--author "Your Name"</code> (or <code>AUTHOR</code> in the Colab form); <code>--no-author</code> leaves the line out. The data credits stay.</p>
+<h4>Data and credits</h4><ul class="data"><li><a href="https://human-settlement.emergency.copernicus.eu/ghs_pop2023.php" target="_blank" rel="noopener">GHS-POP R2023A, Global Human Settlement Layer population grid 1975-2030, European Commission Joint Research Centre</a><span class="lic">CC BY 4.0; cite Schiavina, Freire, Carioli and MacManus (2023), doi:10.2905/2FF68A52-5B5B-4A22-8F40-C41DA8332CFE</span></li><li><a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth land, coast, borders and places</a><span class="lic">public domain</span></li><li><a href="https://www.geoboundaries.org" target="_blank" rel="noopener">Boundary lines of districts: geoBoundaries gbOpen (drawn on country maps)</a><span class="lic">each layer under its own open licence, named on the frame (most are CC BY 4.0); cite Runfola et al. (2020)</span></li></ul>
+<h4>Steps</h4><ol class="steps"><li>Read the 10-degree GHSL tiles that cover the country for each epoch (30 arc seconds, people per cell) and add up blocks of cells so the map has at most about 1,100 cells a side</li><li>Divide by the area of each cell: people per km²; mark the cells inside the country&#x27;s 1:10m outline and add them up for the counter</li><li>Build an equal-area pixel grid of the country (Lambert azimuthal) and sample the density onto it</li><li>Cut the density into eleven bands (1, 10, 50 ... 25,000 people per km²), turn the bands into terraces and light them from the north-west</li><li>Dim the land outside the country; draw the country and district lines on top</li><li>Add the year, the counter, the share above 1,500 people per km², the bars of every epoch and the credits; save the poster</li><li>For the video, blend from epoch to epoch with a rest on each; the GIF is made from the video</li></ol>
+<h4>Tools</h4><p class="tools">numpy · scipy · rasterio · pyproj · shapely · cartopy · matplotlib · ffmpeg</p>
+<details><summary>The full Python code: the tutorial script (tutorials/themes/01_population.py)</summary><pre><code># %% [markdown]
+# # World in motion 1 · Population change: where the people of a country live, 1975 to 2030
+#
+# **The idea.** A population grid says how many people live in every square kilometre. Drawn once it is a map of
+# cities. Drawn for twelve epochs it is a film: the dense places rise like terraces, new ones appear, and a counter
+# adds up the people inside the country&#x27;s outline. This recipe draws it for **the country you choose** (or a box
+# round a point you tap), in three views: lit terraces, light, or a change map centred on zero.
+#
+# **What you get.** A poster (PNG), a GIF and a video (MP4): any of them, ticked in the form.
+#
+# **Data (open, no key, no account).** GHS-POP R2023A, the population grid of the Global Human Settlement Layer
+# (European Commission, Joint Research Centre; CC BY 4.0): people per 30-arc-second cell, every five years from 1975
+# to 2030. Bangladesh and Nigeria ship with the repository as small reduced files; any other country is read from the
+# JRC&#x27;s 10-degree tiles (5 to 10 MB per tile and epoch, so a first run takes some minutes; `EVERY = 10` halves it).
+# Boundary lines: Natural Earth and geoBoundaries.
+#
+# **Read this before you trust the numbers.** GHSL spreads the people of each census unit over the built-up area
+# that satellites see. A cell is an estimate, not a head count, and the counter is the sum of the cells inside the
+# Natural Earth outline of the country, so it differs a little from the official figure. **2025 and 2030 are
+# projections.** Between two epochs the film blends the maps.
+#
+# Steps: Settings → 1 a place on the map (optional) → 2 the choices → 3 make the map → 4 the numbers → check → download.
+
+# %% [markdown]
+# ## Settings
+# Fill in the form (on Google Colab it is a form with lists and tick boxes; anywhere else, edit the values). The
+# checks at the bottom of the cell **stop** the notebook with a plain message if a setting cannot work.
+#
+# * `PRESET`: a ready-made map. Set it to `none` to use your own choices below it.
+# * `COUNTRY`: a name or an ISO code (&quot;Bangladesh&quot;, &quot;NGA&quot;). With `POINT` (or a tap on the map of step 1) the map is a
+#   box round that point, `SPAN_DEG` degrees tall, and is not cut to a country.
+# * `VIEW`: `relief` (people per km² as lit terraces), `glow` (as light), `change` (more or fewer people per km² than
+#   in the first epoch; diverging colours centred on zero).
+# * `YEARS` and `EVERY`: the first and last epoch, and the years between epochs (5, 10 or 15).
+# * `BOUNDARIES`: `default` draws the country border and its districts (admin level 2); or `none`, `country`,
+#   `admin1`, `admin2`, `admin3`. A level that does not exist falls back to the next coarser one.
+# * `AUTHOR`: the name in the credit line &quot;Map created by ...&quot; on every picture and frame. Put your own name when you
+#   change the map; leave it empty for no line.
+# * `MAKE_POSTER`, `MAKE_GIF`, `MAKE_VIDEO`: the outputs. FAST (the default) draws 1280 × 720 px and a short clip at
+#   12 frames a second: one to three minutes on free Colab. `FULL_SIZE` draws the poster at 3840 × 2160 px and the
+#   video at 1920 × 1080 px, 30 frames a second.
+#
+# The same from a terminal, for any ready-made map:
+# `python tutorials/themes/01_population.py --preset bangladesh --outputs poster,gif,video --full`
+
+# %%
+import os
+import sys
+
+PRESET = &quot;bangladesh&quot;  #@param [&quot;bangladesh&quot;, &quot;nigeria&quot;, &quot;bangladesh_change&quot;, &quot;none&quot;]
+COUNTRY = &quot;Bangladesh&quot;  #@param [&quot;Bangladesh&quot;, &quot;Nigeria&quot;, &quot;India&quot;, &quot;Pakistan&quot;, &quot;Nepal&quot;, &quot;Sri Lanka&quot;, &quot;Indonesia&quot;, &quot;Vietnam&quot;, &quot;Philippines&quot;, &quot;Egypt&quot;, &quot;Ethiopia&quot;, &quot;Kenya&quot;, &quot;Ghana&quot;, &quot;Tanzania&quot;, &quot;Brazil&quot;, &quot;Mexico&quot;, &quot;Colombia&quot;, &quot;Turkey&quot;, &quot;France&quot;, &quot;Germany&quot;, &quot;United Kingdom&quot;, &quot;Japan&quot;] {allow-input: true}
+POINT = &quot;&quot;  #@param {type:&quot;string&quot;}
+SPAN_DEG = 6  #@param {type:&quot;slider&quot;, min:2, max:20, step:1}
+VIEW = &quot;relief&quot;  #@param [&quot;relief&quot;, &quot;glow&quot;, &quot;change&quot;]
+YEARS = &quot;1975-2030&quot;  #@param {type:&quot;string&quot;}
+EVERY = 5  #@param [5, 10, 15] {type:&quot;raw&quot;}
+BOUNDARIES = &quot;default&quot;  #@param [&quot;default&quot;, &quot;none&quot;, &quot;country&quot;, &quot;admin1&quot;, &quot;admin2&quot;, &quot;admin3&quot;]
+AUTHOR = &quot;Shammunul Islam&quot;  #@param {type:&quot;string&quot;}
+MAKE_POSTER = True  #@param {type:&quot;boolean&quot;}
+MAKE_GIF = True  #@param {type:&quot;boolean&quot;}
+MAKE_VIDEO = True  #@param {type:&quot;boolean&quot;}
+FULL_SIZE = False  #@param {type:&quot;boolean&quot;}
+OUT_DIR = os.environ.get(&quot;GIS_OUT&quot;, &quot;&quot;)          # output folder; &quot;&quot; = /content/out on Google Colab, ./out anywhere else
+
+from gismaps import nb, themes                   # nb: show(), video(), STOP checks, PASS / FAIL; themes: the maps
+from gismaps.themes import pick                  # the map to tap, and the form set from outside
+
+pick.settings_from_env(globals())                # (--preset NAME --outputs poster,gif,video --full, or GIS_THEME_SETTINGS)
+TOPIC = &quot;population&quot;
+OUTPUTS = tuple(k for k, on in ((&quot;poster&quot;, MAKE_POSTER), (&quot;gif&quot;, MAKE_GIF), (&quot;video&quot;, MAKE_VIDEO)) if on)
+nb.stop_unless(len(OUTPUTS) &gt; 0, &quot;tick at least one of MAKE_POSTER, MAKE_GIF, MAKE_VIDEO&quot;)
+nb.stop_unless(PRESET == &quot;none&quot; or PRESET in themes.presets(TOPIC),
+               f&quot;PRESET = {PRESET!r}: choose none or one of {&#x27;, &#x27;.join(themes.presets(TOPIC))}&quot;)
+OUT = nb.out_dir(OUT_DIR)
+print(&quot;ready-made map:&quot;, PRESET, &quot;| outputs:&quot;, &quot;, &quot;.join(OUTPUTS), &quot;|&quot;, &quot;FULL&quot; if FULL_SIZE else &quot;FAST&quot;, &quot;| folder:&quot;, OUT)
+
+# %% [markdown]
+# ## 1 · A place on the map (optional)
+# Tap the map: the map becomes a box round that point (set `PRESET` to `none` to use it). On Google Colab the tap is sent to Python and the place is named under the map; then
+# run the cells below again (Runtime ▸ Run after). Anywhere else, copy the &quot;lat, lon&quot; shown under the map into `POINT`.
+# The map is a Leaflet map on OpenStreetMap tiles; the code loads it, you write no JavaScript.
+
+# %%
+pick.pick_on_map(start=(23.7, 90.4), zoom=5, prompt=&quot;Tap the map to choose a point.&quot;)
+
+# %% [markdown]
+# ## 2 · The choices
+# A ready-made map is a named set of choices; with `PRESET = &quot;none&quot;` the choices are the values of the form.
+# `themes.clean` fills in every choice you did not make and refuses a value that cannot work, before anything is
+# downloaded. `python -m gismaps.themes population list` prints the same list in a terminal.
+
+# %%
+if PRESET != &quot;none&quot;:
+    CHOICES = dict(themes.presets(TOPIC)[PRESET][&quot;params&quot;])
+    print(&quot;ready-made map:&quot;, themes.presets(TOPIC)[PRESET][&quot;title&quot;])
+else:
+    CHOICES = dict(country=COUNTRY, point=pick.point(POINT), span=SPAN_DEG, view=VIEW, years=YEARS, every=EVERY, boundaries=BOUNDARIES)
+try:
+    CHOICES = themes.clean(TOPIC, CHOICES)
+except (ValueError, TypeError) as err:
+    nb.stop_unless(False, str(err))
+CHOICES[&quot;author&quot;] = AUTHOR
+for name, value in CHOICES.items():
+    print(f&quot;  {name:&lt;14} = {value!r}&quot;)
+
+from gismaps.themes import population
+
+print()
+print(population.listing())
+
+# %% [markdown]
+# ## 3 · Make the map
+# One call does the work: `themes.make`. It
+
+# 1. finds the country (Natural Earth) and its map box, and loads the population grids: the shipped file for Bangladesh
+#    and Nigeria, else the JRC tiles (cached in `gismaps_work/themes`, so a second run is quick);
+# 2. divides the people of every cell by the cell&#x27;s area: people per km²;
+# 3. marks the cells inside the country&#x27;s outline and adds them up for the counter;
+# 4. samples the density onto an equal-area pixel grid, cuts it into eleven bands and lights them as terraces;
+# 5. draws the boundary lines, the year, the counter, the bars and the credits.
+#
+# Next to the pictures it writes a small JSON file with the choices, the command and the numbers printed on the
+# frame, so the same map can be made again later.
+
+# %%
+try:
+    if PRESET != &quot;none&quot;:
+        made = themes.make(TOPIC, preset=PRESET, author=AUTHOR, outputs=OUTPUTS, fast=not FULL_SIZE, out_dir=OUT)
+    else:
+        made = themes.make(TOPIC, outputs=OUTPUTS, fast=not FULL_SIZE, out_dir=OUT, **CHOICES)
+except (ValueError, OSError, ImportError) as err:
+    nb.stop_unless(False, str(err))
+if made[&quot;poster&quot;]:
+    nb.show(made[&quot;poster&quot;])
+
+# %%
+if made[&quot;video&quot;]:
+    nb.video(made[&quot;video&quot;])
+if made[&quot;gif&quot;]:
+    pick.show_gif(made[&quot;gif&quot;])
+
+# %% [markdown]
+# ## 4 · What the picture is made of
+# `made[&quot;facts&quot;]` holds the numbers the frames print. Three are worth reading:
+#
+# * **The people inside the outline**, epoch by epoch. Compare one with the census or the UN figure for that year:
+#   they should agree within a few per cent.
+# * **The share in cells above 1,500 people per km²**: a plain measure of how concentrated the people are. It depends
+#   on the cell size, which the frame names.
+# * **The projections**: the epochs after 2020 are GHSL&#x27;s projection, drawn as pale bars.
+
+# %%
+import json
+
+facts = made[&quot;facts&quot;]
+print(f&quot;{facts[&#x27;place&#x27;]}: cells of about {facts[&#x27;cell_km&#x27;]} km&quot;)
+for year, people in facts[&quot;people_million&quot;].items():
+    share = facts[&quot;share_above_1500_per_km2&quot;][year]
+    print(f&quot;  {year}: {people:8.1f} million people, {share * 100:4.0f} % above 1,500 per km2&quot; + (&quot;   (projection)&quot; if int(year) in facts[&quot;projections&quot;] else &quot;&quot;))
+print(&quot;densest cell in 2020 (or the last epoch):&quot;, f&quot;{facts[&#x27;densest_cell_per_km2&#x27;]:,}&quot;, &quot;people per km2&quot;)
+
+# %% [markdown]
+# **The first and the last frame side by side.** `made[&quot;scene&quot;]` is the object that drew the frames:
+# `scene.draw(position, file, scale)` draws any moment again (position 0 is the first step, `scene.steps - 1` the
+# last). Every frame says what is not literal in it, shows the clock twice (the big date and the playhead of the
+# chart) and carries the credits of its data.
+
+# %%
+scene = made[&quot;scene&quot;]
+first = scene.draw(0, OUT / &quot;frame_first.png&quot;, 0.5)
+last = scene.draw(scene.steps - 1, OUT / &quot;frame_last.png&quot;, 0.5)
+nb.strip([first, last])
+print(&quot;made again with:&quot;, json.loads(made[&quot;json&quot;].read_text(encoding=&quot;utf-8&quot;))[&quot;command&quot;])
+
+# %% [markdown]
+# ## Check the outputs
+# The cell checks that every output asked for exists and is what it should be, and prints PASS or FAIL per check.
+
+# %%
+size = (3840, 2160) if FULL_SIZE else (1280, 720)
+checks = [(&quot;the record of the choices exists&quot;, made[&quot;json&quot;].exists()),
+          (&quot;the record names the author of the credit line&quot;, json.loads(made[&quot;json&quot;].read_text(encoding=&quot;utf-8&quot;))[&quot;author&quot;] == (AUTHOR.strip() or None))]
+if &quot;poster&quot; in OUTPUTS:
+    checks.append((f&quot;the poster is {size[0]} x {size[1]} px&quot;, made[&quot;poster&quot;] is not None and nb.image_size(made[&quot;poster&quot;]) == size))
+if &quot;video&quot; in OUTPUTS:
+    checks.append((&quot;the video exists and is not empty&quot;, made[&quot;video&quot;] is not None and made[&quot;video&quot;].stat().st_size &gt; 20_000))
+if &quot;gif&quot; in OUTPUTS:
+    checks.append((&quot;the GIF exists and is not empty&quot;, made[&quot;gif&quot;] is not None and made[&quot;gif&quot;].stat().st_size &gt; 20_000))
+people = list(facts[&quot;people_million&quot;].values())
+checks += [(&quot;at least two epochs were drawn&quot;, len(people) &gt;= 2),
+           (&quot;every epoch has people inside the outline&quot;, min(people) &gt; 0),
+           (&quot;the frame names its projections&quot;, all(int(y) &gt; 2020 for y in facts[&quot;projections&quot;]))]
+nb.verify(checks)
+
+# %% [markdown]
+# ## Download (Google Colab)
+# On Colab this zips the pictures and videos of the output folder and offers them as one download; anywhere else it
+# only says where they are.
+
+# %%
+nb.download(OUT)
+
+# %% [markdown]
+# ## Change it
+# * **Another country**: set `PRESET = &quot;none&quot;` and `COUNTRY`. The first run downloads the tiles (some minutes: the
+#   JRC server is slow), later runs use the cache. `EVERY = 10` reads six epochs instead of twelve.
+# * **A city region**: tap the map of step 1 (or type `POINT = &quot;23.8, 90.4&quot;`) and set `SPAN_DEG = 3`.
+# * **The change map**: `VIEW = &quot;change&quot;`. Orange cells gained people since the first epoch, blue cells lost them;
+#   the colour scale is symmetric and centred on zero.
+# * **In Python**: `themes.make(&quot;population&quot;, country=&quot;Kenya&quot;, view=&quot;glow&quot;, outputs=(&quot;poster&quot;, &quot;gif&quot;))`.
+# * **Credits to keep**: GHS-POP R2023A, European Commission JRC (CC BY 4.0; Schiavina et al. 2023), Natural Earth,
+#   and geoBoundaries when districts are drawn (the frame names the layer and its licence).
+</code></pre></details>
+<details><summary>The full Python code: the module that draws it (gismaps/themes/population.py)</summary><pre><code>&quot;&quot;&quot;Population change: where the people of a country live, epoch by epoch, 1975 to 2030.
+
+Data: GHS-POP R2023A, the Global Human Settlement Layer population grid of the European Commission&#x27;s Joint Research
+Centre (CC BY 4.0; Schiavina, Freire, Carioli and MacManus, 2023). People per 30-arc-second cell (about 1 km), every
+five years from 1975 to 2030; 2025 and 2030 are projections. No key and no account: the 10-degree tiles are read from
+the JRC open-data server, and the two ready-made countries ship with this repository as small reduced files.
+
+Three views of the same grid:
+  relief   people per km2 as lit terraces (height and colour are the same number) and a counter of the people
+  glow     the same number as light: dense places add up to bright cores
+  change   more or fewer people per km2 than in the first epoch, on a diverging colour scale centred on zero
+&quot;&quot;&quot;
+from __future__ import annotations
+
+import io
+import zipfile
+
+import numpy as np
+
+from .native_look import col as _nl_col
+
+from . import core as K
+from ..styles import common as C
+
+TITLE = &quot;Population change&quot;
+EPOCHS = tuple(range(1975, 2031, 5))
+PROJECTED = (2025, 2030)                               # GHSL R2023A: projections, not estimates
+TILE = (&quot;https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_POP_GLOBE_R2023A/GHS_POP_E{y}_GLOBE_R2023A_4326_30ss/V1-0/tiles/&quot;
+        &quot;GHS_POP_E{y}_GLOBE_R2023A_4326_30ss_V1_0_R{r}_C{c}.zip&quot;)
+LEFT0, TOP0, CELL, NT = -180.00791696110349, 89.09958341912108, 10.0 / 1200.0, 1200      # the tile grid (WGS84)
+SHIPPED = {&quot;BGD&quot;: &quot;population_BGD.npz&quot;, &quot;NGA&quot;: &quot;population_NGA.npz&quot;}
+BANDS = np.array([1, 10, 50, 100, 250, 500, 1000, 2500, 5000, 10000, 25000], float)     # people per km2: the terrace edges
+CREDIT = &quot;Population: GHS-POP R2023A, European Commission, Joint Research Centre (CC BY 4.0)&quot;
+URBAN = 1500.0                                         # people per km2: the density of a city in the Degree of Urbanisation
+
+PARAMS = {
+    &quot;country&quot;: dict(default=&quot;Bangladesh&quot;, help=&quot;the country (name or ISO code)&quot;),
+    &quot;point&quot;: dict(default=&quot;&quot;, help=&#x27;or a point &quot;lat, lon&quot;: a map box round it (not cut to a country)&#x27;),
+    &quot;span&quot;: dict(default=6.0, help=&quot;height of the map box round a point, in degrees&quot;),
+    &quot;view&quot;: dict(default=&quot;relief&quot;, help=&quot;how the grid is drawn&quot;, choices=[&quot;relief&quot;, &quot;glow&quot;, &quot;change&quot;]),
+    &quot;years&quot;: dict(default=&quot;1975-2030&quot;, help=&quot;first and last epoch (1975 to 2030)&quot;),
+    &quot;every&quot;: dict(default=5, help=&quot;years between epochs: 5, 10 or 15 (fewer epochs = fewer downloads)&quot;),
+    &quot;boundaries&quot;: dict(default=&quot;default&quot;, help=&quot;boundary lines: default (country + districts), none, country, admin1, admin2, admin3&quot;),
+}
+PRESETS = {
+    &quot;bangladesh&quot;: dict(title=&quot;Where the people of Bangladesh live, 1975 to 2030&quot;,
+                       blurb=&quot;People per km² as lit terraces, every five years: the plain fills in and Dhaka rises.&quot;,
+                       params=dict(country=&quot;Bangladesh&quot;, view=&quot;relief&quot;)),
+    &quot;nigeria&quot;: dict(title=&quot;Where the people of Nigeria live, 1975 to 2030&quot;,
+                    blurb=&quot;Lagos, Kano and the south-east grow into ridges while the count passes 200 million.&quot;,
+                    params=dict(country=&quot;Nigeria&quot;, view=&quot;relief&quot;)),
+    &quot;bangladesh_change&quot;: dict(title=&quot;Bangladesh: more or fewer people per km² than in 1975&quot;,
+                              blurb=&quot;A change map centred on zero: orange where people were added, blue where there are fewer.&quot;,
+                              params=dict(country=&quot;Bangladesh&quot;, view=&quot;change&quot;)),
+}
+
+
+def listing() -&gt; str:
+    return (&quot;Epochs: &quot; + &quot;, &quot;.join(str(e) for e in EPOCHS) + &quot; (2025 and 2030 are projections).\n&quot;
+            &quot;Shipped (no download): &quot; + &quot;, &quot;.join(SHIPPED) + &quot;. Any other country or point reads 10-degree tiles from the JRC\n&quot;
+            &quot;(5 to 10 MB per tile and epoch; needs the package rasterio).&quot;)
+
+
+# ------------------------------------------------------------------------------------------------------------- the data
+def _tile(year: int, r: int, c: int, log=print) -&gt; np.ndarray | None:
+    &quot;&quot;&quot;One 10-degree tile (1200 x 1200 cells, people per cell); ``None`` where the JRC has no tile (open sea).&quot;&quot;&quot;
+    try:
+        p = K.fetch(TILE.format(y=year, r=r, c=c), f&quot;ghsl/E{year}_R{r}_C{c}.zip&quot;, 12, f&quot;GHS-POP {year} tile R{r} C{c}&quot;, log)
+    except OSError as err:
+        if &quot;404&quot; in str(err):
+            return None
+        raise
+    try:
+        import rasterio
+        from rasterio.io import MemoryFile
+    except ImportError as err:
+        raise ImportError(&quot;reading GHSL tiles needs rasterio: pip install rasterio&quot;) from err
+    with zipfile.ZipFile(p) as z:
+        name = next(n for n in z.namelist() if n.lower().endswith(&quot;.tif&quot;))
+        with MemoryFile(z.read(name)) as mem, mem.open() as ds:
+            a = ds.read(1).astype(np.float32)
+            if ds.nodata is not None:
+                a[a == ds.nodata] = 0
+    a[~np.isfinite(a) | (a &lt; 0)] = 0
+    return a
+
+
+def _window(box, year: int, factor: int, log=print) -&gt; np.ndarray:
+    &quot;&quot;&quot;People per cell of the box (west, east, south, north) for one epoch, cells summed in blocks of ``factor``.&quot;&quot;&quot;
+    west, east, south, north = box
+    c0, c1 = int(np.floor((west - LEFT0) / CELL)), int(np.ceil((east - LEFT0) / CELL))
+    r0, r1 = int(np.floor((TOP0 - north) / CELL)), int(np.ceil((TOP0 - south) / CELL))
+    ny, nx = (r1 - r0) // factor * factor, (c1 - c0) // factor * factor
+    out = np.zeros((ny, nx), np.float32)
+    for tr in range(r0 // NT, (r0 + ny - 1) // NT + 1):
+        for tc in range(c0 // NT, (c0 + nx - 1) // NT + 1):
+            if not (0 &lt;= tr &lt; 18 and 0 &lt;= tc &lt; 36):
+                continue
+            a = _tile(year, tr + 1, tc + 1, log)
+            if a is None:
+                continue
+            ys, xs = max(r0, tr * NT), max(c0, tc * NT)
+            ye, xe = min(r0 + ny, (tr + 1) * NT), min(c0 + nx, (tc + 1) * NT)
+            out[ys - r0:ye - r0, xs - c0:xe - c0] = a[ys - tr * NT:ye - tr * NT, xs - tc * NT:xe - tc * NT]
+    return out.reshape(ny // factor, factor, nx // factor, factor).sum(axis=(1, 3))
+
+
+def _geometry(iso: str):
+    &quot;&quot;&quot;The country&#x27;s outline at 1:10m (Natural Earth), so that the coast keeps its people.&quot;&quot;&quot;
+    from .. import boundaries as B
+
+    for r in B._shapes(&quot;10m&quot;, &quot;cultural&quot;, &quot;admin_0_countries&quot;).records():
+        if r.attributes[&quot;ADM0_A3&quot;] == iso:
+            return r.geometry
+    return next(c[&quot;geom&quot;] for c in K.countries() if c[&quot;iso&quot;] == iso)
+
+
+def build_grid(place: dict, epochs=EPOCHS, max_cells: int = 1100, log=print) -&gt; dict:
+    &quot;&quot;&quot;The population grids of a place for every epoch, from the JRC tiles.
+
+    Returns dict(pop (epochs, ny, nx) people per cell, lat (ny,) north first, lon (nx,), epochs, factor, inside (ny, nx)
+    True inside the country outline (all True for a point map), box).&quot;&quot;&quot;
+    import shapely
+
+    west, east, south, north = place[&quot;box&quot;]
+    factor = int(np.ceil(max((east - west), (north - south)) / CELL / max_cells))
+    from concurrent.futures import ThreadPoolExecutor
+
+    c0, c1 = int(np.floor((west - LEFT0) / CELL)) // NT, int(np.ceil((east - LEFT0) / CELL) - 1) // NT
+    r0, r1 = int(np.floor((TOP0 - north) / CELL)) // NT, int(np.ceil((TOP0 - south) / CELL) - 1) // NT
+    jobs = [(y, r + 1, c + 1) for y in epochs for r in range(r0, r1 + 1) for c in range(c0, c1 + 1) if 0 &lt;= r &lt; 18 and 0 &lt;= c &lt; 36]
+    K.disk_check(len(jobs) * 10e6, f&quot;{len(jobs)} GHSL tiles&quot;)
+
+    def get(job):                                                   # (several tiles at a time: the JRC server is slow)
+        try:
+            K.fetch(TILE.format(y=job[0], r=job[1], c=job[2]), f&quot;ghsl/E{job[0]}_R{job[1]}_C{job[2]}.zip&quot;, 12, f&quot;GHS-POP {job[0]} tile R{job[1]} C{job[2]}&quot;, log)
+        except OSError:
+            pass
+    with ThreadPoolExecutor(8) as ex:
+        list(ex.map(get, jobs))
+    stack = np.stack([_window(place[&quot;box&quot;], y, factor, log) for y in epochs])
+    c0, r0 = int(np.floor((west - LEFT0) / CELL)), int(np.floor((TOP0 - north) / CELL))
+    step = CELL * factor
+    lon = LEFT0 + c0 * CELL + (np.arange(stack.shape[2]) + 0.5) * step
+    lat = TOP0 - r0 * CELL - (np.arange(stack.shape[1]) + 0.5) * step
+    if place[&quot;kind&quot;] == &quot;country&quot;:
+        geom = _geometry(place[&quot;iso&quot;]).buffer(step * 0.75)          # (a coastal cell belongs to the country)
+        shapely.prepare(geom)
+        LON, LAT = np.meshgrid(lon, lat)
+        inside = shapely.contains_xy(geom, LON, LAT)
+    else:
+        inside = np.ones(stack.shape[1:], bool)
+    return dict(pop=stack, lat=lat, lon=lon, epochs=np.array(epochs), factor=np.array(factor), inside=inside, box=np.array(place[&quot;box&quot;]))
+
+
+def save_grid(d: dict, path) -&gt; None:
+    &quot;&quot;&quot;Write a grid as a small file: sqrt-coded 16-bit counts (error below 0.1 % of a cell&#x27;s people).&quot;&quot;&quot;
+    code = np.clip(np.round(np.sqrt(d[&quot;pop&quot;]) * 40.0), 0, 65535).astype(np.uint16)
+    np.savez_compressed(path, code=code, lat=d[&quot;lat&quot;].astype(np.float32), lon=d[&quot;lon&quot;].astype(np.float32), epochs=d[&quot;epochs&quot;],
+                        factor=d[&quot;factor&quot;], inside=d[&quot;inside&quot;], box=d[&quot;box&quot;],
+                        source=&quot;GHS-POP R2023A, European Commission JRC, CC BY 4.0; people per cell = (code / 40) ** 2&quot;)
+
+
+def load_grid(path) -&gt; dict:
+    with np.load(path, allow_pickle=False) as z:
+        return dict(pop=(z[&quot;code&quot;].astype(np.float32) / 40.0) ** 2, lat=z[&quot;lat&quot;].astype(float), lon=z[&quot;lon&quot;].astype(float),
+                    epochs=z[&quot;epochs&quot;], factor=z[&quot;factor&quot;], inside=z[&quot;inside&quot;], box=z[&quot;box&quot;])
+
+
+def grid(place: dict, epochs=EPOCHS, log=print) -&gt; dict:
+    &quot;&quot;&quot;The grids of a place: the shipped file (all twelve epochs), else the cache, else built from the tiles of the
+    epochs asked for (fewer epochs = fewer downloads).&quot;&quot;&quot;
+    if place[&quot;kind&quot;] == &quot;country&quot; and place[&quot;iso&quot;] in SHIPPED:
+        p = K.shipped(SHIPPED[place[&quot;iso&quot;]], log)
+        if p is not None:
+            return load_grid(p)
+    epochs = tuple(int(e) for e in epochs)
+    folder = K.work() / &quot;population&quot;
+    full = folder / f&quot;{place[&#x27;key&#x27;]}.npz&quot;
+    if full.exists():
+        return load_grid(full)
+    f = full if epochs == EPOCHS else folder / f&quot;{place[&#x27;key&#x27;]}_{&#x27;_&#x27;.join(str(e)[2:] for e in epochs)}.npz&quot;
+    if not f.exists():
+        f.parent.mkdir(parents=True, exist_ok=True)
+        log(f&quot;reading the GHSL tiles of {place[&#x27;name&#x27;]} ({len(epochs)} epochs; cached afterwards)&quot;)
+        save_grid(build_grid(place, epochs, log=log), f)
+    return load_grid(f)
+
+
+def cell_km2(lat: np.ndarray, step_deg: float) -&gt; np.ndarray:
+    &quot;&quot;&quot;Area of a lat/lon cell in km2 (per row).&quot;&quot;&quot;
+    return (111.195 * step_deg) ** 2 * np.cos(np.radians(lat))
+
+
+# ------------------------------------------------------------------------------------------------------------ the scene
+class Population(K.Scene):
+    topic = &quot;population&quot;
+
+    def __init__(self, country=&quot;Bangladesh&quot;, point=&quot;&quot;, span=6.0, view=&quot;relief&quot;, years=&quot;1975-2030&quot;, every=5, boundaries=&quot;default&quot;, log=print):
+        self.place = K.resolve_place(country, point, span, None)
+        if self.place[&quot;kind&quot;] not in (&quot;country&quot;, &quot;point&quot;):
+            raise ValueError(&quot;population: give a country or a point&quot;)
+        self.view, self.boundaries, self.log = view, boundaries, log
+        y0, y1 = K.parse_years(years, EPOCHS[0], EPOCHS[-1])
+        every = int(every)
+        if every not in (5, 10, 15, 20, 25):
+            raise ValueError(&quot;every must be 5, 10, 15, 20 or 25 years&quot;)
+        first = min((e for e in EPOCHS if e &gt;= y0), default=y0)
+        want = tuple(e for e in EPOCHS if y0 &lt;= e &lt;= y1 and (e - first) % every == 0)
+        g = grid(self.place, want, log)
+        keep = [i for i, e in enumerate(g[&quot;epochs&quot;]) if int(e) in want]
+        if len(keep) &lt; 2:
+            raise ValueError(f&quot;years = {years!r} with every = {every} leaves fewer than two epochs; the epochs are {EPOCHS[0]} to {EPOCHS[-1]} every 5 years&quot;)
+        self.epochs = [int(g[&quot;epochs&quot;][i]) for i in keep]
+        self.pop = g[&quot;pop&quot;][keep]
+        self.lat, self.lon, self.inside = g[&quot;lat&quot;], g[&quot;lon&quot;], g[&quot;inside&quot;]
+        self.step = abs(float(self.lat[1] - self.lat[0]))
+        self.area = cell_km2(self.lat, self.step)[:, None]
+        self.dens = self.pop / self.area                               # people per km2
+        self.totals = np.array([float(p[self.inside].sum()) for p in self.pop])
+        self.urban = np.array([float(p[self.inside &amp; (d &gt;= URBAN)].sum()) for p, d in zip(self.pop, self.dens)]) / np.maximum(self.totals, 1)
+        self.steps = len(self.epochs)
+        self.poster_pos = float(self.epochs.index(2020)) if 2020 in self.epochs and view != &quot;change&quot; else float(self.steps - 1)
+        self.cell_km = 111.195 * self.step
+        name = self.place[&quot;name&quot;]
+        where = f&quot;the people of {name}&quot; if self.place[&quot;kind&quot;] == &quot;country&quot; else f&quot;people near {name}&quot;
+        if view == &quot;change&quot;:
+            self.title = f&quot;{name}: more or fewer people per km² than in {self.epochs[0]}&quot;
+            self.subtitle = (f&quot;Change of people per square kilometre since {self.epochs[0]}, in cells of about {self.cell_km:.0f} km. &quot;
+                             &quot;Zero is dark; orange = more people, blue = fewer.&quot;)
+        else:
+            self.title = f&quot;Where {where} live, {self.epochs[0]} to {self.epochs[-1]}&quot;
+            self.subtitle = (f&quot;People per square kilometre in cells of about {self.cell_km:.0f} km, every {self.epochs[1] - self.epochs[0]} years&quot;
+                             + (&quot;: height and colour show the same number.&quot; if view == &quot;relief&quot; else &quot;: more people, more light.&quot;))
+        self.stem = f&quot;population_{self.place[&#x27;key&#x27;]}_{view}&quot;
+        self._static = {}
+        i20 = self.epochs.index(2020) if 2020 in self.epochs else self.steps - 1
+        self.facts = dict(place=name, epochs=self.epochs, people_million={str(e): round(t / 1e6, 2) for e, t in zip(self.epochs, self.totals)},
+                          share_above_1500_per_km2={str(e): round(float(u), 3) for e, u in zip(self.epochs, self.urban)},
+                          cell_km=round(self.cell_km, 2), densest_cell_per_km2=round(float(self.dens[i20][self.inside].max())),
+                          projections=[e for e in self.epochs if e in PROJECTED])
+        self.credits = [CREDIT, &quot;Coast, borders and places: Natural Earth (public domain)&quot;]
+
+    # -- what does not change from frame to frame
+    def static(self, scale: float) -&gt; dict:
+        key = round(scale, 3)
+        if key in self._static:
+            return self._static[key]
+        w, h = int(round(K.MAP[2] * scale)), int(round(K.MAP[3] * scale))
+        g = K.fit_grid(self.place[&quot;box&quot;], w, h)
+        ground = g.ground()
+        inside = g.sample(self.inside.astype(np.float32), self.lat, self.lon, order=1)
+        inside = np.nan_to_num(inside, nan=0.0)
+        lines, credits = K.boundary_layer(g, self.place, self.boundaries, k=scale, log=self.log)
+        for c in credits:
+            line = f&quot;Boundaries: {c}&quot;
+            if c != &quot;Natural Earth&quot; and line not in self.credits:
+                self.credits.append(line)
+        geom = _geometry(self.place[&quot;iso&quot;]) if self.place[&quot;kind&quot;] == &quot;country&quot; else None
+        pts = [(n, x / scale, y / scale) for n, x, y in K.places(g, 6, 150 * scale, 80 * scale, geom)]
+        st = dict(grid=g, ground=ground, inside=inside, lines=lines, places=pts, fields={})
+        self._static[key] = st
+        return st
+
+    def _field(self, st: dict, i: int) -&gt; np.ndarray:
+        &quot;&quot;&quot;People per km2 of epoch i on the map&#x27;s pixel grid.&quot;&quot;&quot;
+        if i not in st[&quot;fields&quot;]:
+            if len(st[&quot;fields&quot;]) &gt; 3:
+                st[&quot;fields&quot;].pop(next(iter(st[&quot;fields&quot;])))
+            f = st[&quot;grid&quot;].sample(self.dens[i], self.lat, self.lon, order=1)
+            st[&quot;fields&quot;][i] = np.nan_to_num(f, nan=0.0).astype(np.float32)
+        return st[&quot;fields&quot;][i]
+
+    def field(self, st: dict, pos: float) -&gt; np.ndarray:
+        i = int(np.clip(np.floor(pos), 0, self.steps - 1))
+        t = float(pos - i)
+        if t &lt; 1e-6 or i + 1 &gt;= self.steps:
+            return self._field(st, i)
+        return self._field(st, i) * (1 - t) + self._field(st, i + 1) * t
+
+    def picture(self, st: dict, pos: float, scale: float) -&gt; np.ndarray:
+        &quot;&quot;&quot;The map as RGB: ground, the population layer, the dimmed outside, the boundary lines.&quot;&quot;&quot;
+        d = self.field(st, pos)
+        img = st[&quot;ground&quot;].copy()
+        if self.view == &quot;relief&quot;:
+            cmap = _relief_cmap()
+            lev = np.interp(np.log10(np.maximum(d, 0.1)), np.log10(BANDS), np.arange(len(BANDS)), left=-1.0)
+            lev = C.ndi.gaussian_filter(lev, 1.1 * scale)                  # (clean terraces: a cell alone does not make a step)
+            band = np.clip(np.floor(lev), -1, len(BANDS) - 1)
+            height = C.ndi.gaussian_filter(band, 1.0 * scale) + 0.25 * lev
+            shade = C.hillshade(height, 315, 42, zfactor=2.4 / scale)
+            rgb = cmap(np.clip((band + 0.5) / len(BANDS), 0, 1))[..., :3].astype(np.float32)
+            rgb = np.clip(rgb * (0.50 + 0.72 * shade[..., None]), 0, 1)
+            edge = np.abs(C.ndi.laplace(C.ndi.gaussian_filter(band, 0.6))) &gt; 0.18
+            rgb = rgb * (1 - 0.22 * edge[..., None])
+            alpha = K.smoothstep((lev + 1.0) / 1.0)                    # fades in between 1 and 10 people per km2
+            img = C.over(img, rgb, alpha * 0.97)
+        elif self.view == &quot;glow&quot;:
+            v = C.ndi.gaussian_filter(d, 0.7 * scale)
+            core = 1 - np.exp(-v / 2500.0)
+            halo = 1 - np.exp(-C.ndi.gaussian_filter(d, 5 * scale) / 900.0)
+            lum = np.clip(0.80 * core + 0.45 * halo + 0.10 * (1 - np.exp(-v / 150.0)), 0, 1)
+            rgb = _glow_cmap()(lum)[..., :3].astype(np.float32)
+            img = np.clip(img * (1 - 0.85 * lum[..., None]) + rgb * lum[..., None] * 1.05, 0, 1)
+        else:
+            base = self._field(st, 0)
+            diff = d - base
+            v = np.sign(diff) * np.log10(1 + np.abs(diff) / 10.0) / np.log10(1 + CHANGE_MAX / 10.0)      # symmetric log, -1..1
+            rgb = K.dark_diverging()(np.clip(0.5 + 0.5 * v, 0, 1))[..., :3].astype(np.float32)
+            img = C.over(img, rgb, np.clip(np.abs(v) * 3.0, 0, 1) * 0.96)
+        i, t = int(np.clip(np.floor(pos), 0, self.steps - 1)), float(pos - np.floor(pos))
+        if self.view in (&quot;relief&quot;, &quot;glow&quot;) and t &gt; 1e-6 and i + 1 &lt; self.steps:      # the newly urban cells flash
+            new = ((self._field(st, i + 1) &gt;= URBAN) &amp; (self._field(st, i) &lt; URBAN)).astype(np.float32)
+            new = np.clip(C.ndi.gaussian_filter(new, 0.8 * scale) * 1.6, 0, 1)
+            img = C.over(img, C.rgb(C.AMBER), new * 0.9 * float(np.sin(np.pi * t)))
+        dim = (1 - st[&quot;inside&quot;])[..., None]
+        img = img * (1 - 0.8 * dim) + C.rgb(C.PANEL) * 0.8 * dim
+        return K.put(img, st[&quot;lines&quot;])
+
+    def draw(self, pos: float, path, scale: float = 1.0):
+        st = self.static(scale)
+        fig, ax = C.canvas(K.W, K.H, scale=scale)
+        K.header(ax, self.title, self.subtitle)
+        C.show(ax, self.picture(st, pos, scale), K.MAP[0], K.MAP[1], K.MAP[2], K.MAP[3])
+        K.map_frame(ax)
+        K.label_places(ax, st[&quot;places&quot;])
+        i = int(np.clip(np.floor(pos), 0, self.steps - 1))
+        year = float(np.interp(pos, np.arange(self.steps), self.epochs))
+        total = float(np.interp(pos, np.arange(self.steps), self.totals))
+        proj = year &gt; 2020.01
+        y = K.clock(ax, f&quot;{year:.0f}&quot;, &quot;projection (GHSL), not a count&quot; if proj else &quot;estimate from censuses and built-up area (GHSL)&quot;)
+        who = f&quot;people inside the outline of {self.place[&#x27;name&#x27;]}&quot; if self.place[&quot;kind&quot;] == &quot;country&quot; else &quot;people on this map&quot;
+        if self.view == &quot;change&quot;:
+            delta = total - self.totals[0]
+            y = K.counter(ax, f&quot;{&#x27;+&#x27; if delta &gt;= 0 else &#x27;−&#x27;}{K.nice_number(abs(delta))}&quot;, f&quot;{who}, compared with {self.epochs[0]}&quot;, y + 6)
+        else:
+            y = K.counter(ax, K.nice_number(total), who, y + 6)
+        share = float(np.interp(pos, np.arange(self.steps), self.urban))
+        y = K.counter(ax, f&quot;{share * 100:.0f} %&quot;, f&quot;of them in cells with more than {URBAN:,.0f} people per km²&quot;, y)
+        colours = [(_nl_col(&quot;#8f7a4a&quot;) if e in PROJECTED else None) for e in self.epochs]
+        K.bar_chart(ax, y + 64, 150, [str(e)[2:] if j % 2 else str(e) for j, e in enumerate(self.epochs)], self.totals / 1e6, pos,
+                    &quot;People (millions) by epoch; pale bars are projections&quot;, fmt=&quot;{:.0f} million&quot;, highlight=colours,
+                    tick_every=1 if self.steps &lt;= 6 else 2)
+        yb = y + 64 + 150 + 70
+        if self.view == &quot;relief&quot;:
+            cmap = _relief_cmap()
+            nb = len(BANDS)
+            K.colourbar(ax, yb, _banded(cmap, nb), 0, nb, [], &quot;People per km² (each step is one terrace)&quot;)
+            _relabel(ax, yb, [f&quot;{int(BANDS[k]):,}&quot; for k in range(0, nb, 2)], [k / nb for k in range(0, nb, 2)])
+        elif self.view == &quot;glow&quot;:
+            K.colourbar(ax, yb, _glow_cmap(), 0, 1, [], &quot;Brightness: people per km² (dense cells add up to bright cores)&quot;)
+            _relabel(ax, yb, [&quot;few&quot;, &quot;about 1,000&quot;, &quot;10,000 and more&quot;], [0.0, 0.42, 1.0])
+        else:
+            K.colourbar(ax, yb, K.dark_diverging(), -1, 1, [], f&quot;Change of people per km² since {self.epochs[0]}&quot;)
+            lab = [-CHANGE_MAX, -1000, -100, 0, 100, 1000, CHANGE_MAX]
+            _relabel(ax, yb, [f&quot;{v:+,.0f}&quot; if v else &quot;0&quot; for v in lab],
+                     [0.5 + 0.5 * np.sign(v) * np.log10(1 + abs(v) / 10.0) / np.log10(1 + CHANGE_MAX / 10.0) for v in lab])
+        not_literal = {&quot;relief&quot;: &quot;Not literal: the terraces are people per km², not the height of the ground.&quot;,
+                       &quot;glow&quot;: &quot;Not literal: the light is people per km², not lamps seen from space.&quot;,
+                       &quot;change&quot;: &quot;Not literal: the colour is a difference between two estimates, not a count of moves.&quot;}[self.view]
+        K.notes(ax, [(&quot;note&quot;, not_literal + &quot; Between two epochs the map is blended. 2025 and 2030 are projections.&quot;
+                      + (&quot; Land outside the country is dimmed.&quot; if self.place[&quot;kind&quot;] == &quot;country&quot; else &quot;&quot;))]
+                + [(&quot;data&quot;, &quot;; &quot;.join(self.credits))])
+        return K.finish(fig, ax, path, self.author)
+
+
+CHANGE_MAX = 10000.0                                   # people per km2 at the ends of the change scale
+
+
+def _relief_cmap():
+    from matplotlib import colormaps
+
+    return colormaps[&quot;magma&quot;].resampled(256)
+
+
+def _glow_cmap():
+    from matplotlib.colors import LinearSegmentedColormap
+
+    return LinearSegmentedColormap.from_list(&quot;glow&quot;, [_nl_col(&quot;#1a1020&quot;), _nl_col(&quot;#7a2a12&quot;), _nl_col(&quot;#d9631c&quot;), _nl_col(&quot;#f6b243&quot;), _nl_col(&quot;#fff3c9&quot;)], N=256)
+
+
+def _banded(cmap, n: int):
+    &quot;&quot;&quot;The colour map cut into n flat steps (the terraces).&quot;&quot;&quot;
+    from matplotlib.colors import ListedColormap
+
+    return ListedColormap([cmap((k + 0.5) / n) for k in range(n)])
+
+
+def _relabel(ax, y: float, labels, fracs) -&gt; None:
+    &quot;&quot;&quot;Tick labels of a side-panel colour bar at given fractions of its width.&quot;&quot;&quot;
+    x, w = K.SIDE[0], K.SIDE[2]
+    for lab, f in zip(labels, fracs):
+        px = x + w * float(f)
+        ax.plot([px, px], [y + 16, y + 21], color=C.MUTED, lw=0.8, zorder=6)
+        C.text(ax, px, y + 16 + 8 + 15.5, lab, 15.5, colour=C.INK, ha=&quot;left&quot; if f &lt; 0.04 else (&quot;right&quot; if f &gt; 0.96 else &quot;center&quot;))
+
+
+def build(log=print, **params) -&gt; Population:
+    return Population(log=log, **params)
+</code></pre></details>
+<p class="what" style="font-size:14.5px;color:var(--muted);margin-top:12px">The shared pieces (frame, charts, the frame workers, the JSON record) are in <a href="https://github.com/shammun/gis-map-tutorials/blob/main/gismaps/themes/core.py" target="_blank" rel="noopener">gismaps/themes/core.py</a>.</p>
+</div>
+</article>
+</div></section>
+<div class="wrap"><div class="btns back"><a class="btn" href="explore-population.html">← Population change</a><a class="btn" href="explore-themes.html">World in motion</a></div></div>
+</main>
+<footer id="about"><div class="wrap">
+<p><strong>Maps and code by Shammunul Islam.</strong> All maps, videos and code on this site are my own work on open data.</p>
+<p>Code: MIT licence. Data: each source keeps its own licence (listed on every page). Maps and videos may be reused with the credit lines they carry.</p>
+<p><a href="index.html" style="display:inline-flex;align-items:center;min-height:44px;margin-right:18px">← Back to the gallery</a><a href="https://github.com/shammun/gis-map-tutorials" style="display:inline-flex;align-items:center;min-height:44px">github.com/shammun/gis-map-tutorials</a></p>
+</div></footer>
+</body>
+</html>

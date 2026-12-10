@@ -1,0 +1,67 @@
+{
+ "topic": "animals",
+ "preset": "ospreys",
+ "parameters": {
+  "study": "ospreys",
+  "years": "",
+  "months": "1-12",
+  "point": "",
+  "span": 40.0,
+  "boundaries": "country",
+  "author": "Shammunul Islam"
+ },
+ "outputs": [
+  "poster",
+  "gif",
+  "video"
+ ],
+ "full_size": true,
+ "install": "pip install \"gismaps[themes] @ git+https://github.com/shammun/gis-map-tutorials\"",
+ "command": "python -m gismaps.themes animals make --preset ospreys --outputs poster,gif,video --full",
+ "python": "from gismaps import themes\n\nmade = themes.make('animals', preset='ospreys', outputs=('poster', 'gif', 'video'), fast=False)\nprint(made[\"poster\"], made[\"video\"], made[\"gif\"])",
+ "gismaps_version": "0.1.0",
+ "title": "A year of ospreys: 104 tagged animals, every tracked year on one calendar",
+ "author": "Shammunul Islam",
+ "credit_line": "Map created by Shammunul Islam",
+ "facts": {
+  "study": "Ospreys between North and South America",
+  "doi": "10.5441/001/1.sv6335t3",
+  "species": "Pandion haliaetus",
+  "animals": 104,
+  "animal_years": 287,
+  "tracked": [
+   1995,
+   2002
+  ],
+  "days_tracked": 20834,
+  "km_a_day_by_month": {
+   "Jan": 7.7,
+   "Feb": 20.9,
+   "Mar": 48.6,
+   "Apr": 42.8,
+   "May": 7.7,
+   "Jun": 7.4,
+   "Jul": 9.7,
+   "Aug": 31.4,
+   "Sep": 89.0,
+   "Oct": 37.8,
+   "Nov": 9.3,
+   "Dec": 6.1
+  },
+  "busiest_month": "Sep",
+  "longest_track": {
+   "animal": "EM",
+   "year": 2000,
+   "km": 14954
+  }
+ },
+ "credits": [
+  "Tracks: Martell and Douglas 2019, Movebank Data Repository, doi:10.5441/001/1.sv6335t3 (Martell et al. 2001); CC0 1.0",
+  "Coast and borders: Natural Earth (public domain)"
+ ],
+ "files": {
+  "poster": "animals_ospreys.png",
+  "video": "animals_ospreys.mp4",
+  "gif": "animals_ospreys.gif"
+ }
+}

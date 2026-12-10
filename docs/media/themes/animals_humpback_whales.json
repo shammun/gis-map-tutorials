@@ -1,0 +1,67 @@
+{
+ "topic": "animals",
+ "preset": "humpback_whales",
+ "parameters": {
+  "study": "humpback_whales",
+  "years": "",
+  "months": "1-12",
+  "point": "",
+  "span": 40.0,
+  "boundaries": "country",
+  "author": "Shammunul Islam"
+ },
+ "outputs": [
+  "poster",
+  "gif",
+  "video"
+ ],
+ "full_size": true,
+ "install": "pip install \"gismaps[themes] @ git+https://github.com/shammun/gis-map-tutorials\"",
+ "command": "python -m gismaps.themes animals make --preset humpback_whales --outputs poster,gif,video --full",
+ "python": "from gismaps import themes\n\nmade = themes.make('animals', preset='humpback_whales', outputs=('poster', 'gif', 'video'), fast=False)\nprint(made[\"poster\"], made[\"video\"], made[\"gif\"])",
+ "gismaps_version": "0.1.0",
+ "title": "A year of humpback whales: 42 tagged animals, every tracked year on one calendar",
+ "author": "Shammunul Islam",
+ "credit_line": "Map created by Shammunul Islam",
+ "facts": {
+  "study": "Humpback whales of Australia's east coast",
+  "doi": "10.5441/001/1.294",
+  "species": "Megaptera novaeangliae",
+  "animals": 42,
+  "animal_years": 52,
+  "tracked": [
+   2008,
+   2011
+  ],
+  "days_tracked": 1780,
+  "km_a_day_by_month": {
+   "Jan": 37.4,
+   "Feb": 32.5,
+   "Mar": 33.7,
+   "Apr": 41.3,
+   "May": 43.2,
+   "Jun": 102.5,
+   "Jul": 46.8,
+   "Aug": 54.2,
+   "Sep": null,
+   "Oct": 65.6,
+   "Nov": 69.5,
+   "Dec": 65.5
+  },
+  "busiest_month": "Jun",
+  "longest_track": {
+   "animal": "98129",
+   "year": 2010,
+   "km": 5206
+  }
+ },
+ "credits": [
+  "Tracks: Andrews-Goff et al. 2023, Movebank Data Repository, doi:10.5441/001/1.294; CC0 1.0",
+  "Coast and borders: Natural Earth (public domain)"
+ ],
+ "files": {
+  "poster": "animals_humpback_whales.png",
+  "video": "animals_humpback_whales.mp4",
+  "gif": "animals_humpback_whales.gif"
+ }
+}

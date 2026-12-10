@@ -1,0 +1,61 @@
+{
+ "topic": "vortex",
+ "preset": "split_2018",
+ "parameters": {
+  "winter": "2017-18",
+  "level": 10,
+  "variable": "temperature",
+  "start": "01-15",
+  "end": "03-15",
+  "boundaries": "country",
+  "author": "Shammunul Islam"
+ },
+ "outputs": [
+  "poster",
+  "gif",
+  "video"
+ ],
+ "full_size": true,
+ "install": "pip install \"gismaps[themes] @ git+https://github.com/shammun/gis-map-tutorials\"",
+ "command": "python -m gismaps.themes vortex make --preset split_2018 --outputs poster,gif,video --full",
+ "python": "from gismaps import themes\n\nmade = themes.make('vortex', preset='split_2018', outputs=('poster', 'gif', 'video'), fast=False)\nprint(made[\"poster\"], made[\"video\"], made[\"gif\"])",
+ "gismaps_version": "0.1.0",
+ "title": "The polar vortex breaks down: winter 2017-18",
+ "author": "Shammunul Islam",
+ "credit_line": "Map created by Shammunul Islam",
+ "facts": {
+  "winter": "2017-18",
+  "level_hPa": 10,
+  "variable": "temperature",
+  "days": [
+   "2018-01-15",
+   "2018-03-15"
+  ],
+  "sampling": "daily mean",
+  "wind_reverses_on": [
+   "2018-02-12"
+  ],
+  "u60_10hPa_min_dec_feb": {
+   "value": -24.3,
+   "day": "2018-02-14"
+  },
+  "u60_10hPa_max_dec_feb": {
+   "value": 58.0,
+   "day": "2018-01-12"
+  },
+  "polar_cap_temperature_c": {
+   "min": -67.4,
+   "max": -29.9,
+   "warmest_day": "2018-02-16"
+  }
+ },
+ "credits": [
+  "ERA5 reanalysis: Copernicus Climate Change Service / ECMWF (contains modified Copernicus Climate Change Service information); ERA5 (WeatherBench 2 copy), daily means of 24 hourly fields",
+  "Coast and borders: Natural Earth (public domain)"
+ ],
+ "files": {
+  "poster": "vortex_split_2018.png",
+  "video": "vortex_split_2018.mp4",
+  "gif": "vortex_split_2018.gif"
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "topic": "animals",
+ "preset": "turkey_vultures",
+ "theme": "ocean_deep",
+ "command": "python -m gismaps.themes animals make --preset turkey_vultures --theme ocean_deep --outputs poster,gif,video --full",
+ "python": "from gismaps import themes\nmade = themes.make(\"animals\", preset=\"turkey_vultures\", theme=\"ocean_deep\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+ "poster_px": [
+  3840,
+  2160
+ ],
+ "film": "quick size (960 x 540); the command with --full makes it 1920 x 1080",
+ "drawn_by": "the Map Studio (gismaps.look)",
+ "files": {
+  "poster": "animals_turkey_vultures__ocean_deep.jpg"
+ },
+ "studio": {
+  "explorer": "animals",
+  "theme": "ocean_deep",
+  "background": "gradient",
+  "palette": "mako",
+  "chart": "year_clock",
+  "icon": "bird",
+  "orientation": "landscape",
+  "title": "Vultures on the move",
+  "subtitle": "19 tagged turkey vultures, 2003 to 2013: one position a day, across the Americas. Each path draws from its first day to its last.",
+  "credits": [
+   "Vulture positions: Bildstein, Barber and Bechard 2014, Movebank Data Repository, doi:10.5441/001/1.46ft1k05 (CC0 1.0)",
+   "Land, coast and borders: Natural Earth (public domain)"
+  ],
+  "dataset": "turkey_vultures",
+  "years": "all",
+  "made": "2026-11-20",
+  "package": "gismaps 0.1.0",
+  "command": "python -m gismaps.studio make --explorer animals --dataset turkey_vultures --years all --theme ocean_deep --chart year_clock --icon auto --outputs poster --full",
+  "python": "from gismaps import studio\n\nmade = studio.studio(\n    explorer=\"animals\",\n    dataset=\"turkey_vultures\",\n    years=\"all\",\n    theme=\"ocean_deep\",\n    chart=\"year_clock\",\n    icon=\"auto\",\n    outputs=(\"poster\",),\n    fast=False,\n)\nprint(made[\"poster\"] or made[\"video\"] or made[\"gif\"])"
+ }
+}

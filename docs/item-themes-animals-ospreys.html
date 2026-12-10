@@ -1,0 +1,773 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A year of ospreys: from North America to the Amazon · GIS map tutorials</title>
+<meta name="description" content="Satellite-tracked ospreys of 1995 to 2002 leave in September and return in March and April.">
+<meta name="author" content="Shammunul Islam">
+<link rel="icon" href="data:,">
+<meta property="og:title" content="A year of ospreys: from North America to the Amazon · GIS map tutorials">
+<meta property="og:description" content="Satellite-tracked ospreys of 1995 to 2002 leave in September and return in March and April.">
+<meta property="og:image" content="https://shammun.github.io/gis-map-tutorials/media/themes/animals_ospreys_800.jpg">
+<style>
+:root{--bg:#0b1020;--bg2:#0e1528;--panel:#111a30;--line:#24304f;--ink:#f1ede4;--soft:#d9d4c7;--muted:#9aa3b8;
+--amber:#f2b33d;--orange:#e8833a;--teal:#2aa198;--serif:Georgia,"DejaVu Serif","Times New Roman",serif;
+--sans:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,"DejaVu Sans",sans-serif;
+--mono:Consolas,"SFMono-Regular",Menlo,"DejaVu Sans Mono",monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;
+-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+img,video{max-width:100%;height:auto}
+a{color:var(--amber);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+nav{position:sticky;top:0;z-index:1000;background:rgba(11,16,32,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:6px;min-height:48px}
+nav .brand{font-family:var(--serif);font-weight:bold;font-size:17px;color:var(--ink);white-space:nowrap;padding:12px 8px 12px 0}
+nav .links{display:flex;gap:2px;margin-left:auto;min-width:0;font-size:15px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+nav .links::-webkit-scrollbar{display:none}
+nav .links a{color:var(--muted);padding:13px 10px;display:inline-block}
+nav .links a:hover{color:var(--ink);text-decoration:none}
+header.hero{padding:44px 0 36px;border-bottom:1px solid var(--line);
+background:radial-gradient(1100px 420px at 78% -10%,rgba(242,179,61,.13),transparent 60%),
+radial-gradient(900px 380px at 8% 0%,rgba(42,161,152,.10),transparent 60%)}
+.eyebrow{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+h1{font-family:var(--serif);font-size:clamp(34px,6.2vw,72px);line-height:1.06;margin:0 0 18px;font-weight:bold;letter-spacing:-.01em}
+h1 em{color:var(--orange);font-style:italic}
+.lede{font-family:var(--serif);font-style:italic;font-size:clamp(18px,2.1vw,24px);color:var(--soft);max-width:860px;margin:0 0 16px}
+.intro{max-width:820px;color:var(--soft);margin:0 0 12px}
+.stats{display:flex;flex-wrap:wrap;gap:12px 26px;margin:24px 0 0;padding:0;list-style:none;color:var(--muted);font-size:15px}
+.stats b{display:block;font-family:var(--serif);font-size:28px;color:var(--amber);font-weight:bold;line-height:1.1}
+section{padding:44px 0 10px}
+section h2{font-family:var(--serif);font-size:clamp(26px,3.6vw,42px);margin:0 0 10px;line-height:1.15}
+section .sub{color:var(--soft);max-width:840px;margin:0 0 12px}
+.strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;margin:20px 0 4px}
+.strip a{display:block;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel);aspect-ratio:16/10;min-height:44px}
+.strip img{width:100%;height:100%;object-fit:cover;display:block}
+.card{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;padding:30px 0;border-top:1px solid var(--line)}
+.card>div{min-width:0}
+.media figure{margin:0 0 14px}
+.media img.poster,.media video{width:100%;display:block;border-radius:10px;border:1px solid var(--line);background:#05070d}
+.media figcaption{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.media .under{display:flex;flex-wrap:wrap;gap:0 4px;font-size:14.5px}
+.media .under a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px 0 0}
+.card.portrait .media{max-width:520px}
+.kicker{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin:2px 0 8px}
+.card h3{font-family:var(--serif);font-size:clamp(24px,2.7vw,34px);line-height:1.15;margin:0 0 12px}
+.card p.what{color:var(--soft);margin:0 0 16px}
+.card h4{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:18px 0 8px;font-weight:600}
+ul.data{margin:0;padding:0;list-style:none;font-size:15px;color:var(--soft)}
+ul.data li{padding:0 0 8px}
+ul.data .lic{display:block;color:var(--muted);font-size:14px}
+ol.steps{margin:0;padding:0 0 0 22px;color:var(--soft);font-size:15.5px}
+ol.steps li{padding:0 0 7px}
+ol.steps li::marker{color:var(--teal);font-weight:700}
+p.tools{font-size:15px;color:var(--soft);margin:0}
+p.note{font-size:15px;color:var(--ink);background:#1b2440;border-left:4px solid var(--orange);padding:10px 12px;border-radius:4px;margin:14px 0 0}
+ul.credits{margin:0;padding:0;list-style:none;font-size:14px;color:var(--muted)}
+ul.credits li.author{color:var(--ink);font-weight:600;font-size:15px}
+pre{background:#070b17;border:1px solid var(--line);border-radius:8px;padding:12px 14px;overflow-x:auto;font-size:13.5px;
+line-height:1.5;color:#dfe6f5;font-family:var(--mono);margin:8px 0 0;max-width:100%;-webkit-overflow-scrolling:touch}
+code{font-family:var(--mono);font-size:.92em;color:#e9dfc6;overflow-wrap:anywhere}
+pre code{overflow-wrap:normal}
+details{border:1px solid var(--line);border-radius:8px;margin:14px 0 0;background:var(--panel)}
+details summary{cursor:pointer;min-height:44px;display:flex;flex-wrap:wrap;align-items:center;padding:8px 14px;font-size:15px;color:var(--ink);list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"▸";color:var(--amber);margin-right:10px}
+details[open] summary::before{content:"▾"}
+details pre{margin:0;border:0;border-top:1px solid var(--line);border-radius:0 0 8px 8px;max-height:70vh;overflow:auto}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border-radius:999px;
+border:1px solid var(--line);color:var(--ink);font-size:15px;background:var(--panel);font-family:var(--sans);cursor:pointer}
+.btn:hover{border-color:var(--amber);text-decoration:none;background:#16213d}
+.btn.primary{background:var(--amber);border-color:var(--amber);color:#1a1405;font-weight:700;font-size:16px;width:100%;min-height:52px}
+.btn.primary:hover{background:#ffc655}
+.tut{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:20px 0 0}
+.tut article{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:16px 16px 6px}
+.tut .n{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+.tut h3{font-family:var(--serif);font-size:20px;margin:4px 0 6px;line-height:1.25}
+.tut p{font-size:15px;color:var(--soft);margin:0 0 4px}
+.tut .l{display:flex;flex-wrap:wrap;gap:0 6px;font-size:15px}
+.tut .l a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px 0 0}
+.two{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.two>div{min-width:0}
+.two h3{font-family:var(--serif);font-size:21px;margin:0 0 8px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin-top:8px;min-width:560px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase}
+td{color:var(--soft)}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+#citymap{width:100%;height:60vh;min-height:320px;border-radius:10px;border:1px solid var(--line);background:#0e1528;margin:12px 0;z-index:1}
+.form{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:14px 0 0}
+.form label{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block;margin:0 0 4px}
+.form select,.form input[type=text]{width:100%;min-height:46px;border-radius:8px;border:1px solid var(--line);background:#070b17;
+color:var(--ink);font-size:16px;padding:0 12px;font-family:var(--sans)}
+.row{display:flex;gap:8px}
+.row input{flex:1;min-width:0}
+.checks{display:flex;flex-wrap:wrap;gap:6px 18px}
+.checks label{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:16px;text-transform:none;letter-spacing:0;color:var(--ink);margin:0}
+.checks input{width:22px;height:22px;accent-color:var(--amber)}
+#chosen{font-size:17px;color:var(--ink);margin:10px 0 0;font-weight:600}
+footer{margin-top:44px;border-top:1px solid var(--line);background:var(--bg2);padding:32px 0 48px;color:var(--muted);font-size:15px}
+footer p{max-width:900px;margin:0 0 10px}
+footer strong{color:var(--ink)}
+@media (min-width:720px){
+ .wrap{padding:0 28px}
+ body{font-size:17px}
+ header.hero{padding:76px 0 52px}
+ section{padding:64px 0 20px}
+ .card{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:36px;padding:42px 0;align-items:start}
+ .card.portrait{grid-template-columns:minmax(0,.8fr) minmax(0,1fr)}
+ .card.portrait .media{max-width:none}
+ .media{position:sticky;top:64px}
+ .btn.primary{width:auto}
+ .tut{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+ .two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .strip{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+ .form{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .form .wide{grid-column:1 / -1}
+ table{min-width:0}
+}
+
+.crumbs{font-size:14.5px;color:var(--muted);padding:14px 0 0;display:flex;flex-wrap:wrap;gap:0 8px;align-items:center}
+.crumbs a{display:inline-flex;align-items:center;min-height:44px;color:var(--amber)}
+.tiles{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin:22px 0 6px}
+.tile{display:block;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg2);color:var(--ink);min-width:0}
+.tile:hover{border-color:var(--amber);text-decoration:none}
+.tile .im{aspect-ratio:16/10;background:#05070d;overflow:hidden}
+.tile img{width:100%;height:100%;object-fit:cover;display:block}
+.tile.tall .im{aspect-ratio:16/13}
+.tile .tx{padding:12px 14px 14px}
+.tile .k{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin:0 0 4px}
+.tile h3{font-family:var(--serif);font-size:20px;line-height:1.2;margin:0 0 4px}
+.tile p{margin:0;color:var(--soft);font-size:15px;line-height:1.45}
+.feature{border:1px solid #3d3520;border-radius:14px;background:linear-gradient(180deg,rgba(242,179,61,.10),rgba(242,179,61,.02));padding:20px 18px 18px;margin-top:8px}
+.feature h2{margin-top:0}
+.feature .nums{display:flex;flex-wrap:wrap;gap:10px 26px;margin:14px 0 4px;padding:0;list-style:none;color:var(--muted);font-size:15px}
+.feature .nums b{display:block;font-family:var(--serif);font-size:26px;color:var(--amber);line-height:1.1}
+.back{margin:26px 0 0}
+.vars{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;margin:18px 0 10px}
+.var{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;border-top:1px solid var(--line);padding-top:18px}
+.var>div{min-width:0}
+.var h3{font-family:var(--serif);font-size:22px;margin:0 0 8px}
+.var p.what{margin:0 0 10px;color:var(--soft)}
+@media (min-width:481px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:860px){.var{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:26px}}
+@media (min-width:980px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}.tiles.four{grid-template-columns:repeat(4,minmax(0,1fr))}.feature{padding:28px 28px 24px}}
+
+.pick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+.pick>div{min-width:0}
+label.t{display:block;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.pick select,.pick input[type=text],.pick input[type=number]{width:100%;min-height:46px;background:var(--panel);color:var(--ink);
+border:1px solid var(--line);border-radius:8px;padding:0 12px;font-size:16px;font-family:var(--sans)}
+#xmap{height:340px;border:1px solid var(--line);border-radius:10px;margin-top:14px;background:var(--panel);z-index:1}
+#xlist{max-height:320px;overflow-y:auto;border:1px solid var(--line);border-radius:10px;margin-top:12px;background:var(--bg2)}
+#xlist button{display:flex;gap:8px;justify-content:space-between;align-items:center;width:100%;min-height:46px;padding:6px 12px;
+background:none;border:0;border-bottom:1px solid var(--line);color:var(--ink);font-size:15.5px;text-align:left;cursor:pointer;font-family:var(--sans)}
+#xlist button.on{background:rgba(242,179,61,.16)}
+#xlist button span.m{color:var(--muted);font-size:13.5px;text-align:right}
+#xcount,#xchosen,#xmsg{color:var(--soft);margin:10px 0 0;min-height:1.2em}
+.ticks{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.ticks label{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 12px;border:1px solid var(--line);
+border-radius:8px;background:var(--panel);font-size:15.5px;cursor:pointer}
+.ticks input{width:20px;height:20px;accent-color:var(--amber)}
+h4.s{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:22px 0 0}
+ul.choose{margin:10px 0 0;padding:0 0 0 20px;color:var(--soft)}
+ul.choose li{padding:0 0 4px}
+.open{font-size:18px!important;padding:14px 26px!important;min-height:56px!important}
+nav .links a.here{color:var(--ink)}
+@media (max-width:860px){.pick{grid-template-columns:repeat(2,minmax(0,1fr))}#xmap{height:300px}}
+@media (max-width:420px){.pick{grid-template-columns:minmax(0,1fr)}}
+
+.facts{display:flex;flex-wrap:wrap;gap:10px 26px;margin:6px 0 14px;padding:0;list-style:none;color:var(--muted);font-size:15px}
+.facts b{display:block;font-family:var(--serif);font-size:24px;color:var(--amber);line-height:1.15}
+.gifbox img{width:100%;max-width:520px;border-radius:10px;border:1px solid var(--line);display:block}
+.looks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.look{display:block;position:relative;border:2px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel);cursor:pointer;min-height:44px}
+.look img{width:100%;height:auto;display:block}
+.look span{display:block;padding:8px 10px 10px 38px;font-size:15px;min-height:44px}
+.look input{position:absolute;left:10px;bottom:11px;width:20px;height:20px;accent-color:var(--amber)}
+.look:has(input:checked){border-color:var(--amber)}
+@media (min-width:720px){.looks{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:1100px){.looks{grid-template-columns:repeat(5,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="brand" href="index.html">GIS map tutorials</a>
+<div class="links"><a href="index.html">Home</a><a href="explore-themes.html">World in motion</a><a href="explore-population.html">Population</a><a href="explore-economy.html">Economy</a><a href="explore-animals.html" class=here>Animals</a><a href="explore-polar-vortex.html">Polar vortex</a><a href="explore-sea-ice.html">Sea ice</a><a href="explore-earthquakes.html">Earthquakes</a><a href="https://github.com/shammun/gis-map-tutorials" target="_blank" rel="noopener">GitHub</a></div></div></nav>
+<div class="wrap"><div class="crumbs"><a href="index.html">Gallery</a><span>›</span><a href="explore-themes.html">World in motion</a><span>›</span><a href="explore-animals.html">Animal movement</a><span>›</span><span>A year of ospreys: from North America to the Amazon</span></div></div>
+<main>
+<section style="padding-top:8px"><div class="wrap">
+<article class="card" id="animals-ospreys">
+<div class="media">
+<figure><figcaption>The poster (tap for full size)</figcaption><a id="v_plink" href="media/themes/animals_ospreys.jpg"><img id="v_poster" class="poster" width="800" height="450" src="media/themes/animals_ospreys_800.jpg" alt="A year of ospreys: from North America to the Amazon: the poster"></a></figure>
+<figure><figcaption id="v_vcap">The video</figcaption><video id="v_video" controls muted loop playsinline preload="none" poster="media/themes/animals_ospreys_800.jpg" width="800" height="450"><source src="media/themes/animals_ospreys.mp4" type="video/mp4"></video></figure>
+<figure id="v_giffig" style="display:none"><figcaption>The GIF</figcaption><img id="v_gif" class="poster" width="640" height="360" alt="A year of ospreys: from North America to the Amazon: the GIF"></figure>
+<div class="under"><a id="v_l_jpg" href="media/themes/animals_ospreys.jpg">Poster, full size (JPG)</a><a id="v_l_mp4" href="media/themes/animals_ospreys.mp4">Video (MP4)</a><a id="v_l_gif" href="media/themes/animals_ospreys.gif">GIF</a><a id="v_l_json" href="media/themes/animals_ospreys.json">Recorded parameters (JSON)</a></div>
+<h4 style="margin-top:14px">Looks: pick one by its picture</h4><p class="what" style="font-size:14.5px;color:var(--muted)">The same map in its own look and in 5 themes. Tap one: the poster changes (and the film and GIF, where that look has one), and so do the command and the Python call below (the only difference is <code>--theme</code>; the command makes the poster, the GIF and the film of that look on your machine).</p><div class="looks" style="grid-template-columns:repeat(2,minmax(0,1fr))"><label class="look"><input type="radio" name="v_look" value="0" checked><img loading="lazy" width="320" height="180" src="media/themes/animals_ospreys_800.jpg" alt="This map in the look own look"><span>own look</span></label><label class="look"><input type="radio" name="v_look" value="1"><img loading="lazy" width="320" height="180" src="media/themes/variants/animals_ospreys__tropical_480.jpg" alt="This map in the look tropical"><span>tropical</span></label><label class="look"><input type="radio" name="v_look" value="2"><img loading="lazy" width="320" height="180" src="media/themes/variants/animals_ospreys__pastel_morning_480.jpg" alt="This map in the look pastel_morning"><span>pastel morning</span></label><label class="look"><input type="radio" name="v_look" value="3"><img loading="lazy" width="320" height="180" src="media/themes/variants/animals_ospreys__paper_atlas_480.jpg" alt="This map in the look paper_atlas"><span>paper atlas</span></label><label class="look"><input type="radio" name="v_look" value="4"><img loading="lazy" width="320" height="180" src="media/themes/variants/animals_ospreys__ocean_deep_480.jpg" alt="This map in the look ocean_deep"><span>ocean deep</span></label><label class="look"><input type="radio" name="v_look" value="5"><img loading="lazy" width="320" height="180" src="media/themes/variants/animals_ospreys__night_satellite_480.jpg" alt="This map in the look night_satellite"><span>night satellite</span></label></div><script type="application/json" id="v_data">[{"theme": "", "poster": "media/themes/animals_ospreys.jpg", "small": "media/themes/animals_ospreys_800.jpg", "video": "media/themes/animals_ospreys.mp4", "gif": "media/themes/animals_ospreys.gif", "json": "media/themes/animals_ospreys.json", "command": "python -m gismaps.themes animals make --preset ospreys --outputs poster,gif,video --full", "python": "from gismaps import themes\n\nmade = themes.make('animals', preset='ospreys', outputs=('poster', 'gif', 'video'), fast=False)\nprint(made[\"poster\"], made[\"video\"], made[\"gif\"])", "cap": "The video"}, {"theme": "tropical", "poster": "media/themes/variants/animals_ospreys__tropical.jpg", "small": "media/themes/variants/animals_ospreys__tropical.jpg", "video": "", "gif": "", "json": "media/themes/variants/animals_ospreys__tropical.json", "command": "python -m gismaps.themes animals make --preset ospreys --theme tropical --outputs poster,gif,video --full", "python": "from gismaps import themes\nmade = themes.make(\"animals\", preset=\"ospreys\", theme=\"tropical\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)", "cap": "The video (quick size, 960 \u00d7 540; the command below makes it 1920 \u00d7 1080)"}, {"theme": "pastel_morning", "poster": "media/themes/variants/animals_ospreys__pastel_morning.jpg", "small": "media/themes/variants/animals_ospreys__pastel_morning.jpg", "video": "", "gif": "", "json": "media/themes/variants/animals_ospreys__pastel_morning.json", "command": "python -m gismaps.themes animals make --preset ospreys --theme pastel_morning --outputs poster,gif,video --full", "python": "from gismaps import themes\nmade = themes.make(\"animals\", preset=\"ospreys\", theme=\"pastel_morning\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)", "cap": "The video (quick size, 960 \u00d7 540; the command below makes it 1920 \u00d7 1080)"}, {"theme": "paper_atlas", "poster": "media/themes/variants/animals_ospreys__paper_atlas.jpg", "small": "media/themes/variants/animals_ospreys__paper_atlas.jpg", "video": "", "gif": "", "json": "media/themes/variants/animals_ospreys__paper_atlas.json", "command": "python -m gismaps.themes animals make --preset ospreys --theme paper_atlas --outputs poster,gif,video --full", "python": "from gismaps import themes\nmade = themes.make(\"animals\", preset=\"ospreys\", theme=\"paper_atlas\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)", "cap": "The video (quick size, 960 \u00d7 540; the command below makes it 1920 \u00d7 1080)"}, {"theme": "ocean_deep", "poster": "media/themes/variants/animals_ospreys__ocean_deep.jpg", "small": "media/themes/variants/animals_ospreys__ocean_deep.jpg", "video": "", "gif": "", "json": "media/themes/variants/animals_ospreys__ocean_deep.json", "command": "python -m gismaps.themes animals make --preset ospreys --theme ocean_deep --outputs poster,gif,video --full", "python": "from gismaps import themes\nmade = themes.make(\"animals\", preset=\"ospreys\", theme=\"ocean_deep\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)", "cap": "The video (quick size, 960 \u00d7 540; the command below makes it 1920 \u00d7 1080)"}, {"theme": "night_satellite", "poster": "media/themes/variants/animals_ospreys__night_satellite.jpg", "small": "media/themes/variants/animals_ospreys__night_satellite.jpg", "video": "", "gif": "", "json": "media/themes/variants/animals_ospreys__night_satellite.json", "command": "python -m gismaps.themes animals make --preset ospreys --theme night_satellite --outputs poster,gif,video --full", "python": "from gismaps import themes\nmade = themes.make(\"animals\", preset=\"ospreys\", theme=\"night_satellite\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)", "cap": "The video (quick size, 960 \u00d7 540; the command below makes it 1920 \u00d7 1080)"}]</script><script>(function(){
+  var V = JSON.parse(document.getElementById("v_data").textContent), $ = function(i){ return document.getElementById(i); };
+  function show(i){ var d = V[i], v = $("v_video");
+    $("v_poster").src = d.small; $("v_plink").href = d.poster; $("v_l_jpg").href = d.poster; $("v_l_mp4").href = d.video; $("v_l_json").href = d.json;
+    if($("v_l_gif")){ $("v_l_gif").href = d.gif || "#"; $("v_l_gif").style.display = d.gif ? "" : "none"; }
+    v.pause(); v.parentNode.style.display = d.video ? "" : "none"; $("v_l_mp4").style.display = d.video ? "" : "none";
+    if(d.video){ v.poster = d.small; v.querySelector("source").src = d.video; v.load(); } $("v_vcap").textContent = d.cap;
+    $("v_giffig").style.display = (d.theme && d.gif) ? "" : "none"; if(d.theme && d.gif){ $("v_gif").src = d.gif; }
+    $("v_cmd").textContent = d.command; $("v_py").textContent = d.python;
+    $("v_own_only").style.display = $("v_own_only2").style.display = d.theme ? "none" : ""; $("v_theme_only").style.display = d.theme ? "" : "none"; }
+  [].forEach.call(document.querySelectorAll('input[name="v_look"]'), function(x){ x.addEventListener("change", function(){ show(+x.value); }); });
+})();</script>
+</div>
+<div class="text">
+<p class="kicker">World in motion · Animal movement</p>
+<h3>A year of ospreys: from North America to the Amazon</h3>
+<ul class="facts"><li><b>104</b>tagged animals</li><li><b>89 km</b>a day in Sep</li><li><b>14,954 km</b>longest track of a year</li></ul>
+<p class="what">104 tagged animals of the species Pandion haliaetus, tracked from 1995 to 2002: 287 animal-years and 20,834 days with a position, all laid on one calendar. The lines glow where tracks pile up; the dots are the animals on that day of the year, each with a ten-day tail.</p><p class="what">The bars say when they travel: 89 km a day in Sep and 49 km a day in Mar, against 6 km a day in Dec. The ring follows the longest single track: animal EM in 2000, 14,954 km.</p>
+<p class="note">Years are folded onto one calendar, so animals of different years fly together. A few tagged animals are not the whole species.</p>
+<div class="btns"><a class="btn primary" href="https://colab.research.google.com/github/shammun/gis-map-tutorials/blob/main/tutorials/themes/03_animals_colab.ipynb" target="_blank" rel="noopener">Reproduce this: Open in Colab</a>
+<a class="btn" href="https://colab.research.google.com/github/shammun/gis-map-tutorials/blob/main/tutorials/themes/07_world_custom_colab.ipynb" target="_blank" rel="noopener">Make your own: Open in Colab</a>
+<a class="btn" href="explore-animals.html#make">Set up your own here</a> <a class="btn" href="tutorials/03_animals.html">Read the notebook</a></div>
+<h4>Make this one again</h4>
+<p class="what" style="font-size:15px">1 · Install (Python 3.10 or newer; no key, no account):</p>
+<pre>pip install &quot;gismaps[themes] @ git+https://github.com/shammun/gis-map-tutorials&quot;</pre>
+<p class="what" style="font-size:15px;margin-top:10px">2 · One command makes the poster, the GIF and the video of this page:</p>
+<pre id="v_cmd">python -m gismaps.themes animals make --preset ospreys --outputs poster,gif,video --full</pre>
+<div id="v_own_only"><p class="what" style="font-size:15px;margin-top:10px">The same as the tutorial script of the repository (from a clone):</p>
+<pre>python tutorials/themes/03_animals.py --preset ospreys --outputs poster,gif,video --full</pre></div>
+<p class="what" style="font-size:15px;margin-top:10px">In Python:</p>
+<pre id="v_py">from gismaps import themes
+
+made = themes.make(&#x27;animals&#x27;, preset=&#x27;ospreys&#x27;, outputs=(&#x27;poster&#x27;, &#x27;gif&#x27;, &#x27;video&#x27;), fast=False)
+print(made[&quot;poster&quot;], made[&quot;video&quot;], made[&quot;gif&quot;])</pre>
+<div id="v_own_only2"><p class="what" style="font-size:15px;margin-top:10px">Or in the Colab notebook: set the form of the Settings cell to these values, then Runtime ▸ Run all.</p>
+<pre>PRESET = &quot;ospreys&quot;
+MAKE_POSTER = True
+MAKE_GIF = True
+MAKE_VIDEO = True
+FULL_SIZE = True</pre></div>
+<p class="what" id="v_theme_only" style="font-size:15px;margin-top:10px;display:none">In Colab: open the make-your-own notebook (button above), choose this topic and put the name of the look in <code>THEME</code>. A themed map is drawn by the Map Studio of the package from the inputs that ship with it; the numbers on this page are those of the map in its own look, and the record of the themed map is linked under the pictures.</p>
+<p class="what" style="font-size:14.5px;color:var(--muted)">The recorded parameters and the numbers printed on this picture: <a href="media/themes/animals_ospreys.json">animals_ospreys.json</a>. Without <code>--full</code> the same command makes a quick small version (1280 × 720).</p>
+<p class="what" style="font-size:14.5px;color:var(--muted)">Every picture and frame carries the line “Map created by Shammunul Islam”. When you change the map, put your own name: <code>--author "Your Name"</code> (or <code>AUTHOR</code> in the Colab form); <code>--no-author</code> leaves the line out. The data credits stay.</p>
+<h4>Data and credits</h4><ul class="data"><li><a href="https://doi.org/10.5441/001/1.46ft1k05" target="_blank" rel="noopener">Turkey vultures in North and South America: Bildstein, Barber and Bechard (2014), Movebank Data Repository</a><span class="lic">CC0 1.0; cite the data package and Dodge et al. (2014), doi:10.1098/rstb.2013.0195</span></li><li><a href="https://doi.org/10.5441/001/1.sv6335t3" target="_blank" rel="noopener">Osprey in North and South America 1995-2002: Martell and Douglas (2019), Movebank Data Repository</a><span class="lic">CC0 1.0; cite the data package and Martell et al. (2001)</span></li><li><a href="https://doi.org/10.5441/001/1.294" target="_blank" rel="noopener">Movements of Australia&#x27;s east coast humpback whales: Andrews-Goff et al. (2023), Movebank Data Repository</a><span class="lic">CC0 1.0; cite the data package and Andrews-Goff et al. (2023), doi:10.3897/BDJ.11.e114729</span></li><li><a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth land, coast, borders and places</a><span class="lic">public domain</span></li></ul>
+<h4>Steps</h4><ol class="steps"><li>Download the study as published; drop the rows its owners hid or marked as outliers</li><li>Keep one position a day for every animal (the median of the day&#x27;s fixes)</li><li>Cut the positions into one track per animal and calendar year; join gaps of up to six days with straight lines</li><li>Lay every track on one calendar and project it onto an equal-area map of all the tracks</li><li>For each frame, add the light of every piece of track up to that day (an additive buffer blurred at two scales) and tone-map it</li><li>Draw the animals of the day as dots with ten-day tails; ring the longest traveller and say where it is</li><li>Add the day, the counters, the twelve monthly bars of km a day and the citation of the study</li></ol>
+<h4>Tools</h4><p class="tools">pandas · numpy · scipy · pyproj · cartopy · matplotlib · ffmpeg</p>
+<details><summary>The full Python code: the tutorial script (tutorials/themes/03_animals.py)</summary><pre><code># %% [markdown]
+# # World in motion 3 · Animal movement: a year of tracks, glowing as they add up
+#
+# **The idea.** A tracking study is a long table of positions. Laid on one calendar, 1 January to 31 December, it
+# becomes a picture of a habit: the lines glow where many tracks pass, the dots are the animals on that day of the
+# year, and twelve bars show in which months an animal travels far. This recipe draws it for three published studies:
+# turkey vultures and ospreys across the Americas, and the humpback whales of Australia&#x27;s east coast.
+#
+# **What you get.** A poster (PNG), a GIF and a video (MP4): any of them, ticked in the form.
+#
+# **Data (open, no key, no account).** Three data packages of the Movebank Data Repository, each dedicated to the
+# public domain (CC0 1.0) by its owners and downloadable without an account. A reduced copy (one position a day)
+# ships with the repository; the code can rebuild it from the published files. Each study has its own citation,
+# printed on the frame and at the end of this notebook. Only openly licensed studies are used: most studies on
+# Movebank are not open, and this recipe does not touch them.
+#
+# **Read this before you trust the picture.** Every tracked year of every animal is folded onto one calendar, so
+# animals of different years fly together here. A few tagged animals are not the whole species. Gaps of up to six
+# days are joined by straight lines, which may cross land or sea the animal did not.
+#
+# Steps: Settings → 1 a place on the map (optional) → 2 the choices → 3 make the map → 4 the numbers → check → download.
+
+# %% [markdown]
+# ## Settings
+# Fill in the form (on Google Colab it is a form with lists and tick boxes; anywhere else, edit the values). The
+# checks at the bottom of the cell **stop** the notebook with a plain message if a setting cannot work.
+#
+# * `PRESET`: a ready-made map. Set it to `none` to use your own choices below it.
+# * `STUDY`: `turkey_vultures`, `ospreys` or `humpback_whales`.
+# * `YEARS`: keep only these years (&quot;2005-2010&quot;); empty = every tracked year.
+# * `MONTHS`: the part of the calendar to play (&quot;1-12&quot; = the whole year; &quot;8-12&quot; = August to December).
+# * `POINT` (or a tap on the map of step 1): centre the map on that point, `SPAN_DEG` degrees tall, instead of
+#   showing all the tracks.
+# * `AUTHOR`: the name in the credit line &quot;Map created by ...&quot; on every picture and frame. Put your own name when you
+#   change the map; leave it empty for no line.
+# * `MAKE_POSTER`, `MAKE_GIF`, `MAKE_VIDEO`: the outputs. FAST (the default) draws 1280 × 720 px and a short clip at
+#   12 frames a second: one to three minutes on free Colab. `FULL_SIZE` draws the poster at 3840 × 2160 px and the
+#   video at 1920 × 1080 px, 30 frames a second.
+#
+# The same from a terminal, for any ready-made map:
+# `python tutorials/themes/03_animals.py --preset humpback_whales --outputs poster,gif,video --full`
+
+# %%
+import os
+import sys
+
+PRESET = &quot;humpback_whales&quot;  #@param [&quot;humpback_whales&quot;, &quot;turkey_vultures&quot;, &quot;ospreys&quot;, &quot;none&quot;]
+STUDY = &quot;humpback_whales&quot;  #@param [&quot;turkey_vultures&quot;, &quot;ospreys&quot;, &quot;humpback_whales&quot;]
+YEARS = &quot;&quot;  #@param {type:&quot;string&quot;}
+MONTHS = &quot;1-12&quot;  #@param {type:&quot;string&quot;}
+POINT = &quot;&quot;  #@param {type:&quot;string&quot;}
+SPAN_DEG = 40  #@param {type:&quot;slider&quot;, min:10, max:120, step:5}
+AUTHOR = &quot;Shammunul Islam&quot;  #@param {type:&quot;string&quot;}
+MAKE_POSTER = True  #@param {type:&quot;boolean&quot;}
+MAKE_GIF = True  #@param {type:&quot;boolean&quot;}
+MAKE_VIDEO = True  #@param {type:&quot;boolean&quot;}
+FULL_SIZE = False  #@param {type:&quot;boolean&quot;}
+OUT_DIR = os.environ.get(&quot;GIS_OUT&quot;, &quot;&quot;)          # output folder; &quot;&quot; = /content/out on Google Colab, ./out anywhere else
+
+from gismaps import nb, themes                   # nb: show(), video(), STOP checks, PASS / FAIL; themes: the maps
+from gismaps.themes import pick                  # the map to tap, and the form set from outside
+
+pick.settings_from_env(globals())                # (--preset NAME --outputs poster,gif,video --full, or GIS_THEME_SETTINGS)
+TOPIC = &quot;animals&quot;
+OUTPUTS = tuple(k for k, on in ((&quot;poster&quot;, MAKE_POSTER), (&quot;gif&quot;, MAKE_GIF), (&quot;video&quot;, MAKE_VIDEO)) if on)
+nb.stop_unless(len(OUTPUTS) &gt; 0, &quot;tick at least one of MAKE_POSTER, MAKE_GIF, MAKE_VIDEO&quot;)
+nb.stop_unless(PRESET == &quot;none&quot; or PRESET in themes.presets(TOPIC),
+               f&quot;PRESET = {PRESET!r}: choose none or one of {&#x27;, &#x27;.join(themes.presets(TOPIC))}&quot;)
+OUT = nb.out_dir(OUT_DIR)
+print(&quot;ready-made map:&quot;, PRESET, &quot;| outputs:&quot;, &quot;, &quot;.join(OUTPUTS), &quot;|&quot;, &quot;FULL&quot; if FULL_SIZE else &quot;FAST&quot;, &quot;| folder:&quot;, OUT)
+
+# %% [markdown]
+# ## 1 · A place on the map (optional)
+# Tap the map: the map is centred on that point (set `PRESET` to `none` to use it). On Google Colab the tap is sent to Python and the place is named under the map; then
+# run the cells below again (Runtime ▸ Run after). Anywhere else, copy the &quot;lat, lon&quot; shown under the map into `POINT`.
+# The map is a Leaflet map on OpenStreetMap tiles; the code loads it, you write no JavaScript.
+
+# %%
+pick.pick_on_map(start=(10.0, -80.0), zoom=3, prompt=&quot;Tap the map to choose a point.&quot;)
+
+# %% [markdown]
+# ## 2 · The choices
+# A ready-made map is a named set of choices; with `PRESET = &quot;none&quot;` the choices are the values of the form.
+# `themes.clean` fills in every choice you did not make and refuses a value that cannot work, before anything is
+# downloaded. `python -m gismaps.themes animals list` prints the same list in a terminal.
+
+# %%
+if PRESET != &quot;none&quot;:
+    CHOICES = dict(themes.presets(TOPIC)[PRESET][&quot;params&quot;])
+    print(&quot;ready-made map:&quot;, themes.presets(TOPIC)[PRESET][&quot;title&quot;])
+else:
+    CHOICES = dict(study=STUDY, years=YEARS, months=MONTHS, point=pick.point(POINT), span=SPAN_DEG)
+try:
+    CHOICES = themes.clean(TOPIC, CHOICES)
+except (ValueError, TypeError) as err:
+    nb.stop_unless(False, str(err))
+CHOICES[&quot;author&quot;] = AUTHOR
+for name, value in CHOICES.items():
+    print(f&quot;  {name:&lt;14} = {value!r}&quot;)
+
+from gismaps.themes import animals
+
+print()
+print(animals.listing())
+
+# %% [markdown]
+# ## 3 · Make the map
+# One call does the work: `themes.make`. It
+
+# 1. loads one position a day for every animal (the shipped reduced file, else the published file from Movebank);
+# 2. cuts the positions into one track per animal and calendar year and joins short gaps;
+# 3. projects the tracks onto an equal-area map of their whole range;
+# 4. for every frame adds the light of every piece of track up to that day, draws the animals of the day and rings the
+#    longest traveller;
+# 5. adds the day, the counters, the monthly bars and the citation.
+#
+# Next to the pictures it writes a small JSON file with the choices, the command and the numbers printed on the
+# frame, so the same map can be made again later.
+
+# %%
+try:
+    if PRESET != &quot;none&quot;:
+        made = themes.make(TOPIC, preset=PRESET, author=AUTHOR, outputs=OUTPUTS, fast=not FULL_SIZE, out_dir=OUT)
+    else:
+        made = themes.make(TOPIC, outputs=OUTPUTS, fast=not FULL_SIZE, out_dir=OUT, **CHOICES)
+except (ValueError, OSError, ImportError) as err:
+    nb.stop_unless(False, str(err))
+if made[&quot;poster&quot;]:
+    nb.show(made[&quot;poster&quot;])
+
+# %%
+if made[&quot;video&quot;]:
+    nb.video(made[&quot;video&quot;])
+if made[&quot;gif&quot;]:
+    pick.show_gif(made[&quot;gif&quot;])
+
+# %% [markdown]
+# ## 4 · What the picture is made of
+# `made[&quot;facts&quot;]` holds the study&#x27;s numbers: how many animals and animal-years, how far one animal travels a day in
+# each month (the bars), the busiest month, and the longest single track.
+
+# %%
+import json
+
+facts = made[&quot;facts&quot;]
+print(facts[&quot;study&quot;], &quot;| doi:&quot; + facts[&quot;doi&quot;], &quot;|&quot;, facts[&quot;species&quot;])
+print(f&quot;{facts[&#x27;animals&#x27;]} animals, {facts[&#x27;animal_years&#x27;]} animal-years, tracked {facts[&#x27;tracked&#x27;][0]} to {facts[&#x27;tracked&#x27;][1]}, &quot;
+      f&quot;{facts[&#x27;days_tracked&#x27;]:,} days with a position&quot;)
+for month, km in facts[&quot;km_a_day_by_month&quot;].items():
+    print(f&quot;  {month}: &quot; + (&quot;no tracked animal&quot; if km is None else f&quot;{km:6.1f} km a day  &quot; + &quot;#&quot; * int(km / 4)))
+lt = facts[&quot;longest_track&quot;]
+print(f&quot;busiest month: {facts[&#x27;busiest_month&#x27;]} | longest track: animal {lt[&#x27;animal&#x27;]} in {lt[&#x27;year&#x27;]}, {lt[&#x27;km&#x27;]:,} km&quot;)
+print(&quot;credit:&quot;, made[&quot;scene&quot;].credits[0])
+
+# %% [markdown]
+# **The first and the last frame side by side.** `made[&quot;scene&quot;]` is the object that drew the frames:
+# `scene.draw(position, file, scale)` draws any moment again (position 0 is the first step, `scene.steps - 1` the
+# last). Every frame says what is not literal in it, shows the clock twice (the big date and the playhead of the
+# chart) and carries the credits of its data.
+
+# %%
+scene = made[&quot;scene&quot;]
+first = scene.draw(0, OUT / &quot;frame_first.png&quot;, 0.5)
+last = scene.draw(scene.steps - 1, OUT / &quot;frame_last.png&quot;, 0.5)
+nb.strip([first, last])
+print(&quot;made again with:&quot;, json.loads(made[&quot;json&quot;].read_text(encoding=&quot;utf-8&quot;))[&quot;command&quot;])
+
+# %% [markdown]
+# ## Check the outputs
+# The cell checks that every output asked for exists and is what it should be, and prints PASS or FAIL per check.
+
+# %%
+size = (3840, 2160) if FULL_SIZE else (1280, 720)
+checks = [(&quot;the record of the choices exists&quot;, made[&quot;json&quot;].exists()),
+          (&quot;the record names the author of the credit line&quot;, json.loads(made[&quot;json&quot;].read_text(encoding=&quot;utf-8&quot;))[&quot;author&quot;] == (AUTHOR.strip() or None))]
+if &quot;poster&quot; in OUTPUTS:
+    checks.append((f&quot;the poster is {size[0]} x {size[1]} px&quot;, made[&quot;poster&quot;] is not None and nb.image_size(made[&quot;poster&quot;]) == size))
+if &quot;video&quot; in OUTPUTS:
+    checks.append((&quot;the video exists and is not empty&quot;, made[&quot;video&quot;] is not None and made[&quot;video&quot;].stat().st_size &gt; 20_000))
+if &quot;gif&quot; in OUTPUTS:
+    checks.append((&quot;the GIF exists and is not empty&quot;, made[&quot;gif&quot;] is not None and made[&quot;gif&quot;].stat().st_size &gt; 20_000))
+checks += [(&quot;the study has animals&quot;, facts[&quot;animals&quot;] &gt;= 1),
+           (&quot;the busiest month is a month&quot;, facts[&quot;busiest_month&quot;] in facts[&quot;km_a_day_by_month&quot;])]
+nb.verify(checks)
+
+# %% [markdown]
+# ## Download (Google Colab)
+# On Colab this zips the pictures and videos of the output folder and offers them as one download; anywhere else it
+# only says where they are.
+
+# %%
+nb.download(OUT)
+
+# %% [markdown]
+# ## Change it
+# * **Another study**: `PRESET = &quot;none&quot;` and `STUDY`. The autumn rush of the vultures: `MONTHS = &quot;8-12&quot;`.
+# * **A closer look**: tap the map of step 1 on the Isthmus of Panama (or `POINT = &quot;9, -80&quot;`) and set
+#   `SPAN_DEG = 25`: every migrating vulture and osprey squeezes through it.
+# * **In Python**: `themes.make(&quot;animals&quot;, study=&quot;ospreys&quot;, months=&quot;8-11&quot;, outputs=(&quot;poster&quot;, &quot;video&quot;))`.
+# * **Add a study**: `gismaps/themes/animals.py` holds a small table `STUDIES` (file id of the Movebank Data
+#   Repository, citation, licence). Add only studies whose licence allows it (CC0 or CC BY), and keep the citation.
+# * **Credits to keep**: the citation of the study as printed above (CC0 1.0), and Natural Earth.
+</code></pre></details>
+<details><summary>The full Python code: the module that draws it (gismaps/themes/animals.py)</summary><pre><code>&quot;&quot;&quot;Animal movement: the tracks of tagged animals, glowing as they add up through one calendar year.
+
+Data: published tracking studies of the Movebank Data Repository (movebank.org) that carry a CC0 public-domain
+dedication and can be downloaded without an account. Each study keeps its own citation, printed on the frame. Every
+tracked year of every animal is laid on one calendar (1 January to 31 December): the tracks accumulate as light, the
+bright dots are the animals on that day of the year, and the bars show how far an animal travels a day in each month.
+&quot;&quot;&quot;
+from __future__ import annotations
+
+import numpy as np
+
+from . import core as K
+from . import placenames as PN
+from ..styles import common as C
+
+TITLE = &quot;Animal movement&quot;
+REPO = &quot;https://datarepository.movebank.org/server/api/core/bitstreams/{id}/content&quot;
+MONTHS = [&quot;Jan&quot;, &quot;Feb&quot;, &quot;Mar&quot;, &quot;Apr&quot;, &quot;May&quot;, &quot;Jun&quot;, &quot;Jul&quot;, &quot;Aug&quot;, &quot;Sep&quot;, &quot;Oct&quot;, &quot;Nov&quot;, &quot;Dec&quot;]
+MONTH_START = np.array([0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334, 365])
+#: the studies: every one CC0 1.0, direct download from the Movebank Data Repository
+STUDIES = {
+    &quot;turkey_vultures&quot;: dict(
+        animal=&quot;turkey vultures&quot;, singular=&quot;vulture&quot;, species=&quot;Cathartes aura&quot;, file=&quot;d6a353a9-2291-4e2e-9323-5a39ed6976c2&quot;, mb=58,
+        title=&quot;Turkey vultures across the Americas&quot;, doi=&quot;10.5441/001/1.46ft1k05&quot;, licence=&quot;CC0 1.0&quot;,
+        cite=&quot;Bildstein, Barber and Bechard 2014, Movebank Data Repository, doi:10.5441/001/1.46ft1k05 (Dodge et al. 2014)&quot;,
+        fast_km=100.0),
+    &quot;ospreys&quot;: dict(
+        animal=&quot;ospreys&quot;, singular=&quot;osprey&quot;, species=&quot;Pandion haliaetus&quot;, file=&quot;d9c00b17-8072-41a1-a44c-1e7612ce9405&quot;, mb=23,
+        title=&quot;Ospreys between North and South America&quot;, doi=&quot;10.5441/001/1.sv6335t3&quot;, licence=&quot;CC0 1.0&quot;,
+        cite=&quot;Martell and Douglas 2019, Movebank Data Repository, doi:10.5441/001/1.sv6335t3 (Martell et al. 2001)&quot;,
+        fast_km=100.0),
+    &quot;humpback_whales&quot;: dict(
+        animal=&quot;humpback whales&quot;, singular=&quot;whale&quot;, species=&quot;Megaptera novaeangliae&quot;, file=&quot;aca1254b-7574-4677-a4d0-5fc23415859f&quot;, mb=8,
+        title=&quot;Humpback whales of Australia&#x27;s east coast&quot;, doi=&quot;10.5441/001/1.294&quot;, licence=&quot;CC0 1.0&quot;,
+        cite=&quot;Andrews-Goff et al. 2023, Movebank Data Repository, doi:10.5441/001/1.294&quot;,
+        fast_km=50.0),
+}
+PARAMS = {
+    &quot;study&quot;: dict(default=&quot;turkey_vultures&quot;, help=&quot;the tracking study&quot;, choices=list(STUDIES)),
+    &quot;years&quot;: dict(default=&quot;&quot;, help=&#x27;keep only these years, for example &quot;2005-2010&quot; (empty = every tracked year)&#x27;),
+    &quot;months&quot;: dict(default=&quot;1-12&quot;, help=&#x27;the part of the calendar to play, for example &quot;8-12&quot;&#x27;),
+    &quot;point&quot;: dict(default=&quot;&quot;, help=&#x27;centre the map on a point &quot;lat, lon&quot; instead of on all the tracks&#x27;),
+    &quot;span&quot;: dict(default=40.0, help=&quot;height of the map round the point, in degrees&quot;),
+    &quot;boundaries&quot;: dict(default=&quot;country&quot;, help=&quot;boundary lines: country or none&quot;, choices=[&quot;country&quot;, &quot;none&quot;]),
+}
+PRESETS = {
+    &quot;turkey_vultures&quot;: dict(title=&quot;A year of turkey vultures: tracks across the Americas&quot;,
+                            blurb=&quot;Nineteen tagged birds, every tracked year on one calendar: the migrants pour through Central America in October and again in April.&quot;,
+                            params=dict(study=&quot;turkey_vultures&quot;)),
+    &quot;humpback_whales&quot;: dict(title=&quot;A year of humpback whales: from the Great Barrier Reef to the Antarctic ice&quot;,
+                            blurb=&quot;Satellite-tagged whales of Australia&#x27;s east coast: north to breed in winter, south to feed in summer.&quot;,
+                            params=dict(study=&quot;humpback_whales&quot;)),
+    &quot;ospreys&quot;: dict(title=&quot;A year of ospreys: from North America to the Amazon&quot;,
+                    blurb=&quot;Satellite-tracked ospreys of 1995 to 2002 leave in September and return in March and April.&quot;,
+                    params=dict(study=&quot;ospreys&quot;)),
+}
+
+
+def listing() -&gt; str:
+    return &quot;Studies (all CC0 1.0, Movebank Data Repository):\n&quot; + &quot;\n&quot;.join(
+        f&quot;  {k:&lt;16} {v[&#x27;species&#x27;]:&lt;24} doi:{v[&#x27;doi&#x27;]} ({v[&#x27;mb&#x27;]} MB as published; a reduced copy ships with the repository)&quot; for k, v in STUDIES.items())
+
+
+# ------------------------------------------------------------------------------------------------------------- the data
+def reduce_study(key: str, log=print) -&gt; dict:
+    &quot;&quot;&quot;Download a study as published and keep one position a day for every animal.
+
+    Rows that the owners hid or marked as outliers are dropped; where a study has model-estimated positions those are
+    used; a day&#x27;s position is the median of its fixes. Returns dict(animal (n,) index, names, day (days since
+    1970-01-01), lat, lon).&quot;&quot;&quot;
+    import pandas as pd
+
+    s = STUDIES[key]
+    p = K.fetch(REPO.format(id=s[&quot;file&quot;]), f&quot;animals/{key}.csv&quot;, s[&quot;mb&quot;] * 1.2, f&quot;Movebank study: {s[&#x27;title&#x27;]}&quot;, log)
+    df = pd.read_csv(p, low_memory=False)
+    df = df[df[&quot;visible&quot;].astype(str).str.lower() == &quot;true&quot;]
+    for col in (&quot;manually-marked-outlier&quot;, &quot;algorithm-marked-outlier&quot;):
+        if col in df:
+            df = df[df[col].astype(str).str.lower() != &quot;true&quot;]
+    if &quot;modelled&quot; in df and (df[&quot;modelled&quot;].astype(str).str.lower() == &quot;true&quot;).sum() &gt; 0.2 * len(df):
+        df = df[df[&quot;modelled&quot;].astype(str).str.lower() == &quot;true&quot;]
+    df = df.dropna(subset=[&quot;location-long&quot;, &quot;location-lat&quot;])
+    t = pd.to_datetime(df[&quot;timestamp&quot;])
+    df = df.assign(day=(t.values.astype(&quot;datetime64[D]&quot;) - np.datetime64(&quot;1970-01-01&quot;)).astype(int),
+                   who=df[&quot;individual-local-identifier&quot;].astype(str))
+    lon = df[&quot;location-long&quot;].to_numpy(float)
+    df = df.assign(ux=np.cos(np.radians(lon)), uy=np.sin(np.radians(lon)))            # (a median that is safe at the date line)
+    daily = df.groupby([&quot;who&quot;, &quot;day&quot;], sort=True).agg(lat=(&quot;location-lat&quot;, &quot;median&quot;), ux=(&quot;ux&quot;, &quot;median&quot;), uy=(&quot;uy&quot;, &quot;median&quot;)).reset_index()
+    names = sorted(daily[&quot;who&quot;].unique())
+    return dict(animal=daily[&quot;who&quot;].map({n: i for i, n in enumerate(names)}).to_numpy(np.int16), names=np.array(names),
+                day=daily[&quot;day&quot;].to_numpy(np.int32), lat=daily[&quot;lat&quot;].to_numpy(np.float32),
+                lon=np.degrees(np.arctan2(daily[&quot;uy&quot;], daily[&quot;ux&quot;])).to_numpy(np.float32))
+
+
+def load(key: str, log=print) -&gt; dict:
+    &quot;&quot;&quot;The daily positions of a study: the reduced file shipped with the repository, else made from the download.&quot;&quot;&quot;
+    p = K.shipped(f&quot;animals_{key}.npz&quot;, log)
+    if p is None:
+        p = K.work() / &quot;animals&quot; / f&quot;animals_{key}.npz&quot;
+        if not p.exists():
+            d = reduce_study(key, log)
+            p.parent.mkdir(parents=True, exist_ok=True)
+            np.savez_compressed(p, **d, source=f&quot;{STUDIES[key][&#x27;cite&#x27;]}; {STUDIES[key][&#x27;licence&#x27;]}; one position a day (median of the day&#x27;s fixes)&quot;)
+    with np.load(p, allow_pickle=False) as z:
+        return {k: z[k] for k in (&quot;animal&quot;, &quot;names&quot;, &quot;day&quot;, &quot;lat&quot;, &quot;lon&quot;)}
+
+
+def tracks(d: dict, years=None, max_gap: int = 6, max_km_day: float = 1300.0) -&gt; list[dict]:
+    &quot;&quot;&quot;Cut the daily positions into tracks, one for each animal and calendar year: dict(name, year, doy, lat, lon).
+    Days without a fix are filled along a straight line when the gap is at most ``max_gap`` days; longer gaps break
+    the line. A step faster than ``max_km_day`` km a day (a bad fix) breaks it too.&quot;&quot;&quot;
+    out = []
+    dates = d[&quot;day&quot;].astype(&quot;datetime64[D]&quot;)
+    year = dates.astype(&quot;datetime64[Y]&quot;).astype(int) + 1970
+    doy = (dates - dates.astype(&quot;datetime64[Y]&quot;)).astype(int)
+    for a in np.unique(d[&quot;animal&quot;]):
+        for y in np.unique(year[d[&quot;animal&quot;] == a]):
+            if years and not (years[0] &lt;= y &lt;= years[1]):
+                continue
+            m = (d[&quot;animal&quot;] == a) &amp; (year == y)
+            dd, la, lo = doy[m].astype(float), d[&quot;lat&quot;][m].astype(float), d[&quot;lon&quot;][m].astype(float)
+            if len(dd) &lt; 5:
+                continue
+            lo = np.degrees(np.unwrap(np.radians(lo)))
+            step = PN.km(la[:-1], lo[:-1], la[1:], lo[1:]) / np.maximum(np.diff(dd), 1)
+            cut = np.where((np.diff(dd) &gt; max_gap) | (step &gt; max_km_day))[0] + 1
+            for seg in np.split(np.arange(len(dd)), cut):
+                if len(seg) &lt; 3:
+                    continue
+                days = np.arange(dd[seg[0]], dd[seg[-1]] + 1)
+                out.append(dict(name=str(d[&quot;names&quot;][a]), year=int(y), doy=days, lat=np.interp(days, dd[seg], la[seg]), lon=np.interp(days, dd[seg], lo[seg])))
+    return out
+
+
+# ------------------------------------------------------------------------------------------------------------ the scene
+class Animals(K.Scene):
+    topic = &quot;animals&quot;
+
+    def __init__(self, study=&quot;turkey_vultures&quot;, years=&quot;&quot;, months=&quot;1-12&quot;, point=&quot;&quot;, span=40.0, boundaries=&quot;country&quot;, log=print):
+        self.log, self.boundaries, self.key = log, boundaries, study
+        self.s = STUDIES[study]
+        d = load(study, log)
+        yr = K.parse_years(years, 1900, 2100) if str(years).strip() else None
+        self.tracks = tracks(d, yr)
+        if not self.tracks:
+            raise ValueError(f&quot;{study}: no tracks in years = {years!r}&quot;)
+        import re
+
+        mm = [int(v) for v in re.findall(r&quot;\d+&quot;, str(months))] or [1, 12]
+        m0, m1 = (mm[0], mm[0]) if len(mm) == 1 else (mm[0], mm[1])
+        if not (1 &lt;= m0 &lt;= m1 &lt;= 12):
+            raise ValueError(&#x27;months must look like &quot;1-12&quot; or &quot;8-12&quot; (first month, last month)&#x27;)
+        self.d0, self.d1 = int(MONTH_START[m0 - 1]), int(MONTH_START[m1]) - 1
+        self.steps = self.d1 - self.d0 + 1
+        self.n_animals = len({t[&quot;name&quot;] for t in self.tracks})
+        self.years_seen = (min(t[&quot;year&quot;] for t in self.tracks), max(t[&quot;year&quot;] for t in self.tracks))
+        lon_all = np.concatenate([t[&quot;lon&quot;] for t in self.tracks])
+        self.lon_mid = float(np.median(lon_all))
+        for t in self.tracks:                                           # keep every track on the same side of the date line
+            t[&quot;lon&quot;] = t[&quot;lon&quot;] + 360.0 * np.round((self.lon_mid - np.median(t[&quot;lon&quot;])) / 360.0)
+        lat_all, lon_all = np.concatenate([t[&quot;lat&quot;] for t in self.tracks]), np.concatenate([t[&quot;lon&quot;] for t in self.tracks])
+        pt = K.parse_point(point)
+        if pt is not None:
+            lon_c = pt[1] + 360.0 * np.round((self.lon_mid - pt[1]) / 360.0)
+            box = K.point_box(pt[0], lon_c, float(span))
+            name = f&quot;round {abs(pt[0]):.1f}°{&#x27;N&#x27; if pt[0] &gt;= 0 else &#x27;S&#x27;}, {abs(pt[1]):.1f}°{&#x27;E&#x27; if pt[1] &gt;= 0 else &#x27;W&#x27;}&quot;
+        else:
+            w, e = np.percentile(lon_all, [0.3, 99.7])
+            s_, n = np.percentile(lat_all, [0.3, 99.7])
+            px, py = max((e - w) * 0.10, 3.0), max((n - s_) * 0.08, 3.0)
+            box, name = (w - px, e + px, max(s_ - py, -85), min(n + py, 85)), &quot;&quot;
+        self.place = dict(kind=&quot;region&quot;, name=name, box=box, iso=None, point=pt, key=study)
+        # ---- monthly travel: mean km a day of an animal with a track in that month
+        km_sum, day_sum = np.zeros(12), np.zeros(12)
+        for t in self.tracks:
+            step = PN.km(t[&quot;lat&quot;][:-1], t[&quot;lon&quot;][:-1], t[&quot;lat&quot;][1:], t[&quot;lon&quot;][1:])
+            mo = np.searchsorted(MONTH_START, t[&quot;doy&quot;][1:], side=&quot;right&quot;) - 1
+            np.add.at(km_sum, np.clip(mo, 0, 11), step)
+            np.add.at(day_sum, np.clip(mo, 0, 11), 1)
+            t[&quot;step&quot;] = np.concatenate([[step[0] if len(step) else 0.0], step])
+            t[&quot;total&quot;] = float(step.sum())
+        self.km_day = np.where(day_sum &gt; 0, km_sum / np.maximum(day_sum, 1), np.nan)
+        self.days_tracked = int(day_sum.sum())
+        self.longest = max(self.tracks, key=lambda t: t[&quot;total&quot;])
+        self.title = f&quot;A year of {self.s[&#x27;animal&#x27;]}: {self.n_animals} tagged animals, every tracked year on one calendar&quot;
+        self.subtitle = (f&quot;{self.s[&#x27;species&#x27;]}, tracked {self.years_seen[0]} to {self.years_seen[1]}. &quot;
+                         &quot;The lines glow where tracks pile up; the dots are the animals on this day of the year.&quot;)
+        self.stem = f&quot;animals_{study}&quot; + (f&quot;_{K.slug(str(years))}&quot; if yr else &quot;&quot;) + (f&quot;_{self.place[&#x27;key&#x27;]}&quot; if pt else &quot;&quot;)
+        self.poster_pos = float(self.steps - 1)
+        peak = int(np.nanargmax(self.km_day))
+        self.facts = dict(study=self.s[&quot;title&quot;], doi=self.s[&quot;doi&quot;], species=self.s[&quot;species&quot;], animals=self.n_animals, animal_years=len(self.tracks),
+                          tracked=list(self.years_seen), days_tracked=self.days_tracked,
+                          km_a_day_by_month={m: (None if not np.isfinite(v) else round(float(v), 1)) for m, v in zip(MONTHS, self.km_day)},
+                          busiest_month=MONTHS[peak], longest_track=dict(animal=self.longest[&quot;name&quot;], year=self.longest[&quot;year&quot;], km=round(self.longest[&quot;total&quot;])))
+        self.credits = [f&quot;Tracks: {self.s[&#x27;cite&#x27;]}; {self.s[&#x27;licence&#x27;]}&quot;, &quot;Coast and borders: Natural Earth (public domain)&quot;]
+        self._static = {}
+
+    def timeline(self, fast, fps):
+        return K.linear_timeline(self.steps, fps, (9.0 if fast else 19.0) * self.steps / 365.0 + 1.0, 1.5 if fast else 2.5)      # about 22 s for a year
+
+    def static(self, scale: float) -&gt; dict:
+        key = round(scale, 3)
+        if key in self._static:
+            return self._static[key]
+        w, h = int(round(K.MAP[2] * scale)), int(round(K.MAP[3] * scale))
+        g = K.fit_grid(self.place[&quot;box&quot;], w, h)
+        lines, _credits = K.boundary_layer(g, self.place, self.boundaries, k=scale, log=self.log)
+        # ---- every track as a dense string of points with the day it was laid down
+        xs, ys, ds, ws = [], [], [], []
+        for t in self.tracks:
+            x, y = g.xy(t[&quot;lon&quot;], t[&quot;lat&quot;])
+            n = len(x)
+            if n &lt; 2:
+                continue
+            seg = np.hypot(np.diff(x), np.diff(y))
+            for j in range(n - 1):
+                m = int(np.clip(np.ceil(seg[j] / 0.7), 1, 400))
+                f = (np.arange(m) + 0.5) / m
+                xs.append(x[j] + (x[j + 1] - x[j]) * f)
+                ys.append(y[j] + (y[j + 1] - y[j]) * f)
+                ds.append(t[&quot;doy&quot;][j] + f)
+                ws.append(np.full(m, max(seg[j], 0.35) / m))       # light per pixel of track; a resting animal still leaves a dot
+            t[&quot;x&quot;], t[&quot;y&quot;] = x / scale, y / scale
+        order = np.argsort(np.concatenate(ds))
+        st = dict(grid=g, ground=g.ground(), lines=lines, x=np.concatenate(xs)[order], y=np.concatenate(ys)[order],
+                  d=np.concatenate(ds)[order], w=np.concatenate(ws)[order].astype(np.float32),
+                  places=[(n, x / scale, y / scale) for n, x, y in K.places(g, 7, 170 * scale, 80 * scale)])
+        full = C.glow(np.c_[st[&quot;x&quot;], st[&quot;y&quot;]], st[&quot;w&quot;], (h, w), core=1.0 * scale, halo=4.5 * scale, halo_gain=0.5)
+        st[&quot;gain&quot;] = 2.2 / max(float(np.percentile(full[full &gt; 0], 99.0)), 1e-6)
+        self._static[key] = st
+        return st
+
+    def draw(self, pos: float, path, scale: float = 1.0):
+        st = self.static(scale)
+        g = st[&quot;grid&quot;]
+        day = self.d0 + float(pos)
+        n = int(np.searchsorted(st[&quot;d&quot;], day, side=&quot;right&quot;))            # the line is drawn up to the animal, never ahead of it
+        lo = int(np.searchsorted(st[&quot;d&quot;], self.d0, side=&quot;left&quot;))
+        buf = C.glow(np.c_[st[&quot;x&quot;][lo:n], st[&quot;y&quot;][lo:n]], st[&quot;w&quot;][lo:n], (g.h, g.w), core=1.0 * scale, halo=4.5 * scale, halo_gain=0.5)
+        lum = C.tone(buf, st[&quot;gain&quot;])
+        img = st[&quot;ground&quot;] * 0.82
+        img = np.clip(img * (1 - 0.7 * lum[..., None]) + _track_cmap()(lum)[..., :3].astype(np.float32) * lum[..., None], 0, 1)
+        img = K.put(img, st[&quot;lines&quot;])
+        fig, ax = C.canvas(K.W, K.H, scale=scale)
+        K.header(ax, self.title, self.subtitle)
+        C.show(ax, img, K.MAP[0], K.MAP[1], K.MAP[2], K.MAP[3])
+        K.map_frame(ax)
+        K.label_places(ax, st[&quot;places&quot;], size=16, colour=&quot;#b9c2d6&quot;, dot=&quot;#b9c2d6&quot;)
+        # ---- the animals of this day: a dot, and a short tail of the last ten days
+        here, moving = 0, 0
+        for t in self.tracks:
+            if not (t[&quot;doy&quot;][0] &lt;= day &lt;= t[&quot;doy&quot;][-1]):
+                continue
+            here += 1
+            x, y = float(np.interp(day, t[&quot;doy&quot;], t[&quot;x&quot;])), float(np.interp(day, t[&quot;doy&quot;], t[&quot;y&quot;]))
+            moving += float(np.interp(day, t[&quot;doy&quot;], t[&quot;step&quot;])) &gt;= self.s[&quot;fast_km&quot;]
+            if not (0 &lt; x &lt; K.MAP[2] and 0 &lt; y &lt; K.MAP[3]):
+                continue
+            tail = (t[&quot;doy&quot;] &gt;= day - 10) &amp; (t[&quot;doy&quot;] &lt;= day)
+            tx, ty = np.append(t[&quot;x&quot;][tail], x), np.append(t[&quot;y&quot;][tail], y)
+            ok = (tx &gt; 0) &amp; (tx &lt; K.MAP[2]) &amp; (ty &gt; 0) &amp; (ty &lt; K.MAP[3])
+            a = float(np.clip((day - t[&quot;doy&quot;][0]) / 3.0, 0.15, 1.0) * np.clip((t[&quot;doy&quot;][-1] - day) / 3.0 + 0.15, 0.15, 1.0))   # a dot fades in and out
+            ax.plot(K.MAP[0] + tx[ok], K.MAP[1] + ty[ok], color=&quot;#fff6d8&quot;, lw=1.6, alpha=0.75 * a, zorder=7, solid_capstyle=&quot;round&quot;)
+            ax.plot([K.MAP[0] + x], [K.MAP[1] + y], &quot;o&quot;, ms=6.5, color=&quot;#fff6d8&quot;, mec=&quot;#0b1020&quot;, mew=0.8, alpha=a, zorder=8)
+        lt = self.longest
+        if lt[&quot;doy&quot;][0] &lt;= day &lt;= lt[&quot;doy&quot;][-1]:                           # the longest traveller: a ring and where it is now
+            x, y = float(np.interp(day, lt[&quot;doy&quot;], lt[&quot;x&quot;])), float(np.interp(day, lt[&quot;doy&quot;], lt[&quot;y&quot;]))
+            la, lon = float(np.interp(day, lt[&quot;doy&quot;], lt[&quot;lat&quot;])), float(np.interp(day, lt[&quot;doy&quot;], lt[&quot;lon&quot;]))
+            if 0 &lt; x &lt; K.MAP[2] and 0 &lt; y &lt; K.MAP[3]:
+                ax.plot([K.MAP[0] + x], [K.MAP[1] + y], &quot;o&quot;, ms=19, mfc=&quot;none&quot;, mec=C.AMBER, mew=2.0, zorder=9)
+                where = PN.now_over(la, ((lon + 180) % 360) - 180)
+                lab = f&quot;{self.s[&#x27;singular&#x27;].capitalize()} “{lt[&#x27;name&#x27;]}”, {lt[&#x27;year&#x27;]}: {where[&#x27;text&#x27;]}&quot;
+                lab = lab if len(lab) &lt; 64 else lab[:62] + &quot;…&quot;
+                right = x &lt; K.MAP[2] - 18 - len(lab) * 8.6
+                C.halo(C.text(ax, K.MAP[0] + x + (18 if right else -18), K.MAP[1] + y - 16, lab, 17,
+                              colour=C.AMBER, ha=&quot;left&quot; if right else &quot;right&quot;, zorder=10), 3.0)
+        mo = int(np.clip(np.searchsorted(MONTH_START, day, side=&quot;right&quot;) - 1, 0, 11))
+        dom = int(day - MONTH_START[mo]) + 1
+        y0 = K.clock(ax, f&quot;{dom} {MONTHS[mo]}&quot;, &quot;day of the year; every tracked year is laid on this one calendar&quot;)
+        y0 = K.counter(ax, f&quot;{here} of {len(self.tracks)}&quot;, f&quot;tracks have a position on this day ({self.n_animals} animals, {len(self.tracks)} animal-years)&quot;, y0 + 6)
+        y0 = K.counter(ax, f&quot;{moving:.0f}&quot;, f&quot;of them travel more than {self.s[&#x27;fast_km&#x27;]:.0f} km a day now&quot;, y0)
+        K.bar_chart(ax, y0 + 64, 150, [m[0] for m in MONTHS], np.nan_to_num(self.km_day), float(np.clip((day - 15.2) / 30.44, 0, 11)),
+                    &quot;How far one animal travels a day, by month (km)&quot;, fmt=&quot;{:.0f} km&quot;, grow=False)
+        yb = y0 + 64 + 150 + 70
+        K.colourbar(ax, yb, _track_cmap(), 0, 1, [], &quot;Brightness: how much track passed here so far this year&quot;)
+        from .population import _relabel
+
+        _relabel(ax, yb, [&quot;one track&quot;, &quot;many tracks&quot;], [0.0, 1.0])
+        K.notes(ax, [(&quot;note&quot;, &quot;Not literal: years are folded onto one calendar, so animals of different years fly together here. One position &quot;
+                      &quot;a day; gaps of up to six days are joined by straight lines. A few tagged animals are not the whole species; a month without a bar had no tracked animal.&quot;),
+                     (&quot;data&quot;, &quot;; &quot;.join(self.credits))], size=15)
+        return K.finish(fig, ax, path, self.author)
+
+
+def _track_cmap():
+    from matplotlib.colors import LinearSegmentedColormap
+
+    return LinearSegmentedColormap.from_list(&quot;tracks&quot;, [&quot;#0f2a33&quot;, &quot;#136b6b&quot;, &quot;#35b58a&quot;, &quot;#c9ea8a&quot;, &quot;#fffbe0&quot;], N=256)
+
+
+def build(log=print, **params) -&gt; Animals:
+    return Animals(log=log, **params)
+</code></pre></details>
+<p class="what" style="font-size:14.5px;color:var(--muted);margin-top:12px">The shared pieces (frame, charts, the frame workers, the JSON record) are in <a href="https://github.com/shammun/gis-map-tutorials/blob/main/gismaps/themes/core.py" target="_blank" rel="noopener">gismaps/themes/core.py</a>.</p>
+</div>
+</article>
+</div></section>
+<div class="wrap"><div class="btns back"><a class="btn" href="explore-animals.html">← Animal movement</a><a class="btn" href="explore-themes.html">World in motion</a></div></div>
+</main>
+<footer id="about"><div class="wrap">
+<p><strong>Maps and code by Shammunul Islam.</strong> All maps, videos and code on this site are my own work on open data.</p>
+<p>Code: MIT licence. Data: each source keeps its own licence (listed on every page). Maps and videos may be reused with the credit lines they carry.</p>
+<p><a href="index.html" style="display:inline-flex;align-items:center;min-height:44px;margin-right:18px">← Back to the gallery</a><a href="https://github.com/shammun/gis-map-tutorials" style="display:inline-flex;align-items:center;min-height:44px">github.com/shammun/gis-map-tutorials</a></p>
+</div></footer>
+</body>
+</html>

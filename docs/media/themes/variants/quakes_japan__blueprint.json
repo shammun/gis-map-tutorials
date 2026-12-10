@@ -1,0 +1,106 @@
+{
+ "topic": "quakes",
+ "preset": "japan",
+ "theme": "blueprint",
+ "command": "python -m gismaps.themes quakes make --preset japan --theme blueprint --outputs poster,gif,video --full",
+ "python": "from gismaps import themes\nmade = themes.make(\"quakes\", preset=\"japan\", theme=\"blueprint\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)",
+ "poster_px": [
+  3840,
+  2160
+ ],
+ "film": "quick size (1280 x 720); the command with --full makes it 1920 x 1080",
+ "drawn_by": "the topic's own layout in the colours of the theme (gismaps.themes.native_look)",
+ "files": {
+  "poster": "quakes_japan__blueprint.jpg"
+ },
+ "studio": {
+  "topic": "quakes",
+  "preset": "japan",
+  "parameters": {
+   "region": "Japan",
+   "point": "",
+   "radius_km": 800.0,
+   "years": "1973-2026",
+   "min_magnitude": 5.5,
+   "boundaries": "default",
+   "author": "Shammunul Islam"
+  },
+  "full_size": true,
+  "install": "pip install \"gismaps[themes] @ git+https://github.com/shammun/gis-map-tutorials\"",
+  "command": "python -m gismaps.themes quakes make --preset japan --theme blueprint --outputs poster --full",
+  "python": "from gismaps import themes\n\nmade = themes.make('quakes', preset='japan', theme='blueprint', outputs=('poster',), fast=False)\nprint(made[\"poster\"], made[\"video\"], made[\"gif\"])",
+  "gismaps_version": "0.1.0",
+  "title": "Earthquakes of magnitude 5.5 and above: Japan, 1973 to 2026",
+  "author": "Shammunul Islam",
+  "credit_line": "Map created by Shammunul Islam",
+  "facts": {
+   "place": "Japan",
+   "years": [
+    1973,
+    2026
+   ],
+   "last_day": "2026-10-31",
+   "data_version": "USGS ComCat, read 2026-11-20; newest earthquake drawn 2026-10-31",
+   "min_magnitude": 5.5,
+   "earthquakes": 1412,
+   "mean_per_year": 26.2,
+   "busiest_year": {
+    "year": 2011,
+    "count": 268
+   },
+   "largest": [
+    {
+     "magnitude": 9.1,
+     "day": "2011-03-11",
+     "place": "2011 Great Tohoku Earthquake, Japan",
+     "lat": 38.297000885009766,
+     "lon": 142.3730010986328
+    },
+    {
+     "magnitude": 8.2,
+     "day": "2003-09-25",
+     "place": "2003 Tokachi-Oki Earthquake",
+     "lat": 41.814998626708984,
+     "lon": 143.91000366210938
+    },
+    {
+     "magnitude": 7.9,
+     "day": "2011-03-11",
+     "place": "47 km E of ?arai, Japan",
+     "lat": 36.28099822998047,
+     "lon": 141.11099243164062
+    },
+    {
+     "magnitude": 7.8,
+     "day": "1994-12-28",
+     "place": "off the east coast of Honshu, Japan",
+     "lat": 40.525001525878906,
+     "lon": 143.41900634765625
+    },
+    {
+     "magnitude": 7.7,
+     "day": "1973-06-17",
+     "place": "19 km ESE of Nemuro, Japan",
+     "lat": 43.233001708984375,
+     "lon": 145.78500366210938
+    },
+    {
+     "magnitude": 7.7,
+     "day": "1978-06-12",
+     "place": "68 km ESE of Ishinomaki, Japan",
+     "lat": 38.189998626708984,
+     "lon": 142.0279998779297
+    }
+   ]
+  },
+  "credits": [
+   "Earthquakes: ANSS Comprehensive Catalog (ComCat), U.S. Geological Survey (public domain)",
+   "Coast and borders: Natural Earth (public domain)",
+   "Boundaries: geoBoundaries (JPN ADM2, CC BY-SA 2.0)"
+  ],
+  "look": {
+   "theme": "blueprint",
+   "drawn_by": "the topic's own layout in the colours of the theme (gismaps.themes.native_look)"
+  }
+ }
+}

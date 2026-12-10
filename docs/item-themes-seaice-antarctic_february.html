@@ -1,0 +1,746 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antarctic sea ice at its summer minimum, every February since 1979 · GIS map tutorials</title>
+<meta name="description" content="Little trend for decades, then the four lowest Februaries of the record, 2022 to 2025.">
+<meta name="author" content="Shammunul Islam">
+<link rel="icon" href="data:,">
+<meta property="og:title" content="Antarctic sea ice at its summer minimum, every February since 1979 · GIS map tutorials">
+<meta property="og:description" content="Little trend for decades, then the four lowest Februaries of the record, 2022 to 2025.">
+<meta property="og:image" content="https://shammun.github.io/gis-map-tutorials/media/themes/seaice_antarctic_february_800.jpg">
+<style>
+:root{--bg:#0b1020;--bg2:#0e1528;--panel:#111a30;--line:#24304f;--ink:#f1ede4;--soft:#d9d4c7;--muted:#9aa3b8;
+--amber:#f2b33d;--orange:#e8833a;--teal:#2aa198;--serif:Georgia,"DejaVu Serif","Times New Roman",serif;
+--sans:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,"DejaVu Sans",sans-serif;
+--mono:Consolas,"SFMono-Regular",Menlo,"DejaVu Sans Mono",monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;
+-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+img,video{max-width:100%;height:auto}
+a{color:var(--amber);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+nav{position:sticky;top:0;z-index:1000;background:rgba(11,16,32,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:6px;min-height:48px}
+nav .brand{font-family:var(--serif);font-weight:bold;font-size:17px;color:var(--ink);white-space:nowrap;padding:12px 8px 12px 0}
+nav .links{display:flex;gap:2px;margin-left:auto;min-width:0;font-size:15px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+nav .links::-webkit-scrollbar{display:none}
+nav .links a{color:var(--muted);padding:13px 10px;display:inline-block}
+nav .links a:hover{color:var(--ink);text-decoration:none}
+header.hero{padding:44px 0 36px;border-bottom:1px solid var(--line);
+background:radial-gradient(1100px 420px at 78% -10%,rgba(242,179,61,.13),transparent 60%),
+radial-gradient(900px 380px at 8% 0%,rgba(42,161,152,.10),transparent 60%)}
+.eyebrow{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+h1{font-family:var(--serif);font-size:clamp(34px,6.2vw,72px);line-height:1.06;margin:0 0 18px;font-weight:bold;letter-spacing:-.01em}
+h1 em{color:var(--orange);font-style:italic}
+.lede{font-family:var(--serif);font-style:italic;font-size:clamp(18px,2.1vw,24px);color:var(--soft);max-width:860px;margin:0 0 16px}
+.intro{max-width:820px;color:var(--soft);margin:0 0 12px}
+.stats{display:flex;flex-wrap:wrap;gap:12px 26px;margin:24px 0 0;padding:0;list-style:none;color:var(--muted);font-size:15px}
+.stats b{display:block;font-family:var(--serif);font-size:28px;color:var(--amber);font-weight:bold;line-height:1.1}
+section{padding:44px 0 10px}
+section h2{font-family:var(--serif);font-size:clamp(26px,3.6vw,42px);margin:0 0 10px;line-height:1.15}
+section .sub{color:var(--soft);max-width:840px;margin:0 0 12px}
+.strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;margin:20px 0 4px}
+.strip a{display:block;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel);aspect-ratio:16/10;min-height:44px}
+.strip img{width:100%;height:100%;object-fit:cover;display:block}
+.card{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;padding:30px 0;border-top:1px solid var(--line)}
+.card>div{min-width:0}
+.media figure{margin:0 0 14px}
+.media img.poster,.media video{width:100%;display:block;border-radius:10px;border:1px solid var(--line);background:#05070d}
+.media figcaption{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.media .under{display:flex;flex-wrap:wrap;gap:0 4px;font-size:14.5px}
+.media .under a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px 0 0}
+.card.portrait .media{max-width:520px}
+.kicker{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin:2px 0 8px}
+.card h3{font-family:var(--serif);font-size:clamp(24px,2.7vw,34px);line-height:1.15;margin:0 0 12px}
+.card p.what{color:var(--soft);margin:0 0 16px}
+.card h4{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:18px 0 8px;font-weight:600}
+ul.data{margin:0;padding:0;list-style:none;font-size:15px;color:var(--soft)}
+ul.data li{padding:0 0 8px}
+ul.data .lic{display:block;color:var(--muted);font-size:14px}
+ol.steps{margin:0;padding:0 0 0 22px;color:var(--soft);font-size:15.5px}
+ol.steps li{padding:0 0 7px}
+ol.steps li::marker{color:var(--teal);font-weight:700}
+p.tools{font-size:15px;color:var(--soft);margin:0}
+p.note{font-size:15px;color:var(--ink);background:#1b2440;border-left:4px solid var(--orange);padding:10px 12px;border-radius:4px;margin:14px 0 0}
+ul.credits{margin:0;padding:0;list-style:none;font-size:14px;color:var(--muted)}
+ul.credits li.author{color:var(--ink);font-weight:600;font-size:15px}
+pre{background:#070b17;border:1px solid var(--line);border-radius:8px;padding:12px 14px;overflow-x:auto;font-size:13.5px;
+line-height:1.5;color:#dfe6f5;font-family:var(--mono);margin:8px 0 0;max-width:100%;-webkit-overflow-scrolling:touch}
+code{font-family:var(--mono);font-size:.92em;color:#e9dfc6;overflow-wrap:anywhere}
+pre code{overflow-wrap:normal}
+details{border:1px solid var(--line);border-radius:8px;margin:14px 0 0;background:var(--panel)}
+details summary{cursor:pointer;min-height:44px;display:flex;flex-wrap:wrap;align-items:center;padding:8px 14px;font-size:15px;color:var(--ink);list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"▸";color:var(--amber);margin-right:10px}
+details[open] summary::before{content:"▾"}
+details pre{margin:0;border:0;border-top:1px solid var(--line);border-radius:0 0 8px 8px;max-height:70vh;overflow:auto}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border-radius:999px;
+border:1px solid var(--line);color:var(--ink);font-size:15px;background:var(--panel);font-family:var(--sans);cursor:pointer}
+.btn:hover{border-color:var(--amber);text-decoration:none;background:#16213d}
+.btn.primary{background:var(--amber);border-color:var(--amber);color:#1a1405;font-weight:700;font-size:16px;width:100%;min-height:52px}
+.btn.primary:hover{background:#ffc655}
+.tut{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:20px 0 0}
+.tut article{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:16px 16px 6px}
+.tut .n{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+.tut h3{font-family:var(--serif);font-size:20px;margin:4px 0 6px;line-height:1.25}
+.tut p{font-size:15px;color:var(--soft);margin:0 0 4px}
+.tut .l{display:flex;flex-wrap:wrap;gap:0 6px;font-size:15px}
+.tut .l a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px 0 0}
+.two{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.two>div{min-width:0}
+.two h3{font-family:var(--serif);font-size:21px;margin:0 0 8px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin-top:8px;min-width:560px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase}
+td{color:var(--soft)}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+#citymap{width:100%;height:60vh;min-height:320px;border-radius:10px;border:1px solid var(--line);background:#0e1528;margin:12px 0;z-index:1}
+.form{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:14px 0 0}
+.form label{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block;margin:0 0 4px}
+.form select,.form input[type=text]{width:100%;min-height:46px;border-radius:8px;border:1px solid var(--line);background:#070b17;
+color:var(--ink);font-size:16px;padding:0 12px;font-family:var(--sans)}
+.row{display:flex;gap:8px}
+.row input{flex:1;min-width:0}
+.checks{display:flex;flex-wrap:wrap;gap:6px 18px}
+.checks label{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:16px;text-transform:none;letter-spacing:0;color:var(--ink);margin:0}
+.checks input{width:22px;height:22px;accent-color:var(--amber)}
+#chosen{font-size:17px;color:var(--ink);margin:10px 0 0;font-weight:600}
+footer{margin-top:44px;border-top:1px solid var(--line);background:var(--bg2);padding:32px 0 48px;color:var(--muted);font-size:15px}
+footer p{max-width:900px;margin:0 0 10px}
+footer strong{color:var(--ink)}
+@media (min-width:720px){
+ .wrap{padding:0 28px}
+ body{font-size:17px}
+ header.hero{padding:76px 0 52px}
+ section{padding:64px 0 20px}
+ .card{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:36px;padding:42px 0;align-items:start}
+ .card.portrait{grid-template-columns:minmax(0,.8fr) minmax(0,1fr)}
+ .card.portrait .media{max-width:none}
+ .media{position:sticky;top:64px}
+ .btn.primary{width:auto}
+ .tut{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+ .two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .strip{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+ .form{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .form .wide{grid-column:1 / -1}
+ table{min-width:0}
+}
+
+.crumbs{font-size:14.5px;color:var(--muted);padding:14px 0 0;display:flex;flex-wrap:wrap;gap:0 8px;align-items:center}
+.crumbs a{display:inline-flex;align-items:center;min-height:44px;color:var(--amber)}
+.tiles{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin:22px 0 6px}
+.tile{display:block;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg2);color:var(--ink);min-width:0}
+.tile:hover{border-color:var(--amber);text-decoration:none}
+.tile .im{aspect-ratio:16/10;background:#05070d;overflow:hidden}
+.tile img{width:100%;height:100%;object-fit:cover;display:block}
+.tile.tall .im{aspect-ratio:16/13}
+.tile .tx{padding:12px 14px 14px}
+.tile .k{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin:0 0 4px}
+.tile h3{font-family:var(--serif);font-size:20px;line-height:1.2;margin:0 0 4px}
+.tile p{margin:0;color:var(--soft);font-size:15px;line-height:1.45}
+.feature{border:1px solid #3d3520;border-radius:14px;background:linear-gradient(180deg,rgba(242,179,61,.10),rgba(242,179,61,.02));padding:20px 18px 18px;margin-top:8px}
+.feature h2{margin-top:0}
+.feature .nums{display:flex;flex-wrap:wrap;gap:10px 26px;margin:14px 0 4px;padding:0;list-style:none;color:var(--muted);font-size:15px}
+.feature .nums b{display:block;font-family:var(--serif);font-size:26px;color:var(--amber);line-height:1.1}
+.back{margin:26px 0 0}
+.vars{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;margin:18px 0 10px}
+.var{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;border-top:1px solid var(--line);padding-top:18px}
+.var>div{min-width:0}
+.var h3{font-family:var(--serif);font-size:22px;margin:0 0 8px}
+.var p.what{margin:0 0 10px;color:var(--soft)}
+@media (min-width:481px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:860px){.var{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:26px}}
+@media (min-width:980px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}.tiles.four{grid-template-columns:repeat(4,minmax(0,1fr))}.feature{padding:28px 28px 24px}}
+
+.pick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+.pick>div{min-width:0}
+label.t{display:block;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.pick select,.pick input[type=text],.pick input[type=number]{width:100%;min-height:46px;background:var(--panel);color:var(--ink);
+border:1px solid var(--line);border-radius:8px;padding:0 12px;font-size:16px;font-family:var(--sans)}
+#xmap{height:340px;border:1px solid var(--line);border-radius:10px;margin-top:14px;background:var(--panel);z-index:1}
+#xlist{max-height:320px;overflow-y:auto;border:1px solid var(--line);border-radius:10px;margin-top:12px;background:var(--bg2)}
+#xlist button{display:flex;gap:8px;justify-content:space-between;align-items:center;width:100%;min-height:46px;padding:6px 12px;
+background:none;border:0;border-bottom:1px solid var(--line);color:var(--ink);font-size:15.5px;text-align:left;cursor:pointer;font-family:var(--sans)}
+#xlist button.on{background:rgba(242,179,61,.16)}
+#xlist button span.m{color:var(--muted);font-size:13.5px;text-align:right}
+#xcount,#xchosen,#xmsg{color:var(--soft);margin:10px 0 0;min-height:1.2em}
+.ticks{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.ticks label{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 12px;border:1px solid var(--line);
+border-radius:8px;background:var(--panel);font-size:15.5px;cursor:pointer}
+.ticks input{width:20px;height:20px;accent-color:var(--amber)}
+h4.s{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:22px 0 0}
+ul.choose{margin:10px 0 0;padding:0 0 0 20px;color:var(--soft)}
+ul.choose li{padding:0 0 4px}
+.open{font-size:18px!important;padding:14px 26px!important;min-height:56px!important}
+nav .links a.here{color:var(--ink)}
+@media (max-width:860px){.pick{grid-template-columns:repeat(2,minmax(0,1fr))}#xmap{height:300px}}
+@media (max-width:420px){.pick{grid-template-columns:minmax(0,1fr)}}
+
+.facts{display:flex;flex-wrap:wrap;gap:10px 26px;margin:6px 0 14px;padding:0;list-style:none;color:var(--muted);font-size:15px}
+.facts b{display:block;font-family:var(--serif);font-size:24px;color:var(--amber);line-height:1.15}
+.gifbox img{width:100%;max-width:520px;border-radius:10px;border:1px solid var(--line);display:block}
+.looks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.look{display:block;position:relative;border:2px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel);cursor:pointer;min-height:44px}
+.look img{width:100%;height:auto;display:block}
+.look span{display:block;padding:8px 10px 10px 38px;font-size:15px;min-height:44px}
+.look input{position:absolute;left:10px;bottom:11px;width:20px;height:20px;accent-color:var(--amber)}
+.look:has(input:checked){border-color:var(--amber)}
+@media (min-width:720px){.looks{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:1100px){.looks{grid-template-columns:repeat(5,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="brand" href="index.html">GIS map tutorials</a>
+<div class="links"><a href="index.html">Home</a><a href="explore-themes.html">World in motion</a><a href="explore-population.html">Population</a><a href="explore-economy.html">Economy</a><a href="explore-animals.html">Animals</a><a href="explore-polar-vortex.html">Polar vortex</a><a href="explore-sea-ice.html" class=here>Sea ice</a><a href="explore-earthquakes.html">Earthquakes</a><a href="https://github.com/shammun/gis-map-tutorials" target="_blank" rel="noopener">GitHub</a></div></div></nav>
+<div class="wrap"><div class="crumbs"><a href="index.html">Gallery</a><span>›</span><a href="explore-themes.html">World in motion</a><span>›</span><a href="explore-sea-ice.html">Sea ice</a><span>›</span><span>Antarctic sea ice at its summer minimum, every February since 1979</span></div></div>
+<main>
+<section style="padding-top:8px"><div class="wrap">
+<article class="card" id="seaice-antarctic_february">
+<div class="media">
+<figure><figcaption>The poster (tap for full size)</figcaption><a id="v_plink" href="media/themes/seaice_antarctic_february.jpg"><img id="v_poster" class="poster" width="800" height="450" src="media/themes/seaice_antarctic_february_800.jpg" alt="Antarctic sea ice at its summer minimum, every February since 1979: the poster"></a></figure>
+<figure><figcaption id="v_vcap">The video</figcaption><video id="v_video" controls muted loop playsinline preload="none" poster="media/themes/seaice_antarctic_february_800.jpg" width="800" height="450"><source src="media/themes/seaice_antarctic_february.mp4" type="video/mp4"></video></figure>
+<figure id="v_giffig" style="display:none"><figcaption>The GIF</figcaption><img id="v_gif" class="poster" width="640" height="360" alt="Antarctic sea ice at its summer minimum, every February since 1979: the GIF"></figure>
+<div class="under"><a id="v_l_jpg" href="media/themes/seaice_antarctic_february.jpg">Poster, full size (JPG)</a><a id="v_l_mp4" href="media/themes/seaice_antarctic_february.mp4">Video (MP4)</a><a id="v_l_gif" href="media/themes/seaice_antarctic_february.gif">GIF</a><a id="v_l_json" href="media/themes/seaice_antarctic_february.json">Recorded parameters (JSON)</a></div>
+<h4 style="margin-top:14px">Looks: pick one by its picture</h4><p class="what" style="font-size:14.5px;color:var(--muted)">The same map in its own look and in 5 themes. Tap one: the poster changes (and the film and GIF, where that look has one), and so do the command and the Python call below (the only difference is <code>--theme</code>; the command makes the poster, the GIF and the film of that look on your machine).</p><div class="looks" style="grid-template-columns:repeat(2,minmax(0,1fr))"><label class="look"><input type="radio" name="v_look" value="0" checked><img loading="lazy" width="320" height="180" src="media/themes/seaice_antarctic_february_800.jpg" alt="This map in the look own look"><span>own look</span></label><label class="look"><input type="radio" name="v_look" value="1"><img loading="lazy" width="320" height="180" src="media/themes/variants/seaice_antarctic_february__ocean_deep_480.jpg" alt="This map in the look ocean_deep"><span>ocean deep</span></label><label class="look"><input type="radio" name="v_look" value="2"><img loading="lazy" width="320" height="180" src="media/themes/variants/seaice_antarctic_february__night_satellite_480.jpg" alt="This map in the look night_satellite"><span>night satellite</span></label><label class="look"><input type="radio" name="v_look" value="3"><img loading="lazy" width="320" height="180" src="media/themes/variants/seaice_antarctic_february__chalkboard_480.jpg" alt="This map in the look chalkboard"><span>chalkboard</span></label><label class="look"><input type="radio" name="v_look" value="4"><img loading="lazy" width="320" height="180" src="media/themes/variants/seaice_antarctic_february__blueprint_480.jpg" alt="This map in the look blueprint"><span>blueprint</span></label><label class="look"><input type="radio" name="v_look" value="5"><img loading="lazy" width="320" height="180" src="media/themes/variants/seaice_antarctic_february__risograph_dark_480.jpg" alt="This map in the look risograph_dark"><span>risograph dark</span></label></div><script type="application/json" id="v_data">[{"theme": "", "poster": "media/themes/seaice_antarctic_february.jpg", "small": "media/themes/seaice_antarctic_february_800.jpg", "video": "media/themes/seaice_antarctic_february.mp4", "gif": "media/themes/seaice_antarctic_february.gif", "json": "media/themes/seaice_antarctic_february.json", "command": "python -m gismaps.themes seaice make --preset antarctic_february --outputs poster,gif,video --full", "python": "from gismaps import themes\n\nmade = themes.make('seaice', preset='antarctic_february', outputs=('poster', 'gif', 'video'), fast=False)\nprint(made[\"poster\"], made[\"video\"], made[\"gif\"])", "cap": "The video"}, {"theme": "ocean_deep", "poster": "media/themes/variants/seaice_antarctic_february__ocean_deep.jpg", "small": "media/themes/variants/seaice_antarctic_february__ocean_deep.jpg", "video": "", "gif": "", "json": "media/themes/variants/seaice_antarctic_february__ocean_deep.json", "command": "python -m gismaps.themes seaice make --preset antarctic_february --theme ocean_deep --outputs poster,gif,video --full", "python": "from gismaps import themes\nmade = themes.make(\"seaice\", preset=\"antarctic_february\", theme=\"ocean_deep\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)", "cap": "The video (quick size, 1280 \u00d7 720; the command below makes it 1920 \u00d7 1080)"}, {"theme": "night_satellite", "poster": "media/themes/variants/seaice_antarctic_february__night_satellite.jpg", "small": "media/themes/variants/seaice_antarctic_february__night_satellite.jpg", "video": "", "gif": "", "json": "media/themes/variants/seaice_antarctic_february__night_satellite.json", "command": "python -m gismaps.themes seaice make --preset antarctic_february --theme night_satellite --outputs poster,gif,video --full", "python": "from gismaps import themes\nmade = themes.make(\"seaice\", preset=\"antarctic_february\", theme=\"night_satellite\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)", "cap": "The video (quick size, 1280 \u00d7 720; the command below makes it 1920 \u00d7 1080)"}, {"theme": "chalkboard", "poster": "media/themes/variants/seaice_antarctic_february__chalkboard.jpg", "small": "media/themes/variants/seaice_antarctic_february__chalkboard.jpg", "video": "", "gif": "", "json": "media/themes/variants/seaice_antarctic_february__chalkboard.json", "command": "python -m gismaps.themes seaice make --preset antarctic_february --theme chalkboard --outputs poster,gif,video --full", "python": "from gismaps import themes\nmade = themes.make(\"seaice\", preset=\"antarctic_february\", theme=\"chalkboard\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)", "cap": "The video (quick size, 1280 \u00d7 720; the command below makes it 1920 \u00d7 1080)"}, {"theme": "blueprint", "poster": "media/themes/variants/seaice_antarctic_february__blueprint.jpg", "small": "media/themes/variants/seaice_antarctic_february__blueprint.jpg", "video": "", "gif": "", "json": "media/themes/variants/seaice_antarctic_february__blueprint.json", "command": "python -m gismaps.themes seaice make --preset antarctic_february --theme blueprint --outputs poster,gif,video --full", "python": "from gismaps import themes\nmade = themes.make(\"seaice\", preset=\"antarctic_february\", theme=\"blueprint\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)", "cap": "The video (quick size, 1280 \u00d7 720; the command below makes it 1920 \u00d7 1080)"}, {"theme": "risograph_dark", "poster": "media/themes/variants/seaice_antarctic_february__risograph_dark.jpg", "small": "media/themes/variants/seaice_antarctic_february__risograph_dark.jpg", "video": "", "gif": "", "json": "media/themes/variants/seaice_antarctic_february__risograph_dark.json", "command": "python -m gismaps.themes seaice make --preset antarctic_february --theme risograph_dark --outputs poster,gif,video --full", "python": "from gismaps import themes\nmade = themes.make(\"seaice\", preset=\"antarctic_february\", theme=\"risograph_dark\", outputs=(\"poster\", \"gif\", \"video\"), fast=False)", "cap": "The video (quick size, 1280 \u00d7 720; the command below makes it 1920 \u00d7 1080)"}]</script><script>(function(){
+  var V = JSON.parse(document.getElementById("v_data").textContent), $ = function(i){ return document.getElementById(i); };
+  function show(i){ var d = V[i], v = $("v_video");
+    $("v_poster").src = d.small; $("v_plink").href = d.poster; $("v_l_jpg").href = d.poster; $("v_l_mp4").href = d.video; $("v_l_json").href = d.json;
+    if($("v_l_gif")){ $("v_l_gif").href = d.gif || "#"; $("v_l_gif").style.display = d.gif ? "" : "none"; }
+    v.pause(); v.parentNode.style.display = d.video ? "" : "none"; $("v_l_mp4").style.display = d.video ? "" : "none";
+    if(d.video){ v.poster = d.small; v.querySelector("source").src = d.video; v.load(); } $("v_vcap").textContent = d.cap;
+    $("v_giffig").style.display = (d.theme && d.gif) ? "" : "none"; if(d.theme && d.gif){ $("v_gif").src = d.gif; }
+    $("v_cmd").textContent = d.command; $("v_py").textContent = d.python;
+    $("v_own_only").style.display = $("v_own_only2").style.display = d.theme ? "none" : ""; $("v_theme_only").style.display = d.theme ? "" : "none"; }
+  [].forEach.call(document.querySelectorAll('input[name="v_look"]'), function(x){ x.addEventListener("change", function(){ show(+x.value); }); });
+})();</script>
+</div>
+<div class="text">
+<p class="kicker">World in motion · Sea ice</p>
+<h3>Antarctic sea ice at its summer minimum, every February since 1979</h3>
+<ul class="facts"><li><b>3.14</b>million km², 1979</li><li><b>1.98</b>the least, 2023</li><li><b>−0.07</b>million km² per decade</li></ul>
+<p class="what">The mean ice concentration of every February from 1979 to 2026, in the polar projection of the data. The amber line is where the ice edge (15 % ice) lay in February 1979; the poster shows the year with the least ice.</p><p class="what">The index gives 3.14 million km² of ice extent for February 1979 and 2.91 for 2026. The least was 1.98 million km² in 2023, the most 3.89 in 2008. A straight line through all the years falls by 0.07 million km² per decade (2 % of the first ten years&#x27; mean).</p>
+<p class="note">A monthly mean, not one day. Extent counts every cell with at least 15 % ice as ice, so it is larger than the ice area. From 2025 the index is made from a newer sensor (AMSR2).</p>
+<div class="btns"><a class="btn primary" href="https://colab.research.google.com/github/shammun/gis-map-tutorials/blob/main/tutorials/themes/05_sea_ice_colab.ipynb" target="_blank" rel="noopener">Reproduce this: Open in Colab</a>
+<a class="btn" href="https://colab.research.google.com/github/shammun/gis-map-tutorials/blob/main/tutorials/themes/07_world_custom_colab.ipynb" target="_blank" rel="noopener">Make your own: Open in Colab</a>
+<a class="btn" href="explore-sea-ice.html#make">Set up your own here</a> <a class="btn" href="tutorials/05_sea_ice.html">Read the notebook</a></div>
+<h4>Make this one again</h4>
+<p class="what" style="font-size:15px">1 · Install (Python 3.10 or newer; no key, no account):</p>
+<pre>pip install &quot;gismaps[themes] @ git+https://github.com/shammun/gis-map-tutorials&quot;</pre>
+<p class="what" style="font-size:15px;margin-top:10px">2 · One command makes the poster, the GIF and the video of this page:</p>
+<pre id="v_cmd">python -m gismaps.themes seaice make --preset antarctic_february --outputs poster,gif,video --full</pre>
+<div id="v_own_only"><p class="what" style="font-size:15px;margin-top:10px">The same as the tutorial script of the repository (from a clone):</p>
+<pre>python tutorials/themes/05_sea_ice.py --preset antarctic_february --outputs poster,gif,video --full --data recorded</pre></div>
+<p class="what" style="font-size:15px;margin-top:10px">In Python:</p>
+<pre id="v_py">from gismaps import themes
+
+made = themes.make(&#x27;seaice&#x27;, preset=&#x27;antarctic_february&#x27;, outputs=(&#x27;poster&#x27;, &#x27;gif&#x27;, &#x27;video&#x27;), fast=False)
+print(made[&quot;poster&quot;], made[&quot;video&quot;], made[&quot;gif&quot;])</pre>
+<div id="v_own_only2"><p class="what" style="font-size:15px;margin-top:10px">Or in the Colab notebook: set the form of the Settings cell to these values, then Runtime ▸ Run all.</p>
+<pre>PRESET = &quot;antarctic_february&quot;
+DATA = &quot;recorded&quot;
+MAKE_POSTER = True
+MAKE_GIF = True
+MAKE_VIDEO = True
+FULL_SIZE = True</pre></div>
+<p class="what" id="v_theme_only" style="font-size:15px;margin-top:10px;display:none">In Colab: open the make-your-own notebook (button above), choose this topic and put the name of the look in <code>THEME</code>. The Map Studio has no scene for this map, so a theme keeps the map's own layout, data and numbers and changes its colours: the ground, land, coast, type, accent and the palette of the glow. The glow of light needs a dark ground, so this map takes the dark themes (ocean_deep, chalkboard, blueprint, night_satellite, classic_dark, and risograph_dark: the risograph look on a deep indigo ground). The record of each look is linked under the pictures.</p>
+<p class="what" style="font-size:14.5px;color:var(--muted)">The recorded parameters and the numbers printed on this picture: <a href="media/themes/seaice_antarctic_february.json">seaice_antarctic_february.json</a>. Without <code>--full</code> the same command makes a quick small version (1280 × 720).</p>
+<p class="what" style="font-size:14.5px;color:var(--muted)">Every picture and frame carries the line “Map created by Shammunul Islam”. When you change the map, put your own name: <code>--author "Your Name"</code> (or <code>AUTHOR</code> in the Colab form); <code>--no-author</code> leaves the line out. The data credits stay.</p>
+<h4>Data and credits</h4><ul class="data"><li><a href="https://nsidc.org/data/g02135" target="_blank" rel="noopener">Sea Ice Index, Version 4 (G02135): Fetterer, Knowles, Meier, Savoie, Windnagel and Stafford, NOAA / National Snow and Ice Data Center</a><span class="lic">free to use; NSIDC asks for the citation, doi:10.7265/a98x-0f50</span></li><li><a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth land, coast, borders and places</a><span class="lic">public domain</span></li></ul>
+<h4>Steps</h4><ol class="steps"><li>Download the monthly mean concentration picture of the chosen month for every year (25 km polar grid, 0.7 MB each) and the table of monthly extent</li><li>Read the 16-bit pictures (concentration in tenths of a per cent; codes for pole hole, coast, land)</li><li>Draw them in their own polar stereographic projection, ice from 15 % upwards on a dark sea</li><li>Trace the 15 % edge of the first year and keep it on every frame</li><li>Add the year, the extent, the change since the first year, the bars of every year and the credits</li><li>For the video, blend from year to year; the poster shows the year with the least ice</li></ol>
+<h4>Tools</h4><p class="tools">numpy · scipy · pyproj · cmocean · cartopy · matplotlib · ffmpeg</p>
+<details><summary>The full Python code: the tutorial script (tutorials/themes/05_sea_ice.py)</summary><pre><code># %% [markdown]
+# # World in motion 5 · Sea ice: one month of the Arctic, every year since 1979
+#
+# **The idea.** Satellites have measured the ice on the polar seas since late 1978. Put the same month of every
+# year in a row and the trend plays as a film: each September the Arctic ice pulls back from a line that marks
+# where it reached in 1979. The bars are the ice extent of every year, the big year is the clock, and the playhead of
+# the bars is the same clock again.
+#
+# **What you get.** A poster (PNG), a GIF and a video (MP4): any of them, ticked in the form.
+#
+# **Data (open, no key, no account).** NOAA/NSIDC Sea Ice Index, Version 4 (Fetterer and others, National Snow and
+# Ice Data Center): the monthly mean ice concentration on a 25 km polar grid and the monthly extent. One small
+# picture (0.7 MB) per year is downloaded and cached. NSIDC asks for the citation, which the frame carries.
+#
+# **Read this before you trust the picture.** A monthly mean is not one day: the yearly minimum of a single day is
+# lower than the September mean. Extent counts every cell with at least 15 % ice as ice, so it is larger than the
+# true ice area. From 2025 the index is made from a newer sensor (AMSR2). The small circle round the pole that the satellites cannot see is drawn as ice. Between two years
+# the film blends the maps.
+#
+# Steps: Settings → 1 the choices → 2 make the map → 3 the numbers → check → download.
+
+# %% [markdown]
+# ## Settings
+# Fill in the form (on Google Colab it is a form with lists and tick boxes; anywhere else, edit the values). The
+# checks at the bottom of the cell **stop** the notebook with a plain message if a setting cannot work.
+#
+# * `PRESET`: a ready-made map. Set it to `none` to use your own choices below it.
+# * `DATA`: `latest` (the default) makes the ready-made map up to the newest data on record when you run it (the
+#   newest month of earthquakes, the newest year of sea ice or of the World Bank table); `recorded` makes it with the
+#   years recorded on the site, for an exact copy of the pictures there. The data version used is printed under the
+#   map and written in the JSON record.
+# * `HEMISPHERE`: `north` (Arctic) or `south` (Antarctic).
+# * `MONTH`: 1 to 12. September is the Arctic&#x27;s minimum and March its maximum; the Antarctic&#x27;s are February and
+#   September.
+# * `YEARS`: first and last year (1979 to the newest year on record).
+# * `BOUNDARIES`: `none` (the coast alone) or `country`.
+# * `AUTHOR`: the name in the credit line &quot;Map created by ...&quot; on every picture and frame. Put your own name when you
+#   change the map; leave it empty for no line.
+# * `MAKE_POSTER`, `MAKE_GIF`, `MAKE_VIDEO`: the outputs. FAST (the default) draws 1280 × 720 px and a short clip at
+#   12 frames a second: one to three minutes on free Colab. `FULL_SIZE` draws the poster at 3840 × 2160 px and the
+#   video at 1920 × 1080 px, 30 frames a second.
+#
+# The same from a terminal, for any ready-made map:
+# `python tutorials/themes/05_sea_ice.py --preset arctic_september --outputs poster,gif,video --full` (add `--data recorded` for the years recorded on the site)
+
+# %%
+import os
+import sys
+
+PRESET = &quot;arctic_september&quot;  #@param [&quot;arctic_september&quot;, &quot;arctic_march&quot;, &quot;antarctic_february&quot;, &quot;none&quot;]
+DATA = &quot;latest&quot;  #@param [&quot;latest&quot;, &quot;recorded&quot;]
+HEMISPHERE = &quot;north&quot;  #@param [&quot;north&quot;, &quot;south&quot;]
+MONTH = 9  #@param {type:&quot;slider&quot;, min:1, max:12, step:1}
+YEARS = &quot;1979-latest&quot;  #@param {type:&quot;string&quot;}
+BOUNDARIES = &quot;none&quot;  #@param [&quot;none&quot;, &quot;country&quot;]
+AUTHOR = &quot;Shammunul Islam&quot;  #@param {type:&quot;string&quot;}
+MAKE_POSTER = True  #@param {type:&quot;boolean&quot;}
+MAKE_GIF = True  #@param {type:&quot;boolean&quot;}
+MAKE_VIDEO = True  #@param {type:&quot;boolean&quot;}
+FULL_SIZE = False  #@param {type:&quot;boolean&quot;}
+OUT_DIR = os.environ.get(&quot;GIS_OUT&quot;, &quot;&quot;)          # output folder; &quot;&quot; = /content/out on Google Colab, ./out anywhere else
+
+from gismaps import nb, themes                   # nb: show(), video(), STOP checks, PASS / FAIL; themes: the maps
+from gismaps.themes import pick                  # the map to tap, and the form set from outside
+
+pick.settings_from_env(globals())                # (--preset NAME --outputs poster,gif,video --full, or GIS_THEME_SETTINGS)
+TOPIC = &quot;seaice&quot;
+OUTPUTS = tuple(k for k, on in ((&quot;poster&quot;, MAKE_POSTER), (&quot;gif&quot;, MAKE_GIF), (&quot;video&quot;, MAKE_VIDEO)) if on)
+nb.stop_unless(len(OUTPUTS) &gt; 0, &quot;tick at least one of MAKE_POSTER, MAKE_GIF, MAKE_VIDEO&quot;)
+nb.stop_unless(PRESET == &quot;none&quot; or PRESET in themes.presets(TOPIC),
+               f&quot;PRESET = {PRESET!r}: choose none or one of {&#x27;, &#x27;.join(themes.presets(TOPIC))}&quot;)
+OUT = nb.out_dir(OUT_DIR)
+nb.stop_unless(DATA in (&quot;latest&quot;, &quot;recorded&quot;), f&quot;DATA = {DATA!r}: choose latest or recorded&quot;)
+print(&quot;ready-made map:&quot;, PRESET, &quot;| data:&quot;, DATA, &quot;| outputs:&quot;, &quot;, &quot;.join(OUTPUTS), &quot;|&quot;, &quot;FULL&quot; if FULL_SIZE else &quot;FAST&quot;, &quot;| folder:&quot;, OUT)
+
+# %% [markdown]
+# ## 1 · The choices
+# A ready-made map is a named set of choices; with `PRESET = &quot;none&quot;` the choices are the values of the form.
+# `themes.clean` fills in every choice you did not make and refuses a value that cannot work, before anything is
+# downloaded. `python -m gismaps.themes seaice list` prints the same list in a terminal.
+
+# %%
+if PRESET != &quot;none&quot;:
+    CHOICES = dict(themes.presets(TOPIC)[PRESET][&quot;params&quot;])
+    print(&quot;ready-made map:&quot;, themes.presets(TOPIC)[PRESET][&quot;title&quot;])
+else:
+    CHOICES = dict(hemisphere=HEMISPHERE, month=MONTH, years=YEARS, boundaries=BOUNDARIES)
+try:
+    CHOICES = themes.clean(TOPIC, CHOICES)
+except (ValueError, TypeError) as err:
+    nb.stop_unless(False, str(err))
+CHOICES[&quot;author&quot;] = AUTHOR
+for name, value in CHOICES.items():
+    print(f&quot;  {name:&lt;14} = {value!r}&quot;)
+
+from gismaps.themes import seaice
+
+print()
+print(seaice.listing())
+
+# %% [markdown]
+# ## 2 · Make the map
+# One call does the work: `themes.make`. It
+
+# 1. downloads the month&#x27;s concentration picture of every year and the table of monthly extent (cached);
+# 2. reads the 16-bit pictures with a few lines of Python (no extra package) and draws them in their own polar
+#    stereographic projection;
+# 3. traces the 15 % ice edge of the first year and keeps it on every frame;
+# 4. adds the year, the extent, the change since the first year, the bars and the credits.
+#
+# Next to the pictures it writes a small JSON file with the choices, the command and the numbers printed on the
+# frame, so the same map can be made again later.
+
+# %%
+try:
+    if PRESET != &quot;none&quot;:
+        made = themes.make(TOPIC, preset=PRESET, data=DATA, author=AUTHOR, outputs=OUTPUTS, fast=not FULL_SIZE, out_dir=OUT)
+    else:
+        made = themes.make(TOPIC, outputs=OUTPUTS, fast=not FULL_SIZE, out_dir=OUT, **CHOICES)
+except (ValueError, OSError, ImportError) as err:
+    nb.stop_unless(False, str(err))
+print(&quot;data used:&quot;, made[&quot;facts&quot;].get(&quot;data_version&quot;, &quot;see the JSON record&quot;))     # the exact data version of this map
+if made[&quot;poster&quot;]:
+    nb.show(made[&quot;poster&quot;])
+
+# %%
+if made[&quot;video&quot;]:
+    nb.video(made[&quot;video&quot;])
+if made[&quot;gif&quot;]:
+    pick.show_gif(made[&quot;gif&quot;])
+
+# %% [markdown]
+# ## 3 · What the picture is made of
+# `made[&quot;facts&quot;]` holds the extent of every year as the index gives it, the years with the least and the most ice,
+# and the straight-line trend per decade.
+
+# %%
+import json
+
+facts = made[&quot;facts&quot;]
+print(f&quot;{facts[&#x27;hemisphere&#x27;]} hemisphere, {facts[&#x27;month&#x27;]}, {facts[&#x27;years&#x27;][0]} to {facts[&#x27;years&#x27;][1]}&quot;)
+print(f&quot;least ice: {facts[&#x27;least&#x27;][&#x27;year&#x27;]} ({facts[&#x27;least&#x27;][&#x27;extent&#x27;]:.2f} million km2) | most: {facts[&#x27;most&#x27;][&#x27;year&#x27;]} ({facts[&#x27;most&#x27;][&#x27;extent&#x27;]:.2f} million km2)&quot;)
+print(f&quot;straight-line trend: {facts[&#x27;trend_million_km2_per_decade&#x27;]:+.2f} million km2 per decade &quot;
+      f&quot;({facts[&#x27;trend_percent_per_decade_of_first_ten_years&#x27;]:+.1f} % of the first ten years&#x27; mean per decade)&quot;)
+for year, value in list(facts[&quot;extent_million_km2&quot;].items())[::5]:
+    print(f&quot;  {year}: {value:5.2f}  &quot; + &quot;#&quot; * int(value * 4))
+
+# %% [markdown]
+# **The first and the last frame side by side.** `made[&quot;scene&quot;]` is the object that drew the frames:
+# `scene.draw(position, file, scale)` draws any moment again (position 0 is the first step, `scene.steps - 1` the
+# last). Every frame says what is not literal in it, shows the clock twice (the big date and the playhead of the
+# chart) and carries the credits of its data.
+
+# %%
+scene = made[&quot;scene&quot;]
+first = scene.draw(0, OUT / &quot;frame_first.png&quot;, 0.5)
+last = scene.draw(scene.steps - 1, OUT / &quot;frame_last.png&quot;, 0.5)
+nb.strip([first, last])
+print(&quot;made again with:&quot;, json.loads(made[&quot;json&quot;].read_text(encoding=&quot;utf-8&quot;))[&quot;command&quot;])
+
+# %% [markdown]
+# ## Check the outputs
+# The cell checks that every output asked for exists and is what it should be, and prints PASS or FAIL per check.
+
+# %%
+size = (3840, 2160) if FULL_SIZE else (1280, 720)
+checks = [(&quot;the record of the choices exists&quot;, made[&quot;json&quot;].exists()),
+          (&quot;the record names the author of the credit line&quot;, json.loads(made[&quot;json&quot;].read_text(encoding=&quot;utf-8&quot;))[&quot;author&quot;] == (AUTHOR.strip() or None))]
+if &quot;poster&quot; in OUTPUTS:
+    checks.append((f&quot;the poster is {size[0]} x {size[1]} px&quot;, made[&quot;poster&quot;] is not None and nb.image_size(made[&quot;poster&quot;]) == size))
+if &quot;video&quot; in OUTPUTS:
+    checks.append((&quot;the video exists and is not empty&quot;, made[&quot;video&quot;] is not None and made[&quot;video&quot;].stat().st_size &gt; 20_000))
+if &quot;gif&quot; in OUTPUTS:
+    checks.append((&quot;the GIF exists and is not empty&quot;, made[&quot;gif&quot;] is not None and made[&quot;gif&quot;].stat().st_size &gt; 20_000))
+checks += [(&quot;the extent table has the drawn years&quot;, len(facts[&quot;extent_million_km2&quot;]) &gt;= 2),
+           (&quot;the least-ice year is in the range&quot;, facts[&quot;years&quot;][0] &lt;= facts[&quot;least&quot;][&quot;year&quot;] &lt;= facts[&quot;years&quot;][1])]
+if PRESET == &quot;arctic_september&quot;:
+    checks.append((&quot;September 2012 holds the record low of the series (3.57 million km2)&quot;, facts[&quot;least&quot;][&quot;year&quot;] == 2012 and abs(facts[&quot;least&quot;][&quot;extent&quot;] - 3.57) &lt; 0.01))
+nb.verify(checks)
+
+# %% [markdown]
+# ## Download (Google Colab)
+# On Colab this zips the pictures and videos of the output folder and offers them as one download; anywhere else it
+# only says where they are.
+
+# %%
+nb.download(OUT)
+
+# %% [markdown]
+# ## Change it
+# * **The winter maximum**: `PRESET = &quot;arctic_march&quot;`. It changes far less than the September minimum.
+# * **The Antarctic**: `PRESET = &quot;antarctic_february&quot;`, or `HEMISPHERE = &quot;south&quot;` with `MONTH = 9` for its maximum.
+# * **A shorter film**: `YEARS = &quot;2000-latest&quot;`; the amber line is then the ice edge of 2000.
+# * **In Python**: `themes.make(&quot;seaice&quot;, hemisphere=&quot;north&quot;, month=6, outputs=(&quot;poster&quot;, &quot;gif&quot;))`.
+# * **Credits to keep**: Sea Ice Index, Version 4, NOAA / National Snow and Ice Data Center (Fetterer and others);
+#   Natural Earth.
+</code></pre></details>
+<details><summary>The full Python code: the module that draws it (gismaps/themes/seaice.py)</summary><pre><code>&quot;&quot;&quot;Sea ice: the ice cover of the Arctic (or the Antarctic) in one month of the year, year after year since 1979.
+
+Data: NOAA/NSIDC Sea Ice Index, version 4 (Fetterer, Knowles, Meier, Savoie, Windnagel and Stafford; National Snow
+and Ice Data Center, doi:10.7265/a98x-0f50). Monthly mean ice concentration from passive-microwave satellites on a
+25 km polar grid, and the monthly extent (the area of ocean with at least 15 % ice). Open HTTPS, no account; NSIDC
+asks for the citation. One small picture (0.7 MB) per year.
+
+The amber line is the ice edge of the first year of the animation, kept on every frame: one epoch&#x27;s footprint under
+all the later ones.
+&quot;&quot;&quot;
+from __future__ import annotations
+
+import csv
+import struct
+
+import numpy as np
+
+from .native_look import col as _nl_col
+
+from . import core as K
+from ..styles import common as C
+
+TITLE = &quot;Sea ice&quot;
+BASE = &quot;https://noaadata.apps.nsidc.org/NOAA/G02135&quot;
+MONTHS = [&quot;January&quot;, &quot;February&quot;, &quot;March&quot;, &quot;April&quot;, &quot;May&quot;, &quot;June&quot;, &quot;July&quot;, &quot;August&quot;, &quot;September&quot;, &quot;October&quot;, &quot;November&quot;, &quot;December&quot;]
+ABBR = [&quot;Jan&quot;, &quot;Feb&quot;, &quot;Mar&quot;, &quot;Apr&quot;, &quot;May&quot;, &quot;Jun&quot;, &quot;Jul&quot;, &quot;Aug&quot;, &quot;Sep&quot;, &quot;Oct&quot;, &quot;Nov&quot;, &quot;Dec&quot;]
+CREDIT = &quot;Sea ice: NOAA/NSIDC Sea Ice Index, Version 4 (Fetterer et al.), National Snow and Ice Data Center&quot;
+#: the two polar grids of the index: PROJ string, upper-left corner (m), cell (m), columns, rows
+GRIDS = {
+    &quot;north&quot;: dict(proj=&quot;+proj=stere +lat_0=90 +lat_ts=70 +lon_0=-45 +a=6378273 +b=6356889.449 +units=m&quot;, x0=-3850000.0, y0=5850000.0, cell=25000.0,
+                  nx=304, ny=448, letter=&quot;N&quot;, name=&quot;Arctic&quot;),
+    &quot;south&quot;: dict(proj=&quot;+proj=stere +lat_0=-90 +lat_ts=-70 +lon_0=0 +a=6378273 +b=6356889.449 +units=m&quot;, x0=-3950000.0, y0=4350000.0, cell=25000.0,
+                  nx=316, ny=332, letter=&quot;S&quot;, name=&quot;Antarctic&quot;),
+}
+PARAMS = {
+    &quot;hemisphere&quot;: dict(default=&quot;north&quot;, help=&quot;north (Arctic) or south (Antarctic)&quot;, choices=[&quot;north&quot;, &quot;south&quot;]),
+    &quot;month&quot;: dict(default=9, help=&quot;the month, 1 to 12 (September = the Arctic minimum, March = its maximum)&quot;),
+    &quot;years&quot;: dict(default=&quot;1979-latest&quot;, help=&#x27;first and last year; &quot;1979-latest&quot; ends at the newest year on record (found when the map is made)&#x27;),
+    &quot;boundaries&quot;: dict(default=&quot;none&quot;, help=&quot;none (the coast alone) or country borders&quot;, choices=[&quot;none&quot;, &quot;country&quot;]),
+}
+PRESETS = {
+    &quot;arctic_september&quot;: dict(title=&quot;The Arctic&#x27;s summer ice, every September since 1979&quot;,
+                             blurb=&quot;The yearly minimum of the Arctic ice cover, with the ice edge of 1979 kept as a line.&quot;,
+                             params=dict(hemisphere=&quot;north&quot;, month=9, years=&quot;1979-2026&quot;)),
+    &quot;arctic_march&quot;: dict(title=&quot;The Arctic&#x27;s winter ice, every March since 1979&quot;,
+                         blurb=&quot;The yearly maximum changes far less than the minimum: the ice still grows back each winter.&quot;,
+                         params=dict(hemisphere=&quot;north&quot;, month=3, years=&quot;1979-2026&quot;)),
+    &quot;antarctic_february&quot;: dict(title=&quot;Antarctic sea ice at its summer minimum, every February since 1979&quot;,
+                               blurb=&quot;Little trend for decades, then the four lowest Februaries of the record, 2022 to 2025.&quot;,
+                               params=dict(hemisphere=&quot;south&quot;, month=2, years=&quot;1979-2026&quot;)),
+}
+
+
+def listing() -&gt; str:
+    return &quot;Months: 1 to 12. Years: 1979 to the newest year the index holds (a few months have no data: December 1987 and January 1988).&quot;
+
+
+# ------------------------------------------------------------------------------------------------------------- the data
+def read_tiff_u16(path) -&gt; np.ndarray:
+    &quot;&quot;&quot;A single-band, uncompressed 16-bit TIFF as an array (the Sea Ice Index pictures; no extra package needed).&quot;&quot;&quot;
+    b = open(path, &quot;rb&quot;).read()
+    end = &quot;&lt;&quot; if b[:2] == b&quot;II&quot; else &quot;&gt;&quot;
+    (off,) = struct.unpack(end + &quot;I&quot;, b[4:8])
+    (n,) = struct.unpack(end + &quot;H&quot;, b[off:off + 2])
+    tags = {}
+    for i in range(n):
+        tag, typ, cnt, val = struct.unpack(end + &quot;HHI4s&quot;, b[off + 2 + 12 * i: off + 14 + 12 * i])
+        size = {1: 1, 2: 1, 3: 2, 4: 4, 12: 8}.get(typ, 4)
+        fmt = {1: &quot;B&quot;, 2: &quot;c&quot;, 3: &quot;H&quot;, 4: &quot;I&quot;, 12: &quot;d&quot;}.get(typ, &quot;I&quot;)
+        if size * cnt &lt;= 4:
+            vals = struct.unpack(end + fmt * cnt, val[: size * cnt])
+        else:
+            (o,) = struct.unpack(end + &quot;I&quot;, val)
+            vals = struct.unpack(end + fmt * cnt, b[o:o + size * cnt])
+        tags[tag] = vals
+    if tags.get(259, (1,))[0] != 1 or tags.get(258, (16,))[0] != 16:
+        raise ValueError(&quot;not an uncompressed 16-bit TIFF&quot;)
+    w, h = tags[256][0], tags[257][0]
+    data = b&quot;&quot;.join(b[o:o + c] for o, c in zip(tags[273], tags[279]))
+    return np.frombuffer(data, dtype=end + &quot;u2&quot;, count=w * h).reshape(h, w)
+
+
+def concentration(hemisphere: str, year: int, month: int, log=print) -&gt; np.ndarray | None:
+    &quot;&quot;&quot;Monthly mean ice concentration in tenths of a per cent (0..1000; 2510 = pole hole, 2530 = coast, 2540 = land,
+    2550 = missing); ``None`` when the index has no picture for that month.&quot;&quot;&quot;
+    g = GRIDS[hemisphere]
+    name = f&quot;{g[&#x27;letter&#x27;]}_{year}{month:02d}_concentration_v4.0.tif&quot;
+    url = f&quot;{BASE}/{hemisphere}/monthly/geotiff/{month:02d}_{ABBR[month - 1]}/{name}&quot;
+    try:
+        p = K.fetch(url, f&quot;seaice/{name}&quot;, 1, f&quot;sea ice {ABBR[month - 1]} {year}&quot;, log=lambda *a: None)
+    except OSError:
+        return None
+    a = read_tiff_u16(p)
+    return a if a.shape == (g[&quot;ny&quot;], g[&quot;nx&quot;]) else None
+
+
+def extent(hemisphere: str, month: int, log=print) -&gt; dict[int, float]:
+    &quot;&quot;&quot;year -&gt; monthly ice extent in million km2 (the index&#x27;s own number).&quot;&quot;&quot;
+    g = GRIDS[hemisphere]
+    name = f&quot;{g[&#x27;letter&#x27;]}_{month:02d}_extent_v4.0.csv&quot;
+    # (the table grows by a row a year: the copy is kept per month of reading, so &quot;latest&quot; never uses an older table)
+    p = K.fetch(f&quot;{BASE}/{hemisphere}/monthly/data/{name}&quot;, f&quot;seaice/{K.month_key()}/{name}&quot;, 1, &quot;the monthly ice extent table&quot;,
+                log=lambda *a: None)
+    out = {}
+    for row in csv.reader(open(p, encoding=&quot;utf-8&quot;)):
+        try:
+            y, v = int(row[0]), float(row[4])
+        except (ValueError, IndexError):
+            continue
+        if v &gt; 0:
+            out[y] = v
+    return out
+
+
+# ------------------------------------------------------------------------------------------------------------ the scene
+class SeaIce(K.Scene):
+    topic = &quot;seaice&quot;
+
+    def __init__(self, hemisphere=&quot;north&quot;, month=9, years=&quot;1979-latest&quot;, boundaries=&quot;none&quot;, log=print):
+        self.log, self.boundaries, self.hemi = log, boundaries, hemisphere
+        self.g = GRIDS[hemisphere]
+        self.month = int(month)
+        if not 1 &lt;= self.month &lt;= 12:
+            raise ValueError(&quot;month is 1 to 12&quot;)
+        ext = extent(hemisphere, self.month, log)
+        y0, y1 = K.parse_years(years, 1978, max(ext))
+        g = self.g                                            # (only the pictures not in the cache need room)
+        missing = sum(not (K.work() / &quot;seaice&quot; / f&quot;{g[&#x27;letter&#x27;]}_{y}{self.month:02d}_concentration_v4.0.tif&quot;).is_file() for y in range(y0, y1 + 1))
+        if missing:
+            K.disk_check(missing * 0.7e6, &quot;sea ice pictures&quot;)
+        self.years, self.ext, stack = [], [], []
+        for y in range(y0, y1 + 1):
+            if y not in ext:
+                continue
+            a = concentration(hemisphere, y, self.month, log)
+            if a is None:
+                continue
+            self.years.append(y)
+            self.ext.append(ext[y])
+            stack.append(a)
+        if len(self.years) &lt; 2:
+            raise ValueError(f&quot;fewer than two years of {MONTHS[self.month - 1]} ice in years = {years!r}&quot;)
+        log(f&quot;sea ice: {len(self.years)} years of {MONTHS[self.month - 1]}, {self.years[0]} to {self.years[-1]}&quot;)
+        raw = np.stack(stack)
+        self.land = (raw[0] == 2540) | (raw[0] == 2530)
+        conc = np.where(raw == 2510, 1000, raw).astype(np.float32)        # the pole hole (no satellite view) lies inside the ice
+        self.conc = np.where(conc &lt;= 1000, conc / 10.0, 0.0)              # per cent
+        self.ext = np.array(self.ext)
+        self.steps = len(self.years)
+        self.poster_pos = float(int(np.argmin(self.ext)))                 # the poster: the year with the least ice
+        k_lo, k_hi = int(np.argmin(self.ext)), int(np.argmax(self.ext))
+        slope = float(np.polyfit(self.years, self.ext, 1)[0])
+        mname, where = MONTHS[self.month - 1], self.g[&quot;name&quot;]
+        self.title = f&quot;{where} sea ice in {mname}, {self.years[0]} to {self.years[-1]}&quot;
+        self.subtitle = (f&quot;Monthly mean ice concentration from satellites (25 km cells). The amber line is the ice edge of {mname} {self.years[0]}; &quot;
+                         &quot;the poster shows the year with the least ice.&quot;)
+        self.stem = f&quot;seaice_{hemisphere}_{self.month:02d}&quot;
+        self.facts = dict(hemisphere=hemisphere, month=mname, years=[self.years[0], self.years[-1]],
+                          extent_million_km2={str(y): float(v) for y, v in zip(self.years, self.ext)},
+                          least=dict(year=self.years[k_lo], extent=float(self.ext[k_lo])), most=dict(year=self.years[k_hi], extent=float(self.ext[k_hi])),
+                          trend_million_km2_per_decade=round(slope * 10, 3),
+                          trend_percent_per_decade_of_first_ten_years=round(slope * 10 / float(self.ext[:10].mean()) * 100, 1),
+                          data_version=f&quot;Sea Ice Index v4.0, {mname} table read {K.time.strftime(&#x27;%Y-%m-%d&#x27;)}; newest year on record {max(ext)}&quot;,
+                          newest_year_on_record=int(max(ext)))
+        self.slope = slope
+        self.credits = [CREDIT, &quot;Coast: Natural Earth (public domain)&quot;]
+        self._static = {}
+
+    def timeline(self, fast, fps):
+        return K.steps_timeline(self.steps, fps, 0.14 if fast else 0.3, 0.1 if fast else 0.22, 1.5 if fast else 3.5)
+
+    def static(self, scale: float) -&gt; dict:
+        key = round(scale, 3)
+        if key in self._static:
+            return self._static[key]
+        g = self.g
+        w, h = int(round(K.MAP[2] * scale)), int(round(K.MAP[3] * scale))
+        cx, cy = g[&quot;x0&quot;] + g[&quot;nx&quot;] * g[&quot;cell&quot;] / 2, g[&quot;y0&quot;] - g[&quot;ny&quot;] * g[&quot;cell&quot;] / 2
+        if self.hemi == &quot;north&quot;:                                      # the Arctic Ocean, not the whole grid
+            cx, cy, width = 0.0, 0.0, 7200e3 * w / h
+        else:
+            width = 8000e3 * w / h
+        grid = C.MapGrid.fit(g[&quot;proj&quot;], cx, cy, width, w, h)
+        X = grid.x0 + (np.arange(w) + 0.5) * grid.mpp
+        Y = grid.y1 - (np.arange(h) + 0.5) * grid.mpp
+        XX, YY = np.meshgrid(X, Y)
+        ix, iy = (XX - g[&quot;x0&quot;]) / g[&quot;cell&quot;] - 0.5, (g[&quot;y0&quot;] - YY) / g[&quot;cell&quot;] - 0.5
+        inside = (ix &gt; -0.5) &amp; (ix &lt; g[&quot;nx&quot;] - 0.5) &amp; (iy &gt; -0.5) &amp; (iy &lt; g[&quot;ny&quot;] - 0.5)
+        land = grid.land(scale=&quot;50m&quot;)
+        from .. import boundaries as B
+
+        lat0, lat1 = (35, 90) if self.hemi == &quot;north&quot; else (-90, -45)
+        sets = [(B.get(&quot;coast&quot;, bbox=(lat0, lat1, -180, 180), detail=&quot;50m&quot;)[&quot;lines&quot;], _nl_col(&quot;#aab4cc&quot;), 0.9 * scale, 0.7)]
+        if self.boundaries == &quot;country&quot;:
+            sets.append((B.get(&quot;country&quot;, bbox=(lat0, lat1, -180, 180), detail=&quot;50m&quot;)[&quot;lines&quot;], _nl_col(&quot;#aab4cc&quot;), 0.6 * scale, 0.4))
+        th = np.linspace(-180, 180, 361)
+        sgn = 1 if self.hemi == &quot;north&quot; else -1
+        grat = [np.c_[th, np.full_like(th, sgn * la)] for la in (60.0, 70.0, 80.0)] + [np.c_[np.full(40, lo), sgn * np.linspace(50, 89, 40)] for lo in range(-180, 180, 45)]
+        sets.append((grat, _nl_col(&quot;#9aa3b8&quot;), 0.5 * scale, 0.25))
+        first = self.sample_raw(dict(ix=ix, iy=iy), self.conc[0])
+        names = ([(&quot;Greenland&quot;, 73, -41), (&quot;Russia&quot;, 66, 100), (&quot;Canada&quot;, 63, -105), (&quot;Alaska&quot;, 65, -152), (&quot;North Pole&quot;, 89.9, 0), (&quot;Europe&quot;, 62, 25)]
+                 if self.hemi == &quot;north&quot; else [(&quot;Antarctica&quot;, -82, 60), (&quot;Weddell Sea&quot;, -70, -42), (&quot;Ross Sea&quot;, -74, -170), (&quot;South America&quot;, -48, -70)])
+        st = dict(grid=grid, ix=ix, iy=iy, inside=inside, land=land, lines=K.line_layer(grid, sets), first=first,
+                  edge=self.first_edge(first, land, inside, scale),
+                  labels=[(n, *(float(v) / scale for v in grid.xy(lo, la))) for n, la, lo in names])
+        self._static[key] = st
+        return st
+
+    @staticmethod
+    def first_edge(first: np.ndarray, land: np.ndarray, inside: np.ndarray, scale: float) -&gt; np.ndarray:
+        &quot;&quot;&quot;The ice cover of the first year as a smooth 0..1 mask whose 0.5 contour is ONE closed ice edge.
+
+        Step by step: the cells with at least 15 % ice (land counts as no ice, so where the ice touched a coast the
+        line follows that coast instead of stopping); holes filled (islands inside the pack, the pole hole); specks
+        smaller than 2 % of the largest ice area dropped; then smoothed a little so the line is not stair-stepped.&quot;&quot;&quot;
+        ndi = C.ndi
+        ice = (ndi.gaussian_filter(first, 1.2 * scale) &gt;= 15.0) &amp; (land &lt; 0.5) &amp; inside
+        ice = ndi.binary_fill_holes(ice)
+        lab, n = ndi.label(ice)
+        if n &gt; 1:
+            size = ndi.sum(ice, lab, np.arange(1, n + 1))
+            keep = np.nonzero(size &gt;= max(0.02 * size.max(), 40.0 * scale * scale))[0] + 1
+            ice = np.isin(lab, keep)
+        return ndi.gaussian_filter(ice.astype(np.float32), 1.5 * scale)
+
+    @staticmethod
+    def sample_raw(st: dict, a: np.ndarray) -&gt; np.ndarray:
+        return C.ndi.map_coordinates(a, [st[&quot;iy&quot;], st[&quot;ix&quot;]], order=1, mode=&quot;constant&quot;, cval=0.0)
+
+    def draw(self, pos: float, path, scale: float = 1.0):
+        import cmocean
+
+        st = self.static(scale)
+        i = int(np.clip(np.floor(pos), 0, self.steps - 1))
+        t = float(pos - i)
+        a = self.conc[i] if (t &lt; 1e-6 or i + 1 &gt;= self.steps) else self.conc[i] * (1 - t) + self.conc[i + 1] * t
+        c = C.ndi.gaussian_filter(self.sample_raw(st, a), 0.8 * scale)
+        sea = (1 - st[&quot;land&quot;])
+        ocean = np.broadcast_to(C.rgb(_nl_col(&quot;#0c1a33&quot;)), (*c.shape, 3)).copy()
+        ice = cmocean.cm.ice(np.clip(0.25 + 0.75 * (c - 15) / 85.0, 0, 1))[..., :3].astype(np.float32)
+        shade = C.hillshade(C.ndi.gaussian_filter(c, 2.0 * scale) / 100.0, 315, 45, zfactor=14.0 / scale)
+        ice = np.clip(ice * (0.86 + 0.2 * shade[..., None]), 0, 1)
+        img = C.over(ocean, ice, np.clip((c - 12) / 6.0, 0, 1) * sea * st[&quot;inside&quot;])
+        img = C.over(img, C.rgb(_nl_col(&quot;#27314d&quot;)), st[&quot;land&quot;])
+        img = K.put(img, st[&quot;lines&quot;])
+        fig, ax = C.canvas(K.W, K.H, scale=scale)
+        K.header(ax, self.title, self.subtitle)
+        C.show(ax, img, K.MAP[0], K.MAP[1], K.MAP[2], K.MAP[3])
+        K.map_frame(ax)
+        k = max(1, int(round(2 * scale)))
+        xs = K.MAP[0] + (np.arange(c.shape[1])[::k] + 0.5) / scale
+        ys = K.MAP[1] + (np.arange(c.shape[0])[::k] + 0.5) / scale
+        ax.contour(xs, ys, st[&quot;edge&quot;][::k, ::k], levels=[0.5], colors=[C.AMBER], linewidths=1.8, zorder=5)   # one closed edge
+        for name, x, y in st[&quot;labels&quot;]:
+            if 30 &lt; x &lt; K.MAP[2] - 30 and 20 &lt; y &lt; K.MAP[3] - 20:
+                C.halo(C.text(ax, K.MAP[0] + x, K.MAP[1] + y, name, 16, colour=_nl_col(&quot;#c9d2e6&quot;), ha=&quot;center&quot;, zorder=6), 2.6)
+        year = float(np.interp(pos, np.arange(self.steps), self.years))
+        ext = float(np.interp(pos, np.arange(self.steps), self.ext))
+        y = K.clock(ax, f&quot;{year:.0f}&quot;, f&quot;{MONTHS[self.month - 1]} mean&quot;)
+        y = K.counter(ax, f&quot;{ext:.2f} million km²&quot;, &quot;ice extent: the ocean with at least 15 % ice (the index&#x27;s own number)&quot;, y + 6)
+        rel = (ext / self.ext[0] - 1) * 100
+        y = K.counter(ax, f&quot;{rel:+.0f} %&quot;.replace(&quot;-&quot;, &quot;−&quot;), f&quot;compared with {MONTHS[self.month - 1]} {self.years[0]} (the amber line)&quot;, y)
+        low = int(np.argmin(self.ext))
+        hl = [(_nl_col(&quot;#6fc3ff&quot;) if j == low else None) for j in range(self.steps)]
+        lab = [str(v) if v % 10 == 0 else &quot;&quot; for v in self.years]
+        K.bar_chart(ax, y + 64, 160, lab, self.ext, pos, f&quot;Ice extent each {MONTHS[self.month - 1]} (million km²); blue = the least, {self.years[low]}&quot;,
+                    fmt=&quot;{:.1f}&quot;, highlight=hl, vmax=float(np.ceil(self.ext.max())))
+        yb = y + 64 + 160 + 70
+        K.colourbar(ax, yb, cmocean.cm.ice, 0, 1, [], &quot;Ice concentration: the share of each 25 km cell that is ice&quot;)
+        from .population import _relabel
+
+        _relabel(ax, yb, [&quot;15 %&quot;, &quot;50 %&quot;, &quot;100 %&quot;], [0.25, 0.25 + 0.75 * 35 / 85, 1.0])
+        K.notes(ax, [(&quot;note&quot;, &quot;Not literal: a monthly mean, not one day; the shading only lifts the ice from the sea. Between two years the map is &quot;
+                      &quot;blended. From 2025 the index uses a newer sensor (AMSR2).&quot; + (&quot; The small circle the satellites cannot see at the pole is drawn as ice.&quot; if self.hemi == &quot;north&quot; else &quot;&quot;)),
+                     (&quot;data&quot;, &quot;; &quot;.join(self.credits) + f&quot;. Data through {MONTHS[self.month - 1]} {self.years[-1]} (read {K.time.strftime(&#x27;%Y-%m-%d&#x27;)}).&quot;)], size=15)
+        return K.finish(fig, ax, path, self.author)
+
+
+def build(log=print, **params) -&gt; SeaIce:
+    return SeaIce(log=log, **params)
+</code></pre></details>
+<p class="what" style="font-size:14.5px;color:var(--muted);margin-top:12px">The shared pieces (frame, charts, the frame workers, the JSON record) are in <a href="https://github.com/shammun/gis-map-tutorials/blob/main/gismaps/themes/core.py" target="_blank" rel="noopener">gismaps/themes/core.py</a>.</p>
+</div>
+</article>
+</div></section>
+<div class="wrap"><div class="btns back"><a class="btn" href="explore-sea-ice.html">← Sea ice</a><a class="btn" href="explore-themes.html">World in motion</a></div></div>
+</main>
+<footer id="about"><div class="wrap">
+<p><strong>Maps and code by Shammunul Islam.</strong> All maps, videos and code on this site are my own work on open data.</p>
+<p>Code: MIT licence. Data: each source keeps its own licence (listed on every page). Maps and videos may be reused with the credit lines they carry.</p>
+<p><a href="index.html" style="display:inline-flex;align-items:center;min-height:44px;margin-right:18px">← Back to the gallery</a><a href="https://github.com/shammun/gis-map-tutorials" style="display:inline-flex;align-items:center;min-height:44px">github.com/shammun/gis-map-tutorials</a></p>
+</div></footer>
+</body>
+</html>
