@@ -1,0 +1,228 @@
+{
+ "explorer": "landcover",
+ "made": "2026-11-25T06:46:50",
+ "command": "python -m gismaps.landcover change --preset mato_grosso --years 2001-2025/3 --theme tropical --outputs slider_poster,pair --full --name landcover_mato_grosso_tropical",
+ "code": "from gismaps.landcover import explore\nmade = explore.make(preset='mato_grosso', kind='change', country='Brazil', box=[-56.8, -13.4, -54.8, -11.4], source='modis', years='2001-2025/3', focus='Crops', theme='tropical', outputs=['slider_poster', 'pair'], fast=False)",
+ "place": {
+  "label": "Sorriso and Sinop, Mato Grosso",
+  "box": [
+   -57.45334,
+   -13.4,
+   -54.14666,
+   -11.4
+  ],
+  "kind": "box",
+  "isos": [
+   "BRA"
+  ]
+ },
+ "parameters": {
+  "preset": "mato_grosso",
+  "kind": "change",
+  "country": "Brazil",
+  "region": null,
+  "lat": null,
+  "lon": null,
+  "radius_km": null,
+  "box": [
+   -56.8,
+   -13.4,
+   -54.8,
+   -11.4
+  ],
+  "source": "modis",
+  "years": "2001-2025/3",
+  "focus": "Crops",
+  "theme": "tropical",
+  "background": null,
+  "palette": null,
+  "orientation": "landscape",
+  "divider": "vertical",
+  "outputs": [
+   "slider_poster",
+   "pair"
+  ],
+  "fast": false,
+  "route": "auto",
+  "author": "Shammunul Islam",
+  "name": "landcover_mato_grosso_tropical"
+ },
+ "numbers": {
+  "years": [
+   2001,
+   2004,
+   2007,
+   2010,
+   2013,
+   2016,
+   2019,
+   2022,
+   2024
+  ],
+  "source": "modis",
+  "product": "MODIS MCD12Q1 v6.1 (IGBP)",
+  "route": "gee",
+  "data_versions": "MODIS MCD12Q1 v6.1 (IGBP) 2001, 2004, 2007, 2010, 2013, 2016, 2019, 2022, 2024 (newest year asked at run time: 2024)",
+  "years_left_out": [
+   2025
+  ],
+  "cell_m": 500.0,
+  "grid_shape": [
+   442,
+   719
+  ],
+  "mapped_km2": 79445.68,
+  "focus": "Crops",
+  "hidden_classes": [
+   "Bare ground"
+  ],
+  "hidden_note": "Too small to show in the key and bars: Bare ground 0.25 km² (1 map cell).",
+  "areas_km2": {
+   "2001": {
+    "Water": 0.0,
+    "Trees": 54497.703,
+    "Shrub and grass": 16817.674,
+    "Flooded vegetation": 20.308,
+    "Crops": 8099.734,
+    "Built-up": 10.256,
+    "Bare ground": 0.0,
+    "Snow and ice": 0.0
+   },
+   "2004": {
+    "Water": 0.0,
+    "Trees": 49125.344,
+    "Shrub and grass": 20988.557,
+    "Flooded vegetation": 6.27,
+    "Crops": 9313.996,
+    "Built-up": 11.509,
+    "Bare ground": 0.0,
+    "Snow and ice": 0.0
+   },
+   "2007": {
+    "Water": 0.0,
+    "Trees": 44493.817,
+    "Shrub and grass": 23341.346,
+    "Flooded vegetation": 6.771,
+    "Crops": 11591.482,
+    "Built-up": 12.26,
+    "Bare ground": 0.0,
+    "Snow and ice": 0.0
+   },
+   "2010": {
+    "Water": 0.0,
+    "Trees": 43282.169,
+    "Shrub and grass": 23706.089,
+    "Flooded vegetation": 8.02,
+    "Crops": 12437.139,
+    "Built-up": 12.26,
+    "Bare ground": 0.0,
+    "Snow and ice": 0.0
+   },
+   "2013": {
+    "Water": 0.0,
+    "Trees": 42195.911,
+    "Shrub and grass": 22226.82,
+    "Flooded vegetation": 5.765,
+    "Crops": 15004.171,
+    "Built-up": 13.009,
+    "Bare ground": 0.0,
+    "Snow and ice": 0.0
+   },
+   "2016": {
+    "Water": 0.0,
+    "Trees": 40233.131,
+    "Shrub and grass": 23735.238,
+    "Flooded vegetation": 6.762,
+    "Crops": 15457.035,
+    "Built-up": 13.51,
+    "Bare ground": 0.0,
+    "Snow and ice": 0.0
+   },
+   "2019": {
+    "Water": 0.0,
+    "Trees": 39546.05,
+    "Shrub and grass": 23249.546,
+    "Flooded vegetation": 10.018,
+    "Crops": 16626.301,
+    "Built-up": 13.761,
+    "Bare ground": 0.0,
+    "Snow and ice": 0.0
+   },
+   "2022": {
+    "Water": 16.056,
+    "Trees": 37857.047,
+    "Shrub and grass": 24367.492,
+    "Flooded vegetation": 39.621,
+    "Crops": 17151.198,
+    "Built-up": 14.262,
+    "Bare ground": 0.0,
+    "Snow and ice": 0.0
+   },
+   "2024": {
+    "Water": 20.822,
+    "Trees": 37110.807,
+    "Shrub and grass": 24327.638,
+    "Flooded vegetation": 54.658,
+    "Crops": 17916.488,
+    "Built-up": 15.012,
+    "Bare ground": 0.251,
+    "Snow and ice": 0.0
+   }
+  },
+  "focus_change_km2": 9816.754,
+  "transitions_km2": {
+   "Trees": {
+    "Water": 11.54,
+    "Trees": 35807.119,
+    "Shrub and grass": 14229.621,
+    "Flooded vegetation": 39.875,
+    "Crops": 4409.297,
+    "Bare ground": 0.251
+   },
+   "Shrub and grass": {
+    "Water": 2.007,
+    "Trees": 1233.755,
+    "Shrub and grass": 9545.255,
+    "Flooded vegetation": 8.264,
+    "Crops": 6023.638,
+    "Built-up": 4.756
+   },
+   "Flooded vegetation": {
+    "Water": 7.274,
+    "Trees": 2.757,
+    "Shrub and grass": 4.007,
+    "Flooded vegetation": 6.27
+   },
+   "Crops": {
+    "Trees": 67.176,
+    "Shrub and grass": 548.755,
+    "Flooded vegetation": 0.25,
+    "Crops": 7483.553
+   },
+   "Built-up": {
+    "Built-up": 10.256
+   }
+  },
+  "changed_km2": 26593.222
+ },
+ "title": "Mato Grosso: savanna and forest become cropland",
+ "subtitle": "MODIS MCD12Q1 v6.1 (IGBP), 2001–2024 (9 maps), eight common classes, grid 500 m. Crops: 8,100 km² in 2001, 17,916 km² in 2024.",
+ "story": "Along the BR-163 highway in central Mato Grosso, around Sorriso, Lucas do Rio Verde and Sinop, the Cerrado savanna and the southern edge of the Amazon forest were turned into large soybean and maize farms.",
+ "facts": [],
+ "credits": [
+  "Land cover: MODIS MCD12Q1 v6.1, NASA LP DAAC (Friedl and Sulla-Menashe 2022), IGBP classes (2001–2024; read through Google Earth Engine)",
+  "Borders: Natural Earth; district lines and names: geoBoundaries (BRA ADM2 CC BY 3.0 IGO)"
+ ],
+ "author_line": "Map created by Shammunul Islam",
+ "sources": [
+  {
+   "name": "MODIS MCD12Q1 v6.1 (IGBP)",
+   "url": "https://doi.org/10.5067/MODIS/MCD12Q1.061",
+   "licence": "NASA open data (no restrictions)"
+  }
+ ],
+ "files": {
+  "slider_poster": "landcover_mato_grosso_tropical_slider_poster.png",
+  "pair": "landcover_mato_grosso_tropical_pair.png"
+ }
+}

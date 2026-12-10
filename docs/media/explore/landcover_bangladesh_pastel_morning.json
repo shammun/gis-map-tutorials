@@ -1,0 +1,99 @@
+{
+ "explorer": "landcover",
+ "made": "2026-11-25T06:51:31",
+ "command": "python -m gismaps.landcover map --preset bangladesh --years 2025 --focus Crops --theme pastel_morning --outputs poster --full --name landcover_bangladesh_pastel_morning",
+ "code": "from gismaps.landcover import explore\nmade = explore.make(preset='bangladesh', kind='map', country='Bangladesh', source='esri', years='2025', focus='Crops', theme='pastel_morning', outputs=['poster'], fast=False)",
+ "place": {
+  "label": "Bangladesh",
+  "box": [
+   84.61917,
+   20.44356,
+   96.03591,
+   26.9184
+  ],
+  "kind": "country",
+  "isos": [
+   "BGD"
+  ]
+ },
+ "parameters": {
+  "preset": "bangladesh",
+  "kind": "map",
+  "country": "Bangladesh",
+  "region": null,
+  "lat": null,
+  "lon": null,
+  "radius_km": null,
+  "box": null,
+  "source": "esri",
+  "years": "2025",
+  "focus": "Crops",
+  "theme": "pastel_morning",
+  "background": null,
+  "palette": null,
+  "orientation": "landscape",
+  "divider": "vertical",
+  "outputs": [
+   "poster"
+  ],
+  "fast": false,
+  "route": "auto",
+  "author": "Shammunul Islam",
+  "name": "landcover_bangladesh_pastel_morning"
+ },
+ "numbers": {
+  "years": [
+   2025
+  ],
+  "source": "esri",
+  "product": "Esri | Impact Observatory annual land use / land cover",
+  "route": "gee",
+  "data_versions": "Esri | Impact Observatory annual land use / land cover 2025 (newest year asked at run time: 2025)",
+  "years_left_out": [],
+  "cell_m": 750.0,
+  "grid_shape": [
+   955,
+   1552
+  ],
+  "mapped_km2": 135043.42,
+  "focus": "Crops",
+  "hidden_classes": [
+   "Snow and ice"
+  ],
+  "hidden_note": "Too small to show in the key and bars: Snow and ice 0.56 km² (1 map cell; Bangladesh has no snow or ice: a misclassification in the source map).",
+  "areas_km2": {
+   "2025": {
+    "Water": 10877.692,
+    "Trees": 28216.961,
+    "Shrub and grass": 1068.268,
+    "Flooded vegetation": 1397.73,
+    "Crops": 71155.669,
+    "Built-up": 21332.737,
+    "Bare ground": 955.55,
+    "Snow and ice": 0.561
+   }
+  },
+  "focus_change_km2": null,
+  "transitions_km2": null,
+  "changed_km2": null
+ },
+ "title": "Bangladesh: what covers the land",
+ "subtitle": "Esri | Impact Observatory annual land use / land cover, 2025, in eight common classes. Map grid 750 m.",
+ "story": "Bangladesh is mostly the delta of the Ganges, the Brahmaputra and the Meghna: flat farmland, the rivers and their char islands, the forested hills of the south-east and the Sundarbans mangroves in the south-west.",
+ "facts": [],
+ "credits": [
+  "Land cover: Esri | Impact Observatory 10 m annual land use/land cover (Karra et al. 2021), CC BY 4.0 (2025; read through Google Earth Engine)",
+  "Borders: Natural Earth"
+ ],
+ "author_line": "Map created by Shammunul Islam",
+ "sources": [
+  {
+   "name": "Esri | Impact Observatory annual land use / land cover",
+   "url": "https://livingatlas.arcgis.com/landcoverexplorer",
+   "licence": "CC BY 4.0"
+  }
+ ],
+ "files": {
+  "poster": "landcover_bangladesh_pastel_morning.png"
+ }
+}

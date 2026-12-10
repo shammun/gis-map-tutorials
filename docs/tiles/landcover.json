@@ -1,0 +1,98 @@
+[
+ {
+  "href": "explore-landcover.html",
+  "img": "media/explore/landcover_bangladesh_thumb.jpg",
+  "title": "Land cover of any place",
+  "sub": "Any country, region or point: what covers the land in the newest year, in eight classes, with the area of each.",
+  "kicker": "Explorer",
+  "id": "explore-landcover"
+ },
+ {
+  "href": "item-explore-landcover-bangladesh.html",
+  "img": "media/explore/landcover_bangladesh_thumb.jpg",
+  "title": "Bangladesh: what covers the land",
+  "sub": "Bangladesh",
+  "kicker": "Land cover",
+  "id": "item-explore-landcover-bangladesh"
+ },
+ {
+  "href": "explore-landcover-change.html",
+  "img": "media/explore/landcover_dhaka_thumb.jpg",
+  "title": "Land cover change over time",
+  "sub": "A slider through the years, the years side by side with the change map, small multiples and a Sankey of what became what.",
+  "kicker": "Explorer",
+  "id": "explore-landcover-change"
+ },
+ {
+  "href": "item-explore-landchange-dhaka.html",
+  "img": "media/explore/landcover_dhaka_thumb.jpg",
+  "title": "Dhaka spreads over its fields and wetlands",
+  "sub": "Dhaka, Bangladesh",
+  "kicker": "Land cover change",
+  "id": "item-explore-landchange-dhaka"
+ },
+ {
+  "href": "item-explore-landchange-phoenix.html",
+  "img": "media/explore/landcover_phoenix_thumb.jpg",
+  "title": "Phoenix grows into the desert",
+  "sub": "Phoenix, Arizona",
+  "kicker": "Land cover change",
+  "id": "item-explore-landchange-phoenix"
+ },
+ {
+  "href": "item-explore-landchange-mato_grosso.html",
+  "img": "media/explore/landcover_mato_grosso_thumb.jpg",
+  "title": "Mato Grosso: savanna and forest become cropland",
+  "sub": "Sorriso and Sinop, Mato Grosso",
+  "kicker": "Land cover change",
+  "id": "item-explore-landchange-mato_grosso"
+ },
+ {
+  "href": "explore-flood-before-after.html",
+  "img": "media/explore/floodchange_sylhet_2022_thumb.jpg",
+  "title": "A flood before and after",
+  "sub": "Sentinel-1 radar or Sentinel-2 pictures from before and after a flood: a slider film, and before | after | flood extent side by side.",
+  "kicker": "Explorer",
+  "id": "explore-flood-before-after"
+ },
+ {
+  "href": "item-explore-floodchange-sylhet_2022.html",
+  "img": "media/explore/floodchange_sylhet_2022_thumb.jpg",
+  "title": "North-east Bangladesh under water, June 2022",
+  "sub": "Sylhet and Sunamganj, June 2022",
+  "kicker": "Flood · before and after",
+  "id": "item-explore-floodchange-sylhet_2022"
+ },
+ {
+  "href": "item-explore-floodchange-sindh_2022.html",
+  "img": "media/explore/floodchange_sindh_2022_thumb.jpg",
+  "title": "Sindh, Pakistan: the Indus plain as a lake, 2022",
+  "sub": "Sindh, Pakistan, 2022",
+  "kicker": "Flood · before and after",
+  "id": "item-explore-floodchange-sindh_2022"
+ },
+ {
+  "href": "item-explore-floodchange-feni_2024.html",
+  "img": "media/explore/floodchange_feni_2024_thumb.jpg",
+  "title": "South-east Bangladesh, August 2024: water where it rarely stands",
+  "sub": "Feni and Noakhali, August 2024",
+  "kicker": "Flood · before and after",
+  "id": "item-explore-floodchange-feni_2024"
+ },
+ {
+  "href": "item-explore-floodchange-derna_2023.html",
+  "img": "media/explore/floodchange_derna_2023_thumb.jpg",
+  "title": "Derna, Libya: the wadi that swept through the city",
+  "sub": "Derna, Libya, September 2023",
+  "kicker": "Flood · before and after",
+  "id": "item-explore-floodchange-derna_2023"
+ },
+ {
+  "href": "item-explore-floodchange-valencia_2024.html",
+  "img": "media/explore/floodchange_valencia_2024_thumb.jpg",
+  "title": "Valencia, October 2024: the DANA floods south of the city",
+  "sub": "L'Horta Sud and the Albufera, Valencia, 2024",
+  "kicker": "Flood · before and after",
+  "id": "item-explore-floodchange-valencia_2024"
+ }
+]

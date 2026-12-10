@@ -319,3 +319,32 @@ The same from the tutorial script: `python tutorials/themes/06_earthquakes.py --
 Data: ANSS Comprehensive Earthquake Catalog (ComCat), U.S. Geological Survey (U.S. public domain; credit the USGS); Natural Earth land, coast, borders and places (public domain); Boundary lines of districts: geoBoundaries gbOpen (drawn on country maps) (each layer under its own open licence, named on the frame (most are CC BY 4.0); cite Runfola et al. (2020)).
 
 <!-- world in motion explorer: end -->
+
+<!-- landcover explorer: start -->
+## Land cover, land cover change, and a flood before and after
+
+Three explorers built on one comparison kit (`gismaps.compare`, see [README_COMPARE.md](README_COMPARE.md)): every change
+is shown with a **slider** (a line sweeping across one map, before on its left and after on its right, through the years
+where there is a series) and **without a slider** (before, after and the change side by side, or one small map per
+year, with the change statistics). Maps created by Shammunul Islam.
+
+| | What it makes | Notebooks |
+|---|---|---|
+| **Land cover of any place** ([page](https://shammun.github.io/gis-map-tutorials/explore-landcover.html)) | A country, region or point: what covers the land in the newest year (Esri / Impact Observatory 10 m, ESA WorldCover, Dynamic World, MODIS, ESA CCI) in eight common classes, with the area of each | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/shammun/gis-map-tutorials/blob/main/tutorials/explorers/31_landcover_colab.ipynb) · [make your own](https://colab.research.google.com/github/shammun/gis-map-tutorials/blob/main/tutorials/explorers/31_landcover_custom_colab.ipynb) · [.py](tutorials/explorers/31_landcover.py) |
+| **Land cover change over time** ([page](https://shammun.github.io/gis-map-tutorials/explore-landcover-change.html)) | Slider film through the years, slider poster, first and last year with the change map and a Sankey of what became what, small multiples (Dhaka, Phoenix, Mato Grosso) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/shammun/gis-map-tutorials/blob/main/tutorials/explorers/32_landcover_change_colab.ipynb) · [make your own](https://colab.research.google.com/github/shammun/gis-map-tutorials/blob/main/tutorials/explorers/32_landcover_change_custom_colab.ipynb) · [.py](tutorials/explorers/32_landcover_change.py) |
+| **A flood before and after** ([page](https://shammun.github.io/gis-map-tutorials/explore-flood-before-after.html)) | Sentinel-1 radar change detection or Sentinel-2 with a water index: slider film, slider poster, before / after / flood extent side by side with km² per district (Sylhet 2022, Sindh 2022, Feni 2024, Derna 2023, Valencia 2024) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/shammun/gis-map-tutorials/blob/main/tutorials/explorers/33_flood_before_after_colab.ipynb) · [make your own](https://colab.research.google.com/github/shammun/gis-map-tutorials/blob/main/tutorials/explorers/33_flood_before_after_custom_colab.ipynb) · [.py](tutorials/explorers/33_flood_before_after.py) |
+
+```
+python -m gismaps.landcover map --preset bangladesh
+python -m gismaps.landcover change --preset dhaka --outputs slider,slider_poster,pair,multiples,page
+python -m gismaps.floodchange --preset sylhet_2022 --outputs slider,slider_poster,pair,page
+python -m gismaps.compare demo --out out/compare_demo
+```
+
+No key is needed for the radar and Sentinel-2 routes (Microsoft Planetary Computer), Esri land cover 2017-2023,
+ESA WorldCover and ESA CCI. A free Google Earth Engine project adds the newest Esri years, Dynamic World and MODIS (the
+notebooks have a first-time guide). Data credits: Esri | Impact Observatory (CC BY 4.0); © ESA WorldCover project
+(CC BY 4.0); Dynamic World, Google and WRI (CC BY 4.0); MODIS MCD12Q1 (NASA LP DAAC); ESA CCI Land Cover; contains
+modified Copernicus Sentinel data; JRC Global Surface Water (EC JRC/Google); Copernicus DEM; Natural Earth;
+geoBoundaries.
+<!-- landcover explorer: end -->

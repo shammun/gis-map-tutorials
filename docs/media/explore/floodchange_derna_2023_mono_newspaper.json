@@ -1,0 +1,126 @@
+{
+ "explorer": "floodchange",
+ "made": "2026-11-25T06:38:57",
+ "command": "python -m gismaps.floodchange --preset derna_2023 --theme mono_newspaper --outputs slider_poster,pair --full",
+ "place": {
+  "label": "Derna, Libya, September 2023",
+  "box": [
+   22.54361,
+   32.7,
+   22.71639,
+   32.79
+  ],
+  "isos": [
+   "LBY"
+  ]
+ },
+ "parameters": {
+  "preset": "derna_2023",
+  "method": "s2",
+  "event": null,
+  "country": "Libya",
+  "region": null,
+  "lat": null,
+  "lon": null,
+  "radius_km": null,
+  "box": [
+   22.56,
+   32.7,
+   22.7,
+   32.79
+  ],
+  "before": [
+   "2023-08-20",
+   "2023-09-09"
+  ],
+  "after": [
+   "2023-09-12",
+   "2023-09-30"
+  ],
+  "theme": "mono_newspaper",
+  "background": null,
+  "palette": null,
+  "view": "true",
+  "water_index": "mndwi",
+  "orientation": "landscape",
+  "divider": "vertical",
+  "outputs": [
+   "slider_poster",
+   "pair"
+  ],
+  "fast": false,
+  "route": "auto",
+  "author": "Shammunul Islam",
+  "algo": {
+   "target": "mud",
+   "prefer": "clear"
+  }
+ },
+ "numbers": {
+  "flooded_km2": 2.004,
+  "seen_km2": 160.961,
+  "after_date": "2023-09-22",
+  "before_dates": [
+   "2023-08-28"
+  ],
+  "cell_m": 10.0,
+  "route": "stac",
+  "detail": {
+   "date": "2023-09-22",
+   "before_date": "2023-08-28",
+   "flooded_km2": 2.003972015679664,
+   "seen_km2": 160.9614766239216,
+   "clear_before": 0.999,
+   "clear_after": 1.0,
+   "water_index": "mndwi",
+   "threshold": 0.0,
+   "cell_m": 10.0,
+   "kept": {
+    "seen": 1609615,
+    "candidates": 36100,
+    "sieve": 20039
+   },
+   "districts": [
+    {
+     "name": "Al Qubbah",
+     "km2": 1.925,
+     "share": 0.0152
+    }
+   ],
+   "district_level": "admin1"
+  }
+ },
+ "measured": "ground scoured or under mud",
+ "method_steps": [
+  "Before: Sentinel-2 L2A of 28 Aug 2023, 100 % of the map clear; after: 22 Sep 2023, 100 % clear.",
+  "Cloud mask: scene classification (SCL) classes 2, 4, 5, 6, 7 and 11 kept as clear.",
+  "Water: MNDWI (green, SWIR1; Xu 2006) above 0 on each date.",
+  "Scar: plants lost (NDVI down by more than 0.08) and barer ground (bare soil index, Rikimaru et al. 2002, up by more than 0.04), not water before nor permanent water; patches of fewer than 8 cells dropped."
+ ],
+ "title": "Derna, Libya: the wadi that swept through the city",
+ "subtitle": "Sentinel-2 L2A true colour; scar by NDVI loss + bare soil index rise. Before · 28 Aug 2023; After · 22 Sep 2023. Grid 10 m. Clouds and their shadows are left out.",
+ "story": "Storm Daniel brought torrential rain to north-eastern Libya on 10 September 2023. Two dams on the Wadi Derna above the city burst and a flood wave swept through the city centre to the sea. The World Health Organization reported 4,014 people killed and more than 8,500 missing as of 22 September 2023.",
+ "facts": [
+  {
+   "text": "the burst of two dams caused the release of a devastating flood wave sweeping through the city centre",
+   "source": "UN OCHA, Libya Flood Response Flash Appeal (Sept-Dec 2023)",
+   "url": "https://reliefweb.int/report/libya/libya-flood-response-flash-appeal-sept-2023-dec-2023-issued-september-2023-enar"
+  },
+  {
+   "text": "WHO reported 4,014 people killed and over 8,500 remaining missing (22 September 2023)",
+   "source": "WHO Regional Office for the Eastern Mediterranean, Libya floods",
+   "url": "https://www.emro.who.int/lby/floods/index.html"
+  }
+ ],
+ "note": "The flood wave ran through the city to the sea within hours, so the clear picture after it (22 September) shows little standing water. What it shows is the scar: along the wadi plants and buildings were swept away and the ground was left bare or under mud. The orange area is that scar (plants lost and barer ground on the picture after), not water.",
+ "credits": [
+  "Contains modified Copernicus Sentinel data 2023 (Sentinel-2 Level-2A, Microsoft Planetary Computer)",
+  "Permanent water: JRC Global Surface Water, source EC JRC/Google (Pekel et al. 2016)",
+  "Borders: Natural Earth"
+ ],
+ "author_line": "Map created by Shammunul Islam",
+ "files": {
+  "slider_poster": "floodchange_derna_2023_mono_newspaper_slider_poster.png",
+  "pair": "floodchange_derna_2023_mono_newspaper_pair.png"
+ }
+}

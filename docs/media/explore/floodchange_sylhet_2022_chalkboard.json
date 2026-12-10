@@ -1,0 +1,181 @@
+{
+ "explorer": "floodchange",
+ "made": "2026-11-25T06:42:31",
+ "command": "python -m gismaps.floodchange --preset sylhet_2022 --theme chalkboard --outputs slider_poster,pair --full",
+ "place": {
+  "label": "Sylhet and Sunamganj, June 2022",
+  "box": [
+   90.6,
+   24.29706,
+   92.3,
+   25.25294
+  ],
+  "isos": [
+   "BGD"
+  ]
+ },
+ "parameters": {
+  "preset": "sylhet_2022",
+  "method": "s1",
+  "event": null,
+  "country": "Bangladesh",
+  "region": null,
+  "lat": null,
+  "lon": null,
+  "radius_km": null,
+  "box": [
+   90.6,
+   24.3,
+   92.3,
+   25.25
+  ],
+  "before": [
+   "2022-03-01",
+   "2022-04-30"
+  ],
+  "after": [
+   "2022-06-17",
+   "2022-06-25"
+  ],
+  "theme": "chalkboard",
+  "background": null,
+  "palette": null,
+  "view": "true",
+  "water_index": "mndwi",
+  "orientation": "landscape",
+  "divider": "vertical",
+  "outputs": [
+   "slider_poster",
+   "pair"
+  ],
+  "fast": false,
+  "route": "auto",
+  "author": "Shammunul Islam",
+  "algo": {}
+ },
+ "numbers": {
+  "flooded_km2": 7346.765,
+  "seen_km2": 14560.13,
+  "after_date": "2022-06-18",
+  "before_dates": [
+   "2022-03-14",
+   "2022-03-26",
+   "2022-04-07",
+   "2022-04-19"
+  ],
+  "cell_m": 80.0,
+  "route": "gee",
+  "detail": {
+   "date": "2022-06-18",
+   "flooded_km2": 7346.7651256244735,
+   "seen_km2": 14560.130366264193,
+   "outline_km2": 18159.830315528376,
+   "share_of_seen": 0.5045809989893305,
+   "permanent_km2": 117.2857987988165,
+   "water_before_km2": 474.2082997019638,
+   "masked_km2": 2280.005810031179,
+   "threshold_db": -14.070907286368318,
+   "threshold_how": "split-based Otsu, median of 54 two-humped tiles of 60",
+   "ashman_d": 4.6979155614577355,
+   "cells_kept": {
+    "seen": 2274852,
+    "open_water": 1204929,
+    "change": 1203626,
+    "candidates": 1167739,
+    "not_permanent": 1159618,
+    "terrain": 1159447,
+    "sieve": 1147786
+   },
+   "cell_m": 80.0,
+   "track": 77,
+   "orbit": "descending",
+   "polarisation": "VV",
+   "before_dates": [
+    "2022-03-14",
+    "2022-03-26",
+    "2022-04-07",
+    "2022-04-19"
+   ],
+   "after_dates": [
+    "2022-06-18"
+   ],
+   "by_date": [
+    {
+     "date": "2022-06-18",
+     "km2": 7346.77,
+     "threshold_db": -14.07
+    }
+   ],
+   "districts": [
+    {
+     "name": "Sunamganj",
+     "km2": 2650.57,
+     "share": 0.7408
+    },
+    {
+     "name": "Sylhet",
+     "km2": 1510.942,
+     "share": 0.4868
+    },
+    {
+     "name": "Kishoreganj",
+     "km2": 999.422,
+     "share": 0.8283
+    },
+    {
+     "name": "Habiganj",
+     "km2": 948.976,
+     "share": 0.5862
+    },
+    {
+     "name": "Netrakona",
+     "km2": 606.436,
+     "share": 0.8169
+    },
+    {
+     "name": "Maulvibazar",
+     "km2": 581.394,
+     "share": 0.2542
+    }
+   ],
+   "district_level": "admin2"
+  }
+ },
+ "measured": "new water",
+ "method_steps": [
+  "Orbit: track 77 (descending), the track with pictures in both windows that covers most of the map (80 %). 3 passes after and 19 before were on offer.",
+  "Reference: the median of 4 passes, 14 Mar to 19 Apr 2022.",
+  "Speckle: lee filter, 5 x 5 cells, on linear power; each 80 m cell is already the mean of 64 cells of 10 m. Then decibels.",
+  "Open water: darker than -14.1 dB in VV (split-based Otsu, median of 54 two-humped tiles of 60).",
+  "Change: at least 3 dB darker than the reference.",
+  "Masks: permanent water (JRC Global Surface Water, water in at least 10 months of the year), slopes steeper than 5°, cells more than 20 m above the nearest permanent water.",
+  "Minimum mapping unit: groups of fewer than 8 cells dropped (5.1 ha)."
+ ],
+ "title": "North-east Bangladesh under water, June 2022",
+ "subtitle": "Sentinel-1 radar VV, track 77 (descending); change detection (dark after and ≥ 3 dB darker than before). Before · 14 Mar to 19 Apr 2022; After · 18 Jun 2022. Grid 80 m. Radar sees through cloud; water under trees and between buildings is not seen.",
+ "story": "In mid-June 2022 record rain over the Meghalaya hills of India ran down into the haor basin of north-east Bangladesh. On 19 June the United Nations, quoting the national Flood Forecasting and Warning Centre, reported around 94 per cent of Sunamganj district and over 84 per cent of Sylhet district submerged; three days later an estimated 7.2 million people in nine districts were affected.",
+ "facts": [
+  {
+   "text": "\"around 94 percent of Sunamganj and over 84 percent of Sylhet are submerged\" (Flood Forecasting and Warning Centre)",
+   "source": "Office of the UN Resident Coordinator in Bangladesh, Severe flash floods, Situation Update 1, 19 June 2022",
+   "url": "https://bangladesh.un.org/en/download/109248/186873"
+  },
+  {
+   "text": "\"An estimated 7.2 million people are affected\" in nine north-eastern districts",
+   "source": "Office of the UN Resident Coordinator in Bangladesh, Situation Update 2, 22 June 2022",
+   "url": "https://bangladesh.un.org/en/187390-severe-flash-floods-situation-update-2-22-june-2022"
+  }
+ ],
+ "note": "The haors (wide shallow basins) fill with water every monsoon. Against a dry-season picture the map shows that seasonal water together with the flood.",
+ "credits": [
+  "Contains modified Copernicus Sentinel data 2022 (Sentinel-1 GRD, processed in Google Earth Engine)",
+  "Permanent water: JRC Global Surface Water, source EC JRC/Google (Pekel et al. 2016)",
+  "Heights: Copernicus DEM © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA",
+  "Borders: Natural Earth; district lines and names: geoBoundaries (BGD ADM2 CC BY 3.0 IGO)"
+ ],
+ "author_line": "Map created by Shammunul Islam",
+ "files": {
+  "slider_poster": "floodchange_sylhet_2022_chalkboard_slider_poster.png",
+  "pair": "floodchange_sylhet_2022_chalkboard_pair.png"
+ }
+}

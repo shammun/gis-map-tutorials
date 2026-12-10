@@ -1,0 +1,177 @@
+{
+ "explorer": "floodchange",
+ "made": "2026-11-25T06:39:25",
+ "command": "python -m gismaps.floodchange --preset valencia_2024 --theme classic_dark --outputs slider_poster,pair --full",
+ "place": {
+  "label": "L'Horta Sud and the Albufera, Valencia, 2024",
+  "box": [
+   -0.65135,
+   39.25,
+   -0.11865,
+   39.505
+  ],
+  "isos": [
+   "ESP"
+  ]
+ },
+ "parameters": {
+  "preset": "valencia_2024",
+  "method": "s2",
+  "event": null,
+  "country": "Spain",
+  "region": null,
+  "lat": null,
+  "lon": null,
+  "radius_km": null,
+  "box": [
+   -0.52,
+   39.25,
+   -0.25,
+   39.505
+  ],
+  "before": [
+   "2024-10-05",
+   "2024-10-28"
+  ],
+  "after": [
+   "2024-10-30",
+   "2024-11-12"
+  ],
+  "theme": "classic_dark",
+  "background": null,
+  "palette": null,
+  "view": "true",
+  "water_index": "mndwi",
+  "orientation": "landscape",
+  "divider": "vertical",
+  "outputs": [
+   "slider_poster",
+   "pair"
+  ],
+  "fast": false,
+  "route": "auto",
+  "author": "Shammunul Islam",
+  "algo": {}
+ },
+ "numbers": {
+  "flooded_km2": 26.44,
+  "seen_km2": 1194.754,
+  "after_date": "2024-11-10",
+  "before_dates": [
+   "2024-10-26"
+  ],
+  "cell_m": 20.0,
+  "route": "stac",
+  "detail": {
+   "date": "2024-11-10",
+   "before_date": "2024-10-26",
+   "flooded_km2": 26.439586661420513,
+   "seen_km2": 1194.7540519827721,
+   "clear_before": 0.998,
+   "clear_after": 0.933,
+   "water_index": "mndwi",
+   "threshold": 0.0,
+   "cell_m": 20.0,
+   "kept": {
+    "seen": 2986804,
+    "water_after": 1350924,
+    "new_water": 73204,
+    "not_permanent": 70830,
+    "sieve": 66051
+   },
+   "districts": [
+    {
+     "name": "Sueca",
+     "km2": 10.948,
+     "share": 0.3013
+    },
+    {
+     "name": "València",
+     "km2": 3.908,
+     "share": 0.0313
+    },
+    {
+     "name": "Alfafar",
+     "km2": 3.634,
+     "share": 0.3712
+    },
+    {
+     "name": "Sollana",
+     "km2": 2.993,
+     "share": 0.0841
+    },
+    {
+     "name": "Silla",
+     "km2": 1.835,
+     "share": 0.0735
+    },
+    {
+     "name": "Massanassa",
+     "km2": 1.203,
+     "share": 0.2158
+    },
+    {
+     "name": "Catarroja",
+     "km2": 0.76,
+     "share": 0.0592
+    },
+    {
+     "name": "Xirivella",
+     "km2": 0.182,
+     "share": 0.0375
+    },
+    {
+     "name": "Albal",
+     "km2": 0.176,
+     "share": 0.0242
+    },
+    {
+     "name": "Llombai",
+     "km2": 0.169,
+     "share": 0.0036
+    },
+    {
+     "name": "Carlet",
+     "km2": 0.155,
+     "share": 0.0197
+    },
+    {
+     "name": "Quart de Poblet",
+     "km2": 0.089,
+     "share": 0.0045
+    }
+   ],
+   "district_level": "admin3"
+  },
+  "flood_date": "2024-10-29",
+  "after_picture_days_after_flood": 12
+ },
+ "measured": "new water",
+ "method_steps": [
+  "Before: Sentinel-2 L2A of 26 Oct 2024, 100 % of the map clear; after: 10 Nov 2024, 93 % clear.",
+  "Cloud mask: scene classification (SCL) classes 2, 4, 5, 6, 7 and 11 kept as clear.",
+  "Water: MNDWI (green, SWIR1; Xu 2006) above 0 on each date.",
+  "Flood: water after that was not water before, not permanent water (JRC GSW, ≥ 10 months a year), seen clear on both dates; patches of fewer than 8 cells dropped."
+ ],
+ "title": "Valencia, October 2024: the DANA floods south of the city",
+ "subtitle": "Sentinel-2 L2A true colour; water by MNDWI (green, SWIR1; Xu 2006). Before · 26 Oct 2024; After · 10 Nov 2024. Grid 20 m. Clouds and their shadows are left out.",
+ "story": "On 29 October 2024 a cut-off low (DANA) poured extreme rain on the province of Valencia. The Poyo ravine overflowed into Paiporta, Catarroja and the other towns of L'Horta Sud, and the water ran on into the Albufera lagoon. Spain's government reported 223 deaths by 8 November 2024.",
+ "facts": [
+  {
+   "text": "death toll from Spain's floods climbs to 223 (Spain's transport minister, 8 November 2024)",
+   "source": "Anadolu Agency, 8 November 2024",
+   "url": "https://aa.com.tr/en/europe/death-toll-from-spains-floods-climbs-to-223/3388778"
+  }
+ ],
+ "note": "The after picture is the first clear one, 12 days after the flood of 29 Oct 2024: orange is the water still standing then (residual water), not the flood at its peak. The rice fields round the Albufera are often flooded on purpose in autumn and winter: water there is not all flood.",
+ "credits": [
+  "Contains modified Copernicus Sentinel data 2024 (Sentinel-2 Level-2A, Microsoft Planetary Computer)",
+  "Permanent water: JRC Global Surface Water, source EC JRC/Google (Pekel et al. 2016)",
+  "Borders: Natural Earth; district lines and names: geoBoundaries (ESP ADM2 National Institute of Statistics (INE) Data License)"
+ ],
+ "author_line": "Map created by Shammunul Islam",
+ "files": {
+  "slider_poster": "floodchange_valencia_2024_classic_dark_slider_poster.png",
+  "pair": "floodchange_valencia_2024_classic_dark_pair.png"
+ }
+}

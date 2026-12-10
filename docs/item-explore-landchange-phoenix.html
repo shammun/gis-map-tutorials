@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phoenix grows into the desert · GIS map tutorials</title>
+<meta name="description" content="The Phoenix metropolitan area in the Sonoran Desert keeps adding new housing at its edges, on former farmland and desert scrub; the maps show where, y">
+<meta name="author" content="Shammunul Islam">
+<meta property="og:title" content="Phoenix grows into the desert · GIS map tutorials">
+<meta property="og:description" content="The Phoenix metropolitan area in the Sonoran Desert keeps adding new housing at its edges, on former farmland and desert scrub; the maps show where, y">
+<meta property="og:image" content="https://shammun.github.io/gis-map-tutorials/media/explore/landcover_phoenix_800.jpg">
+<style>
+:root{--bg:#0b1020;--bg2:#0e1528;--panel:#111a30;--line:#24304f;--ink:#f1ede4;--soft:#d9d4c7;--muted:#9aa3b8;
+--amber:#f2b33d;--orange:#e8833a;--teal:#2aa198;--serif:Georgia,"DejaVu Serif","Times New Roman",serif;
+--sans:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,"DejaVu Sans",sans-serif;
+--mono:Consolas,"SFMono-Regular",Menlo,"DejaVu Sans Mono",monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;
+-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+img,video{max-width:100%;height:auto}
+a{color:var(--amber);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+nav{position:sticky;top:0;z-index:1000;background:rgba(11,16,32,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:6px;min-height:48px}
+nav .brand{font-family:var(--serif);font-weight:bold;font-size:17px;color:var(--ink);white-space:nowrap;padding:12px 8px 12px 0}
+nav .links{display:flex;gap:2px;margin-left:auto;min-width:0;font-size:15px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+nav .links::-webkit-scrollbar{display:none}
+nav .links a{color:var(--muted);padding:13px 10px;display:inline-block}
+nav .links a:hover{color:var(--ink);text-decoration:none}
+header.hero{padding:44px 0 36px;border-bottom:1px solid var(--line);
+background:radial-gradient(1100px 420px at 78% -10%,rgba(242,179,61,.13),transparent 60%),
+radial-gradient(900px 380px at 8% 0%,rgba(42,161,152,.10),transparent 60%)}
+.eyebrow{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+h1{font-family:var(--serif);font-size:clamp(34px,6.2vw,72px);line-height:1.06;margin:0 0 18px;font-weight:bold;letter-spacing:-.01em}
+h1 em{color:var(--orange);font-style:italic}
+.lede{font-family:var(--serif);font-style:italic;font-size:clamp(18px,2.1vw,24px);color:var(--soft);max-width:860px;margin:0 0 16px}
+.intro{max-width:820px;color:var(--soft);margin:0 0 12px}
+.stats{display:flex;flex-wrap:wrap;gap:12px 26px;margin:24px 0 0;padding:0;list-style:none;color:var(--muted);font-size:15px}
+.stats b{display:block;font-family:var(--serif);font-size:28px;color:var(--amber);font-weight:bold;line-height:1.1}
+section{padding:44px 0 10px}
+section h2{font-family:var(--serif);font-size:clamp(26px,3.6vw,42px);margin:0 0 10px;line-height:1.15}
+section .sub{color:var(--soft);max-width:840px;margin:0 0 12px}
+.strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;margin:20px 0 4px}
+.strip a{display:block;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel);aspect-ratio:16/10;min-height:44px}
+.strip img{width:100%;height:100%;object-fit:cover;display:block}
+.card{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;padding:30px 0;border-top:1px solid var(--line)}
+.card>div{min-width:0}
+.media figure{margin:0 0 14px}
+.media img.poster,.media video{width:100%;display:block;border-radius:10px;border:1px solid var(--line);background:#05070d}
+.media figcaption{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.media .under{display:flex;flex-wrap:wrap;gap:0 4px;font-size:14.5px}
+.media .under a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px 0 0}
+.card.portrait .media{max-width:520px}
+.kicker{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin:2px 0 8px}
+.card h3{font-family:var(--serif);font-size:clamp(24px,2.7vw,34px);line-height:1.15;margin:0 0 12px}
+.card p.what{color:var(--soft);margin:0 0 16px}
+.card h4{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:18px 0 8px;font-weight:600}
+ul.data{margin:0;padding:0;list-style:none;font-size:15px;color:var(--soft)}
+ul.data li{padding:0 0 8px}
+ul.data .lic{display:block;color:var(--muted);font-size:14px}
+ol.steps{margin:0;padding:0 0 0 22px;color:var(--soft);font-size:15.5px}
+ol.steps li{padding:0 0 7px}
+ol.steps li::marker{color:var(--teal);font-weight:700}
+p.tools{font-size:15px;color:var(--soft);margin:0}
+p.note{font-size:15px;color:var(--ink);background:#1b2440;border-left:4px solid var(--orange);padding:10px 12px;border-radius:4px;margin:14px 0 0}
+ul.credits{margin:0;padding:0;list-style:none;font-size:14px;color:var(--muted)}
+ul.credits li.author{color:var(--ink);font-weight:600;font-size:15px}
+pre{background:#070b17;border:1px solid var(--line);border-radius:8px;padding:12px 14px;overflow-x:auto;font-size:13.5px;
+line-height:1.5;color:#dfe6f5;font-family:var(--mono);margin:8px 0 0;max-width:100%;-webkit-overflow-scrolling:touch}
+code{font-family:var(--mono);font-size:.92em;color:#e9dfc6;overflow-wrap:anywhere}
+pre code{overflow-wrap:normal}
+details{border:1px solid var(--line);border-radius:8px;margin:14px 0 0;background:var(--panel)}
+details summary{cursor:pointer;min-height:44px;display:flex;flex-wrap:wrap;align-items:center;padding:8px 14px;font-size:15px;color:var(--ink);list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"▸";color:var(--amber);margin-right:10px}
+details[open] summary::before{content:"▾"}
+details pre{margin:0;border:0;border-top:1px solid var(--line);border-radius:0 0 8px 8px;max-height:70vh;overflow:auto}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border-radius:999px;
+border:1px solid var(--line);color:var(--ink);font-size:15px;background:var(--panel);font-family:var(--sans);cursor:pointer}
+.btn:hover{border-color:var(--amber);text-decoration:none;background:#16213d}
+.btn.primary{background:var(--amber);border-color:var(--amber);color:#1a1405;font-weight:700;font-size:16px;width:100%;min-height:52px}
+.btn.primary:hover{background:#ffc655}
+.tut{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:20px 0 0}
+.tut article{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:16px 16px 6px}
+.tut .n{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+.tut h3{font-family:var(--serif);font-size:20px;margin:4px 0 6px;line-height:1.25}
+.tut p{font-size:15px;color:var(--soft);margin:0 0 4px}
+.tut .l{display:flex;flex-wrap:wrap;gap:0 6px;font-size:15px}
+.tut .l a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px 0 0}
+.two{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.two>div{min-width:0}
+.two h3{font-family:var(--serif);font-size:21px;margin:0 0 8px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin-top:8px;min-width:560px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase}
+td{color:var(--soft)}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+#citymap{width:100%;height:60vh;min-height:320px;border-radius:10px;border:1px solid var(--line);background:#0e1528;margin:12px 0;z-index:1}
+.form{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:14px 0 0}
+.form label{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block;margin:0 0 4px}
+.form select,.form input[type=text]{width:100%;min-height:46px;border-radius:8px;border:1px solid var(--line);background:#070b17;
+color:var(--ink);font-size:16px;padding:0 12px;font-family:var(--sans)}
+.row{display:flex;gap:8px}
+.row input{flex:1;min-width:0}
+.checks{display:flex;flex-wrap:wrap;gap:6px 18px}
+.checks label{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:16px;text-transform:none;letter-spacing:0;color:var(--ink);margin:0}
+.checks input{width:22px;height:22px;accent-color:var(--amber)}
+#chosen{font-size:17px;color:var(--ink);margin:10px 0 0;font-weight:600}
+footer{margin-top:44px;border-top:1px solid var(--line);background:var(--bg2);padding:32px 0 48px;color:var(--muted);font-size:15px}
+footer p{max-width:900px;margin:0 0 10px}
+footer strong{color:var(--ink)}
+@media (min-width:720px){
+ .wrap{padding:0 28px}
+ body{font-size:17px}
+ header.hero{padding:76px 0 52px}
+ section{padding:64px 0 20px}
+ .card{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:36px;padding:42px 0;align-items:start}
+ .card.portrait{grid-template-columns:minmax(0,.8fr) minmax(0,1fr)}
+ .card.portrait .media{max-width:none}
+ .media{position:sticky;top:64px}
+ .btn.primary{width:auto}
+ .tut{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+ .two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .strip{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+ .form{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .form .wide{grid-column:1 / -1}
+ table{min-width:0}
+}
+
+.xnav{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.xnav a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:999px;color:var(--ink);font-size:15px;background:var(--panel)}
+.xnav a.on{border-color:var(--amber);color:var(--amber)}
+.xmap{width:100%;height:56vh;min-height:320px;max-height:620px;border-radius:10px;border:1px solid var(--line);background:#0e1528;margin:12px 0;z-index:1}
+.xmap .leaflet-bar a,.xmap.leaflet-touch .leaflet-bar a{width:44px !important;height:44px !important;line-height:44px !important;font-size:22px}
+.xlist{max-height:320px;overflow-y:auto;border:1px solid var(--line);border-radius:10px;margin-top:10px;background:var(--bg2)}
+.xlist button{display:flex;gap:8px;justify-content:space-between;align-items:center;width:100%;min-height:46px;padding:6px 12px;background:none;border:0;
+border-bottom:1px solid var(--line);color:var(--ink);font-size:15.5px;text-align:left;cursor:pointer;font-family:var(--sans)}
+.xlist button.on{background:rgba(242,179,61,.16)}
+.xlist button span.m{color:var(--muted);font-size:13.5px;white-space:nowrap}
+.xform{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:14px 0 0}
+.xform>div{min-width:0}
+.xform label.t{display:block;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
+.xform select,.xform input[type=text],.xform input[type=number],.xform input[type=date]{width:100%;min-height:46px;border-radius:8px;border:1px solid var(--line);
+background:#070b17;color:var(--ink);font-size:16px;padding:0 12px;font-family:var(--sans)}
+.xform input[type=range]{width:100%;min-height:44px;accent-color:var(--amber)}
+.ticks{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.ticks label{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);font-size:15.5px;cursor:pointer}
+.ticks input{width:20px;height:20px;accent-color:var(--amber)}
+.xsay{font-size:17px;color:var(--ink);margin:10px 0 0;font-weight:600;min-height:28px}
+h4.s{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:22px 0 0}
+.pgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:18px}
+.pcard{display:block;border:1px solid var(--line);border-radius:12px;background:var(--bg2);overflow:hidden;min-width:0;color:var(--ink)}
+.pcard:hover{border-color:var(--amber);text-decoration:none}
+.pcard img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;background:#05070d}
+.pcard.tall img{aspect-ratio:4/5;object-position:50% 30%}
+.pcard .b{padding:12px 14px 14px}
+.pcard h3{font-family:var(--serif);font-size:20px;margin:0 0 4px}
+.pcard p{margin:0;color:var(--soft);font-size:15px}
+.pcard .k{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin:0 0 4px}
+.crumbs{font-size:14.5px;color:var(--muted);padding:14px 0 0;display:flex;flex-wrap:wrap;gap:0 8px;align-items:center}
+.crumbs a{display:inline-flex;align-items:center;min-height:44px;color:var(--amber)}
+@media (min-width:720px){.xform{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.xform .wide{grid-column:1 / -1}.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1000px){.pgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.pgrid.four{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+.xvals{position:relative}.xvals .btn{position:absolute;top:8px;right:8px;min-height:44px;padding:0 14px;font-size:14px}
+.xvals pre{padding-right:86px;white-space:pre-wrap;overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.hint{font-size:14.5px;color:var(--muted);margin:6px 0 0}.card.wide{display:block}.card.wide .media{max-width:none;margin-bottom:18px}
+.card.wide .media video,.card.wide .media img.poster{width:100%;height:auto}
+.looks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0 4px}@media (min-width:720px){.looks{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.look{display:block;padding:0;min-height:44px;border:2px solid var(--line);border-radius:10px;background:var(--bg2);color:var(--ink);overflow:hidden;cursor:pointer;text-align:left;font:inherit}
+.look img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}.look span{display:block;padding:7px 10px 9px;font-size:14px}
+.look em{font-style:normal;color:var(--muted);font-size:12.5px;margin-left:4px}.look.on{border-color:var(--amber);box-shadow:0 0 0 2px var(--amber)}
+iframe.view{width:100%;height:min(78vh,820px);min-height:520px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.guide li{margin:6px 0}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="brand" href="index.html">GIS map tutorials</a>
+<div class="links"><a href="index.html">Home</a><a href="explore-landcover.html">Land cover</a><a href="explore-landcover-change.html">Land cover change</a><a href="explore-flood-before-after.html">Flood before/after</a><a href="https://github.com/shammun/gis-map-tutorials" target="_blank" rel="noopener">GitHub</a></div></div></nav>
+<div class="wrap"><div class="crumbs"><a href="index.html">Gallery</a><span>›</span><a href="explore-landcover-change.html">Land cover change over time</a><span>›</span><span>Phoenix grows into the desert</span></div></div>
+<main><section style="padding-top:8px"><div class="wrap">
+<article class="card wide" id="landchange-phoenix">
+  <div class="media">
+    <figure id="fig_video"><figcaption>The slider film</figcaption><video id="m_video" controls playsinline muted loop preload="metadata" width="1280" height="720" poster="media/explore/landcover_phoenix_800.jpg" src="media/explore/landcover_phoenix.mp4"></video></figure>
+    <figure><figcaption>The slider poster (the line in the middle) (tap for full size)</figcaption><a id="m_link" href="media/explore/landcover_phoenix.jpg"><img id="m_poster" class="poster" loading="lazy" width="800" height="450" src="media/explore/landcover_phoenix_800.jpg" alt="Phoenix grows into the desert: the poster"></a></figure>
+    <figure id="fig_pair"><figcaption>Without a slider: side by side</figcaption><a id="p_link" href="media/explore/landcover_phoenix_pair.jpg"><img id="m_pair" class="poster" loading="lazy" width="800" height="450" src="media/explore/landcover_phoenix_pair_800.jpg" alt="Phoenix grows into the desert: without a slider: side by side"></a></figure>
+    <figure><figcaption>Year by year: the cells that changed flash, then settle</figcaption><video controls playsinline muted loop preload="metadata" width="1280" height="720" poster="media/explore/landcover_phoenix_multiples_800.jpg" src="media/explore/landcover_phoenix_timelapse.mp4"></video></figure>
+    <figure id="fig_mult"><figcaption>Small multiples: one map per year</figcaption><a id="u_link" href="media/explore/landcover_phoenix_multiples.jpg"><img id="m_mult" class="poster" loading="lazy" width="800" height="450" src="media/explore/landcover_phoenix_multiples_800.jpg" alt="Phoenix grows into the desert: small multiples: one map per year"></a></figure>
+    <figure id="fig_gif"><figcaption>The GIF</figcaption><img id="m_gif" class="poster" loading="lazy" width="640" height="360" src="media/explore/landcover_phoenix.gif" alt="Phoenix grows into the desert: the gif"></figure>
+    <div class="under"><a id="d_poster" href="media/explore/landcover_phoenix.jpg">Poster (JPG)</a><a id="d_video" href="media/explore/landcover_phoenix.mp4">Video (MP4)</a><a id="d_json" href="media/explore/landcover_phoenix.json">Record (JSON)</a></div>
+  </div>
+  <div class="text">
+    <p class="kicker">Land cover change</p>
+    <h3>Phoenix grows into the desert</h3>
+    <p class="what">The Phoenix metropolitan area in the Sonoran Desert keeps adding new housing at its edges, on former farmland and desert scrub; the maps show where, year by year.</p>
+    <p class="note">Esri | Impact Observatory annual land use / land cover, 2017–2025 (9 maps), eight common classes, grid 80 m. Built-up: 3,052 km² in 2017, 3,421 km² in 2025.</p>
+    <h4>The same map in other looks</h4><p class="hint">Tap a picture: the posters (and the film, where one exists) change to that look, and so do the code and the command below (the only change is <code>theme=</code>).</p><div class="looks" id="variants"><button type="button" class="look on" data-i="0" aria-label="Look Sand &amp; terracotta"><img loading="lazy" width="800" height="450" src="media/explore/landcover_phoenix_800.jpg" alt="Phoenix grows into the desert in the look Sand &amp; terracotta"><span>Sand &amp; terracotta <em>light · film · default</em></span></button><button type="button" class="look" data-i="1" aria-label="Look Nordic light"><img loading="lazy" width="800" height="450" src="media/explore/landcover_phoenix_nordic_light_800.jpg" alt="Phoenix grows into the desert in the look Nordic light"><span>Nordic light <em>light</em></span></button><button type="button" class="look" data-i="2" aria-label="Look Paper atlas"><img loading="lazy" width="800" height="450" src="media/explore/landcover_phoenix_paper_atlas_800.jpg" alt="Phoenix grows into the desert in the look Paper atlas"><span>Paper atlas <em>light</em></span></button><button type="button" class="look" data-i="3" aria-label="Look Night satellite"><img loading="lazy" width="800" height="450" src="media/explore/landcover_phoenix_night_satellite_800.jpg" alt="Phoenix grows into the desert in the look Night satellite"><span>Night satellite <em>dark</em></span></button><button type="button" class="look" data-i="4" aria-label="Look Ocean deep"><img loading="lazy" width="800" height="450" src="media/explore/landcover_phoenix_ocean_deep_800.jpg" alt="Phoenix grows into the desert in the look Ocean deep"><span>Ocean deep <em>dark</em></span></button><button type="button" class="look" data-i="5" aria-label="Look Mono newspaper"><img loading="lazy" width="800" height="450" src="media/explore/landcover_phoenix_mono_newspaper_800.jpg" alt="Phoenix grows into the desert in the look Mono newspaper"><span>Mono newspaper <em>light</em></span></button></div>
+    <div class="btns"><a class="btn primary" href="https://colab.research.google.com/github/shammun/gis-map-tutorials/blob/main/tutorials/explorers/32_landcover_change_colab.ipynb" target="_blank" rel="noopener">Reproduce this (Colab)</a>
+    <a class="btn" href="https://colab.research.google.com/github/shammun/gis-map-tutorials/blob/main/tutorials/explorers/32_landcover_change_custom_colab.ipynb" target="_blank" rel="noopener">Make your own (Colab)</a>
+    <a class="btn" href="explore-landcover-change.html#make">Choose your own place</a>
+    <a class="btn" href="tutorials/32_landcover_change.html">Read the notebook</a></div>
+    <p class="hint">"Reproduce this" opens the notebook: set <code>PRESET = &quot;phoenix&quot;</code> in its Settings cell, then Runtime ▸ Run all. It uses the newest data, looked up when you run it (land cover: <code>DATA = &quot;latest&quot;</code>; <code>&quot;recorded&quot;</code> for the years shown here). No key needed for the radar and Sentinel-2 routes and for Esri up to 2023; Earth Engine (free) gives the newest land-cover years.</p>
+    <h4>Drag the line yourself</h4><iframe class="view" loading="lazy" title="Interactive before/after of Phoenix grows into the desert" src="media/explore/landcover_phoenix_view.html"></iframe><p class="hint"><a href="media/explore/landcover_phoenix_view.html">Open the interactive page on its own</a></p>
+    <h4>The numbers</h4>
+    <div class="tablewrap"><table style="min-width:0"><tbody><tr><td>Product</td><td>Esri | Impact Observatory annual land use / land cover</td></tr><tr><td>Years</td><td>2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025</td></tr><tr><td>Size of a counted cell</td><td>80 m</td></tr><tr><td>Area mapped</td><td>9,745 km²</td></tr><tr><td>Shrub and grass</td><td>5,796 km² in 2025 (was 5,891 km² in 2017)</td></tr><tr><td>Built-up</td><td>3,421 km² in 2025 (was 3,052 km² in 2017)</td></tr><tr><td>Crops</td><td>429 km² in 2025 (was 574 km² in 2017)</td></tr><tr><td>Water</td><td>51 km² in 2025 (was 54 km² in 2017)</td></tr><tr><td>Bare ground</td><td>30 km² in 2025 (was 127 km² in 2017)</td></tr><tr><td>Trees</td><td>15 km² in 2025 (was 45 km² in 2017)</td></tr><tr><td>Flooded vegetation</td><td>2 km² in 2025 (was 1 km² in 2017)</td></tr><tr><td>Cells that changed class, 2017 to 2025</td><td>659 km²</td></tr></tbody></table></div>
+    
+    <h4>How to read it</h4>
+    <ol class="steps"><li>In the film and on the slider poster the left of the line is the earlier year and the right the later year; the chips name them.</li><li>On the side-by-side poster the third map keeps only the cells that changed class, in their new colour; everything else is pale.</li><li>The Sankey joins each class of the first year (left) to the classes of the same cells in the last year (right); ribbon width = area. Pale ribbons kept their class.</li><li>Every year is classified on its own, so some cells flip between similar classes even where nothing changed: trust trends over several years more than one year&#x27;s jump.</li>
+    <li>"Map created by Shammunul Islam" says who made the map; the lines beside it name the data. Make your own with <code>author=</code> or the <code>AUTHOR</code> box of the notebook.</li></ol>
+    
+    <h4>The film of this map, in any look</h4>
+    <p class="what" style="font-size:15px">Films are made for a few maps only; any other map and look gets its film with one command (leave out <code>--full</code> for a quick one), or with the cell "Make the video for any combination" of the notebooks:</p>
+    <div class="xvals"><pre id="c_film">python -m gismaps.landcover change --preset phoenix --theme sand_terracotta --outputs slider --full</pre><button class="btn" type="button" data-copy="c_film">Copy</button></div>
+    <h4>Make this one again</h4>
+    <p class="what" style="font-size:15px">1 · Install (Python 3.10 or newer):</p><pre>pip install &quot;gismaps @ git+https://github.com/shammun/gis-map-tutorials&quot; pystac-client planetary-computer rasterio earthengine-api</pre>
+    <p class="what" style="font-size:15px;margin-top:10px">2 · The command recorded with the map (every parameter; data versions are in the JSON record):</p>
+    <div class="xvals"><pre id="c_cli">python -m gismaps.landcover change --preset phoenix --years 2017-2025 --outputs slider,slider_poster,pair,multiples,page --full --name landcover_phoenix</pre><button class="btn" type="button" data-copy="c_cli">Copy</button></div>
+    <p class="what" style="font-size:15px;margin-top:10px">The same in Python:</p>
+    <div class="xvals"><pre id="c_py">from gismaps.landcover import explore
+
+made = explore.make(preset=&quot;phoenix&quot;, fast=False)</pre><button class="btn" type="button" data-copy="c_py">Copy</button></div>
+    <h4>Data and credits</h4><ul class="data"><li><a href="https://livingatlas.arcgis.com/landcoverexplorer" target="_blank" rel="noopener">Esri | Impact Observatory 10 m annual land use / land cover</a><span class="lic">CC BY 4.0; Karra et al. (2021)</span></li><li><a href="https://esa-worldcover.org" target="_blank" rel="noopener">ESA WorldCover 10 m (2020 v100, 2021 v200)</a><span class="lic">CC BY 4.0; © ESA WorldCover project, contains modified Copernicus Sentinel data</span></li><li><a href="https://dynamicworld.app" target="_blank" rel="noopener">Dynamic World V1 (Google, World Resources Institute)</a><span class="lic">CC BY 4.0; Brown et al. (2022)</span></li><li><a href="https://doi.org/10.5067/MODIS/MCD12Q1.061" target="_blank" rel="noopener">MODIS MCD12Q1 v6.1 land cover (NASA LP DAAC)</a><span class="lic">NASA open data; Friedl and Sulla-Menashe (2022)</span></li><li><a href="https://www.esa-landcover-cci.org" target="_blank" rel="noopener">ESA CCI Land Cover 1992-2020 (via Microsoft Planetary Computer)</a><span class="lic">ESA CCI / C3S licence, free with citation</span></li><li><a href="https://planetarycomputer.microsoft.com" target="_blank" rel="noopener">Microsoft Planetary Computer (no-key route)</a><span class="lic">STAC catalogue, anonymous reading</span></li><li><a href="https://earthengine.google.com" target="_blank" rel="noopener">Google Earth Engine (optional route)</a><span class="lic">free for noncommercial use with a registered Cloud project</span></li><li><a href="https://www.geoboundaries.org/" target="_blank" rel="noopener">Natural Earth (coast, borders); geoBoundaries (district lines and names)</a><span class="lic">Natural Earth: public domain; geoBoundaries: each country&#x27;s layer under its licence, printed on the map</span></li></ul>
+    <h4>Tools</h4><p class="tools">numpy · scipy · rasterio · pystac-client · planetary-computer · shapely · matplotlib · pillow · ffmpeg · earthengine-api (optional)</p>
+  </div>
+</article>
+<div class="btns back" style="margin-top:26px"><a class="btn" href="explore-landcover-change.html">← Land cover change over time</a><a class="btn" href="index.html">← Back to the gallery</a></div>
+</div></section></main>
+<script>
+(function(){
+  var V = [{"stem": "landcover_phoenix", "video": true, "gif": true, "pair": true, "multiples": true, "cli": "python -m gismaps.landcover change --preset phoenix --years 2017-2025 --outputs slider,slider_poster,pair,multiples,page --full --name landcover_phoenix", "py": "from gismaps.landcover import explore\n\nmade = explore.make(preset=\"phoenix\", fast=False)", "film": "python -m gismaps.landcover change --preset phoenix --theme sand_terracotta --outputs slider --full"}, {"stem": "landcover_phoenix_nordic_light", "video": false, "gif": false, "pair": true, "multiples": false, "cli": "python -m gismaps.landcover change --preset phoenix --years 2017-2025 --theme nordic_light --outputs slider_poster,pair --full --name landcover_phoenix_nordic_light", "py": "from gismaps.landcover import explore\n\nmade = explore.make(preset=\"phoenix\", theme=\"nordic_light\", fast=False)", "film": "python -m gismaps.landcover change --preset phoenix --theme nordic_light --outputs slider --full"}, {"stem": "landcover_phoenix_paper_atlas", "video": false, "gif": false, "pair": true, "multiples": false, "cli": "python -m gismaps.landcover change --preset phoenix --years 2017-2025 --theme paper_atlas --outputs slider_poster,pair --full --name landcover_phoenix_paper_atlas", "py": "from gismaps.landcover import explore\n\nmade = explore.make(preset=\"phoenix\", theme=\"paper_atlas\", fast=False)", "film": "python -m gismaps.landcover change --preset phoenix --theme paper_atlas --outputs slider --full"}, {"stem": "landcover_phoenix_night_satellite", "video": false, "gif": false, "pair": true, "multiples": false, "cli": "python -m gismaps.landcover change --preset phoenix --years 2017-2025 --theme night_satellite --outputs slider_poster,pair --full --name landcover_phoenix_night_satellite", "py": "from gismaps.landcover import explore\n\nmade = explore.make(preset=\"phoenix\", theme=\"night_satellite\", fast=False)", "film": "python -m gismaps.landcover change --preset phoenix --theme night_satellite --outputs slider --full"}, {"stem": "landcover_phoenix_ocean_deep", "video": false, "gif": false, "pair": true, "multiples": false, "cli": "python -m gismaps.landcover change --preset phoenix --years 2017-2025 --theme ocean_deep --outputs slider_poster,pair --full --name landcover_phoenix_ocean_deep", "py": "from gismaps.landcover import explore\n\nmade = explore.make(preset=\"phoenix\", theme=\"ocean_deep\", fast=False)", "film": "python -m gismaps.landcover change --preset phoenix --theme ocean_deep --outputs slider --full"}, {"stem": "landcover_phoenix_mono_newspaper", "video": false, "gif": false, "pair": true, "multiples": false, "cli": "python -m gismaps.landcover change --preset phoenix --years 2017-2025 --theme mono_newspaper --outputs slider_poster,pair --full --name landcover_phoenix_mono_newspaper", "py": "from gismaps.landcover import explore\n\nmade = explore.make(preset=\"phoenix\", theme=\"mono_newspaper\", fast=False)", "film": "python -m gismaps.landcover change --preset phoenix --theme mono_newspaper --outputs slider --full"}];
+  var $ = function(id){ return document.getElementById(id); }, B = "media/explore/";
+  function pick(i){ var v = V[i];
+    $("m_poster").src = B + v.stem + "_800.jpg"; $("m_link").href = $("d_poster").href = B + v.stem + ".jpg"; $("d_json").href = B + v.stem + ".json";
+    if ($("fig_pair")) { $("fig_pair").hidden = !v.pair; if (v.pair) { $("m_pair").src = B + v.stem + "_pair_800.jpg"; $("p_link").href = B + v.stem + "_pair.jpg"; } }
+    if ($("fig_mult")) { $("fig_mult").hidden = !v.multiples; if (v.multiples) { $("m_mult").src = B + v.stem + "_multiples_800.jpg"; $("u_link").href = B + v.stem + "_multiples.jpg"; } }
+    if ($("fig_gif")) { $("fig_gif").hidden = !v.gif; if (v.gif) $("m_gif").src = B + v.stem + ".gif"; }
+    $("fig_video").hidden = !v.video; $("d_video").hidden = !v.video; if (v.video) { $("m_video").poster = B + v.stem + "_800.jpg"; $("m_video").src = B + v.stem + ".mp4"; $("d_video").href = B + v.stem + ".mp4"; } else { $("m_video").removeAttribute("src"); }
+    $("c_cli").textContent = v.cli; $("c_py").textContent = v.py; $("c_film").textContent = v.film;
+    document.querySelectorAll("#variants .look").forEach(function(b){ b.classList.toggle("on", +b.getAttribute("data-i") === i); }); }
+  document.querySelectorAll("#variants .look").forEach(function(b){ b.addEventListener("click", function(){ pick(+b.getAttribute("data-i")); }); });
+  document.querySelectorAll("[data-copy]").forEach(function(b){ b.addEventListener("click", function(){
+  var el = document.getElementById(b.getAttribute("data-copy")), t = el.textContent;
+  (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function(){ b.textContent = "Copied"; },
+    function(){ var r = document.createRange(); r.selectNodeContents(el); var s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = "Selected"; });
+  setTimeout(function(){ b.textContent = "Copy"; }, 2500); }); });
+})();
+</script>
+<footer id="about"><div class="wrap">
+<p><strong>Map created by Shammunul Islam.</strong> All maps, videos and code on this site are my own work on open data.</p>
+<p>Code: MIT licence. Data: each source keeps its own licence; the source line on every picture names the data it used.</p>
+<p><a href="index.html" style="display:inline-flex;align-items:center;min-height:44px;margin-right:18px">← Back to the gallery</a><a href="https://github.com/shammun/gis-map-tutorials" style="display:inline-flex;align-items:center;min-height:44px">github.com/shammun/gis-map-tutorials</a></p>
+</div></footer>
+</body>
+</html>

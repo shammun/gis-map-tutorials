@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phoenix grows into the desert</title><style>
+body{margin:0;background:#f1dfc3;color:#4a2a1c;font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}main{max-width:1100px;margin:0 auto;padding:16px}
+h1{font-size:clamp(20px,4vw,30px);margin:8px 0}p{color:#86604a;margin:6px 0 12px}.sw{position:relative;touch-action:none;user-select:none;line-height:0}
+.sw img{width:100%;display:block;image-rendering:pixelated}.b{position:absolute;inset:0}.l{position:absolute;top:0;bottom:0;width:3px;margin-left:-1.5px;background:#c2542d}
+.t{position:absolute;top:10px;background:#4a2a1c;color:#f1dfc3;font:600 15px system-ui;padding:6px 10px;border-radius:7px;line-height:1.2}.tl{left:10px}.tr{right:10px}
+input[type=range]{width:100%;height:44px;accent-color:#c2542d}.k{display:inline-flex;align-items:center;gap:6px;margin:4px 12px 4px 0;font-size:14px}
+.k i{width:16px;height:16px;border-radius:3px;display:inline-block;border:1px solid #86604a}small{display:block;color:#86604a;margin-top:12px;font-size:13px}
+</style></head><body><main><h1>Phoenix grows into the desert</h1><p>Esri | Impact Observatory annual land use / land cover, 2017–2025 (9 maps), eight common classes, grid 80 m. Built-up: 3,052 km² in 2017, 3,421 km² in 2025.</p><div class="sw" id="sw"><img src="landcover_phoenix_2025_web.jpg" alt="2025"><div class="b" id="b"><img src="landcover_phoenix_2017_web.jpg" alt="2017"></div>
+<div class="l" id="l"></div><span class="t tl">2017</span><span class="t tr">2025</span></div>
+<input type="range" id="r" min="0" max="100" value="50" aria-label="Move the line between 2017 and 2025"><div><span class="k"><i style="background:#419bdf"></i>Water</span><span class="k"><i style="background:#2f6b3a"></i>Trees</span><span class="k"><i style="background:#9cc068"></i>Shrub and grass</span><span class="k"><i style="background:#7a87c6"></i>Flooded vegetation</span><span class="k"><i style="background:#e49635"></i>Crops</span><span class="k"><i style="background:#c51b7d"></i>Built-up</span><span class="k"><i style="background:#b5a99a"></i>Bare ground</span><span class="k"><i style="background:#b8d8f0"></i>Snow and ice</span></div>
+<small>Map created by Shammunul Islam · Land cover: Esri | Impact Observatory 10 m annual land use/land cover (Karra et al. 2021), CC BY 4.0 (2017–2025; read through Google Earth Engine)</small></main><script>const r=document.getElementById('r'),b=document.getElementById('b'),l=document.getElementById('l'),s=document.getElementById('sw');
+function u(){b.style.clipPath='inset(0 '+(100-r.value)+'% 0 0)';l.style.left=r.value+'%';}r.addEventListener('input',u);
+s.addEventListener('pointermove',e=>{if(e.buttons){const q=s.getBoundingClientRect();r.value=Math.max(0,Math.min(100,(e.clientX-q.left)/q.width*100));u();}});
+s.addEventListener('pointerdown',e=>{const q=s.getBoundingClientRect();r.value=Math.max(0,Math.min(100,(e.clientX-q.left)/q.width*100));u();});u();</script></body></html>

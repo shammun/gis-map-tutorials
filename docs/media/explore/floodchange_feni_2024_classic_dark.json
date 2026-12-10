@@ -1,0 +1,195 @@
+{
+ "explorer": "floodchange",
+ "made": "2026-11-25T06:40:31",
+ "command": "python -m gismaps.floodchange --preset feni_2024 --theme classic_dark --outputs slider_poster,pair --full",
+ "place": {
+  "label": "Feni and Noakhali, August 2024",
+  "box": [
+   90.4606,
+   22.55,
+   92.0394,
+   23.45
+  ],
+  "isos": [
+   "BGD"
+  ]
+ },
+ "parameters": {
+  "preset": "feni_2024",
+  "method": "s1",
+  "event": null,
+  "country": "Bangladesh",
+  "region": null,
+  "lat": null,
+  "lon": null,
+  "radius_km": null,
+  "box": [
+   90.7,
+   22.55,
+   91.8,
+   23.45
+  ],
+  "before": [
+   "2024-06-20",
+   "2024-08-15"
+  ],
+  "after": [
+   "2024-08-22",
+   "2024-09-02"
+  ],
+  "theme": "classic_dark",
+  "background": null,
+  "palette": null,
+  "view": "true",
+  "water_index": "mndwi",
+  "orientation": "landscape",
+  "divider": "vertical",
+  "outputs": [
+   "slider_poster",
+   "pair"
+  ],
+  "fast": false,
+  "route": "auto",
+  "author": "Shammunul Islam",
+  "algo": {}
+ },
+ "numbers": {
+  "flooded_km2": 178.331,
+  "seen_km2": 14734.382,
+  "after_date": "2024-08-30",
+  "before_dates": [
+   "2024-08-06"
+  ],
+  "cell_m": 60.0,
+  "route": "gee",
+  "detail": {
+   "date": "2024-08-30",
+   "flooded_km2": 178.33096253185593,
+   "seen_km2": 14734.381539792605,
+   "outline_km2": 16101.437406795165,
+   "share_of_seen": 0.01210305040969952,
+   "permanent_km2": 1601.4415928907038,
+   "water_before_km2": 997.4712142538715,
+   "masked_km2": 4112.760230743853,
+   "threshold_db": -14.0,
+   "threshold_how": "split-based Otsu, median of 85 two-humped tiles of 92; moved into the limits -21 to -14 dB from -10.5",
+   "ashman_d": 4.806716360594556,
+   "cells_kept": {
+    "seen": 4092650,
+    "open_water": 583019,
+    "change": 160225,
+    "candidates": 93246,
+    "not_permanent": 70825,
+    "terrain": 69814,
+    "sieve": 49607
+   },
+   "cell_m": 60.0,
+   "track": 77,
+   "orbit": "descending",
+   "polarisation": "VV",
+   "before_dates": [
+    "2024-08-06"
+   ],
+   "after_dates": [
+    "2024-08-30"
+   ],
+   "by_date": [
+    {
+     "date": "2024-08-30",
+     "km2": 178.33,
+     "threshold_db": -14.0
+    }
+   ],
+   "districts": [
+    {
+     "name": "Comilla",
+     "km2": 103.878,
+     "share": 0.0708
+    },
+    {
+     "name": "Chandpur",
+     "km2": 32.912,
+     "share": 0.0272
+    },
+    {
+     "name": "Lakshmipur",
+     "km2": 12.333,
+     "share": 0.0101
+    },
+    {
+     "name": "Noakhali",
+     "km2": 11.724,
+     "share": 0.0059
+    },
+    {
+     "name": "Feni",
+     "km2": 9.293,
+     "share": 0.0103
+    },
+    {
+     "name": "Bhola",
+     "km2": 1.515,
+     "share": 0.0034
+    },
+    {
+     "name": "Chittagong",
+     "km2": 1.428,
+     "share": 0.0009
+    },
+    {
+     "name": "Barisal",
+     "km2": 0.425,
+     "share": 0.0044
+    },
+    {
+     "name": "Khagrachhari",
+     "km2": 0.094,
+     "share": 0.0
+    },
+    {
+     "name": "Patuakhali",
+     "km2": 0.047,
+     "share": 0.0039
+    },
+    {
+     "name": "Rangamati",
+     "km2": 0.0,
+     "share": 0.0
+    }
+   ],
+   "district_level": "admin2"
+  }
+ },
+ "measured": "new water",
+ "method_steps": [
+  "Orbit: track 77 (descending), the track with pictures in both windows that covers most of the map (91 %). 4 passes after and 12 before were on offer.",
+  "Reference: the median of 1 passes, 6 Aug 2024.",
+  "Speckle: lee filter, 5 x 5 cells, on linear power; each 60 m cell is already the mean of 36 cells of 10 m. Then decibels.",
+  "Open water: darker than -14.0 dB in VV (split-based Otsu, median of 85 two-humped tiles of 92; moved into the limits -21 to -14 dB from -10.5).",
+  "Change: at least 3 dB darker than the reference.",
+  "Masks: permanent water (JRC Global Surface Water, water in at least 10 months of the year), slopes steeper than 5°, cells more than 20 m above the nearest permanent water.",
+  "Minimum mapping unit: groups of fewer than 8 cells dropped (2.9 ha)."
+ ],
+ "title": "South-east Bangladesh, August 2024: water where it rarely stands",
+ "subtitle": "Sentinel-1 radar VV, track 77 (descending); change detection (dark after and ≥ 3 dB darker than before). Before · 6 Aug 2024; After · 30 Aug 2024. Grid 60 m. Radar sees through cloud; water under trees and between buildings is not seen.",
+ "story": "From about 20 August 2024 flash floods covered Feni, Noakhali, Cumilla and Lakshmipur, districts that do not flood every year. By 30 August some 5.8 million people were affected and 52 deaths were confirmed (humanitarian coordination team situation report 2).",
+ "facts": [
+  {
+   "text": "\"some 5.8 million people in the northeastern and southeastern regions have been affected\"; 52 confirmed deaths as of 30 August 2024",
+   "source": "ICCG/HCTT, Bangladesh: Eastern Flash Floods 2024, Situation Report No. 02 (as of 30 August 2024)",
+   "url": "https://bangladesh.un.org/bn/download/167837/277637"
+  }
+ ],
+ "note": null,
+ "credits": [
+  "Contains modified Copernicus Sentinel data 2024 (Sentinel-1 GRD, processed in Google Earth Engine)",
+  "Permanent water: JRC Global Surface Water, source EC JRC/Google (Pekel et al. 2016)",
+  "Heights: Copernicus DEM © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA",
+  "Borders: Natural Earth; district lines and names: geoBoundaries (BGD ADM2 CC BY 3.0 IGO)"
+ ],
+ "author_line": "Map created by Shammunul Islam",
+ "files": {
+  "slider_poster": "floodchange_feni_2024_classic_dark_slider_poster.png",
+  "pair": "floodchange_feni_2024_classic_dark_pair.png"
+ }
+}

@@ -1,0 +1,254 @@
+{
+ "explorer": "landcover",
+ "made": "2026-11-20T15:15:27",
+ "command": "python -m gismaps.landcover change --preset dhaka --years 2017-2025 --theme paper_atlas --outputs slider_poster,pair --full --name landcover_dhaka_paper_atlas",
+ "code": "from gismaps.landcover import explore\nmade = explore.make(preset='dhaka', kind='change', country='Bangladesh', box=[90.25, 23.62, 90.62, 23.98], source='esri', years='2017-2025', focus='Built-up', theme='paper_atlas', outputs=['slider_poster', 'pair'], fast=False)",
+ "place": {
+  "label": "Dhaka, Bangladesh",
+  "box": [
+   90.11733,
+   23.62,
+   90.75267,
+   23.98
+  ],
+  "kind": "box",
+  "isos": [
+   "BGD"
+  ]
+ },
+ "parameters": {
+  "preset": "dhaka",
+  "kind": "change",
+  "country": "Bangladesh",
+  "region": null,
+  "lat": null,
+  "lon": null,
+  "radius_km": null,
+  "box": [
+   90.25,
+   23.62,
+   90.62,
+   23.98
+  ],
+  "source": "esri",
+  "years": "2017-2025",
+  "focus": "Built-up",
+  "theme": "paper_atlas",
+  "background": null,
+  "palette": null,
+  "orientation": "landscape",
+  "divider": "vertical",
+  "outputs": [
+   "slider_poster",
+   "pair"
+  ],
+  "fast": false,
+  "route": "auto",
+  "author": "Shammunul Islam",
+  "name": "landcover_dhaka_paper_atlas"
+ },
+ "numbers": {
+  "years": [
+   2017,
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024,
+   2025
+  ],
+  "source": "esri",
+  "product": "Esri | Impact Observatory annual land use / land cover",
+  "route": "gee",
+  "data_versions": "Esri | Impact Observatory annual land use / land cover 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025 (newest year asked at run time: 2025)",
+  "years_left_out": [],
+  "cell_m": 40.0,
+  "grid_shape": [
+   995,
+   1618
+  ],
+  "mapped_km2": 2575.85,
+  "focus": "Built-up",
+  "areas_km2": {
+   "2017": {
+    "Water": 285.026,
+    "Trees": 243.457,
+    "Shrub and grass": 55.68,
+    "Flooded vegetation": 84.339,
+    "Crops": 900.295,
+    "Built-up": 995.488,
+    "Bare ground": 11.566,
+    "Snow and ice": 0.0
+   },
+   "2018": {
+    "Water": 239.544,
+    "Trees": 166.619,
+    "Shrub and grass": 44.696,
+    "Flooded vegetation": 19.221,
+    "Crops": 1011.789,
+    "Built-up": 1086.533,
+    "Bare ground": 7.449,
+    "Snow and ice": 0.0
+   },
+   "2019": {
+    "Water": 216.325,
+    "Trees": 111.127,
+    "Shrub and grass": 52.298,
+    "Flooded vegetation": 16.325,
+    "Crops": 985.495,
+    "Built-up": 1188.6,
+    "Bare ground": 5.682,
+    "Snow and ice": 0.0
+   },
+   "2020": {
+    "Water": 266.59,
+    "Trees": 122.956,
+    "Shrub and grass": 50.53,
+    "Flooded vegetation": 24.179,
+    "Crops": 797.845,
+    "Built-up": 1309.62,
+    "Bare ground": 4.13,
+    "Snow and ice": 0.0
+   },
+   "2021": {
+    "Water": 218.68,
+    "Trees": 112.887,
+    "Shrub and grass": 45.091,
+    "Flooded vegetation": 21.381,
+    "Crops": 840.91,
+    "Built-up": 1332.531,
+    "Bare ground": 4.372,
+    "Snow and ice": 0.0
+   },
+   "2022": {
+    "Water": 254.654,
+    "Trees": 105.368,
+    "Shrub and grass": 56.029,
+    "Flooded vegetation": 59.485,
+    "Crops": 768.364,
+    "Built-up": 1327.344,
+    "Bare ground": 4.608,
+    "Snow and ice": 0.0
+   },
+   "2023": {
+    "Water": 202.879,
+    "Trees": 56.933,
+    "Shrub and grass": 69.467,
+    "Flooded vegetation": 32.648,
+    "Crops": 800.095,
+    "Built-up": 1408.84,
+    "Bare ground": 4.989,
+    "Snow and ice": 0.0
+   },
+   "2024": {
+    "Water": 217.393,
+    "Trees": 87.756,
+    "Shrub and grass": 65.559,
+    "Flooded vegetation": 36.929,
+    "Crops": 742.409,
+    "Built-up": 1420.972,
+    "Bare ground": 4.833,
+    "Snow and ice": 0.0
+   },
+   "2025": {
+    "Water": 223.802,
+    "Trees": 99.251,
+    "Shrub and grass": 55.643,
+    "Flooded vegetation": 52.939,
+    "Crops": 715.711,
+    "Built-up": 1424.3,
+    "Bare ground": 4.205,
+    "Snow and ice": 0.0
+   }
+  },
+  "focus_change_km2": 428.812,
+  "transitions_km2": {
+   "Water": {
+    "Water": 190.347,
+    "Trees": 3.81,
+    "Shrub and grass": 7.388,
+    "Flooded vegetation": 8.434,
+    "Crops": 37.305,
+    "Built-up": 36.364,
+    "Bare ground": 1.378
+   },
+   "Trees": {
+    "Water": 3.248,
+    "Trees": 57.812,
+    "Shrub and grass": 2.292,
+    "Flooded vegetation": 0.806,
+    "Crops": 15.675,
+    "Built-up": 163.153,
+    "Bare ground": 0.472
+   },
+   "Shrub and grass": {
+    "Water": 1.951,
+    "Trees": 1.568,
+    "Shrub and grass": 14.523,
+    "Flooded vegetation": 1.569,
+    "Crops": 13.788,
+    "Built-up": 22.145,
+    "Bare ground": 0.136
+   },
+   "Flooded vegetation": {
+    "Water": 5.21,
+    "Trees": 2.406,
+    "Shrub and grass": 3.412,
+    "Flooded vegetation": 31.924,
+    "Crops": 36.407,
+    "Built-up": 4.618,
+    "Bare ground": 0.362
+   },
+   "Crops": {
+    "Water": 19.254,
+    "Trees": 25.79,
+    "Shrub and grass": 18.375,
+    "Flooded vegetation": 9.618,
+    "Crops": 592.009,
+    "Built-up": 234.451,
+    "Bare ground": 0.797
+   },
+   "Built-up": {
+    "Water": 3.636,
+    "Trees": 7.703,
+    "Shrub and grass": 5.47,
+    "Flooded vegetation": 0.507,
+    "Crops": 19.205,
+    "Built-up": 958.12,
+    "Bare ground": 0.848
+   },
+   "Bare ground": {
+    "Water": 0.157,
+    "Trees": 0.162,
+    "Shrub and grass": 4.184,
+    "Flooded vegetation": 0.08,
+    "Crops": 1.322,
+    "Built-up": 5.45,
+    "Bare ground": 0.213
+   }
+  },
+  "changed_km2": 730.904
+ },
+ "title": "Dhaka spreads over its fields and wetlands",
+ "subtitle": "Esri | Impact Observatory annual land use / land cover, 2017–2025 (9 maps), eight common classes, grid 40 m. Built-up: 995 km² in 2017, 1,424 km² in 2025.",
+ "story": "Dhaka keeps spreading. The maps show new streets and buildings year by year on what were rice fields, low-lying wetlands and floodplain round the city; the numbers are what the product counts, cell by cell.",
+ "facts": [],
+ "credits": [
+  "Land cover: Esri | Impact Observatory 10 m annual land use/land cover (Karra et al. 2021), CC BY 4.0 (2017–2025; read through Google Earth Engine)",
+  "Borders: Natural Earth; district lines and names: geoBoundaries (BGD ADM2 CC BY 3.0 IGO)"
+ ],
+ "author_line": "Map created by Shammunul Islam",
+ "sources": [
+  {
+   "name": "Esri | Impact Observatory annual land use / land cover",
+   "url": "https://livingatlas.arcgis.com/landcoverexplorer",
+   "licence": "CC BY 4.0"
+  }
+ ],
+ "files": {
+  "slider_poster": "landcover_dhaka_paper_atlas_slider_poster.png",
+  "pair": "landcover_dhaka_paper_atlas_pair.png"
+ }
+}

@@ -39,6 +39,8 @@ def check_links() -> int:
         for r in sorted(refs):
             if r.startswith(("data:", "mailto:", "javascript:")):
                 continue
+            if "<" in r or "{" in r:                 # an href="..." inside highlighted code of a notebook page, not a link
+                continue
             if r.startswith("http"):
                 n_ext += 1
                 for base in (cat.COLAB + "/", cat.BLOB + "/", cat.TREE + "/"):

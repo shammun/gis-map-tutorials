@@ -32,3 +32,4 @@ package-lock.json
 lens_cache/
 *.zip
 remotion/*/public/
+gismaps_cache/

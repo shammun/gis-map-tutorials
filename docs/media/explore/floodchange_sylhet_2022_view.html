@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>North-east Bangladesh under water, June 2022</title>
+<style>body{margin:0;background:#0b1020;color:#f1ede4;font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}main{max-width:1100px;margin:0 auto;padding:16px}
+h1{font-size:clamp(20px,4vw,30px);margin:8px 0}p{color:#9aa3b8;margin:6px 0 12px}.sw{position:relative;touch-action:none;user-select:none;line-height:0}
+.sw img{width:100%;display:block}.b{position:absolute;inset:0}.l{position:absolute;top:0;bottom:0;width:3px;margin-left:-1.5px;background:#f2b33d}
+.t{position:absolute;top:10px;background:#f1ede4;color:#0b1020;font:600 15px system-ui;padding:6px 10px;border-radius:7px;line-height:1.2}.tl{left:10px}.tr{right:10px}
+input[type=range]{width:100%;height:44px;accent-color:#f2b33d}button{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid #9aa3b8;background:transparent;color:#f1ede4;font:inherit;cursor:pointer}
+.k{display:inline-flex;align-items:center;gap:6px;margin:4px 12px 4px 0;font-size:14px}.k i{width:16px;height:16px;border-radius:3px;display:inline-block}
+small{display:block;color:#9aa3b8;margin-top:12px;font-size:13px}.big{font-size:clamp(26px,6vw,44px);font-weight:700;color:#ffa23f}</style></head>
+<body><main><h1>North-east Bangladesh under water, June 2022</h1><p>Sentinel-1 radar VV, track 77 (descending); change detection (dark after and ≥ 3 dB darker than before). Before · 14 Mar to 19 Apr 2022; After · 18 Jun 2022. Grid 80 m. Radar sees through cloud; water under trees and between buildings is not seen.</p><div class="big">7,347 km²</div><p>of new water on 2022-06-18</p>
+<div class="sw" id="sw"><img id="ai" src="floodchange_sylhet_2022_after.jpg" alt="after"><div class="b" id="b"><img src="floodchange_sylhet_2022_before.jpg" alt="before"></div><div class="l" id="l"></div>
+<span class="t tl">Before · 14 Mar to 19 Apr 2022</span><span class="t tr" id="tr">After · 18 Jun 2022</span></div>
+<input type="range" id="r" min="0" max="100" value="50" aria-label="Move the line between before and after">
+<button id="x" type="button">Show the flood extent on the right</button><div><span class="k"><i style="background:#ffa23f"></i>New water (flood)</span><span class="k"><i style="background:#7fb0ea"></i>Water before</span><span class="k"><i style="background:#2b66b8"></i>Permanent water</span></div>
+<small>Map created by Shammunul Islam · Contains modified Copernicus Sentinel data 2022 (Sentinel-1 GRD, processed in Google Earth Engine) · Permanent water: JRC Global Surface Water, source EC JRC/Google (Pekel et al. 2016) · Heights: Copernicus DEM © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA</small></main>
+<script>const r=document.getElementById('r'),b=document.getElementById('b'),l=document.getElementById('l'),s=document.getElementById('sw'),ai=document.getElementById('ai'),x=document.getElementById('x');
+function u(){b.style.clipPath='inset(0 '+(100-r.value)+'% 0 0)';l.style.left=r.value+'%';}r.addEventListener('input',u);
+function mv(e){const q=s.getBoundingClientRect();r.value=Math.max(0,Math.min(100,(e.clientX-q.left)/q.width*100));u();}
+s.addEventListener('pointerdown',mv);s.addEventListener('pointermove',e=>{if(e.buttons)mv(e);});
+let ext=false;x.addEventListener('click',()=>{ext=!ext;ai.src=ext?'floodchange_sylhet_2022_extent.jpg':'floodchange_sylhet_2022_after.jpg';x.textContent=ext?'Show the picture after the flood':'Show the flood extent on the right';});u();</script>
+</body></html>

@@ -1,0 +1,252 @@
+{
+ "explorer": "landcover",
+ "made": "2026-11-25T06:53:09",
+ "command": "python -m gismaps.landcover change --preset phoenix --years 2017-2025 --theme paper_atlas --outputs slider_poster,pair --full --name landcover_phoenix_paper_atlas",
+ "code": "from gismaps.landcover import explore\nmade = explore.make(preset='phoenix', kind='change', country='United States', box=[-112.75, 33.2, -111.55, 33.9], source='esri', years='2017-2025', focus='Built-up', theme='paper_atlas', outputs=['slider_poster', 'pair'], fast=False)",
+ "place": {
+  "label": "Phoenix, Arizona",
+  "box": [
+   -112.82815,
+   33.2,
+   -111.47185,
+   33.9
+  ],
+  "kind": "box",
+  "isos": [
+   "USA"
+  ]
+ },
+ "parameters": {
+  "preset": "phoenix",
+  "kind": "change",
+  "country": "United States",
+  "region": null,
+  "lat": null,
+  "lon": null,
+  "radius_km": null,
+  "box": [
+   -112.75,
+   33.2,
+   -111.55,
+   33.9
+  ],
+  "source": "esri",
+  "years": "2017-2025",
+  "focus": "Built-up",
+  "theme": "paper_atlas",
+  "background": null,
+  "palette": null,
+  "orientation": "landscape",
+  "divider": "vertical",
+  "outputs": [
+   "slider_poster",
+   "pair"
+  ],
+  "fast": false,
+  "route": "auto",
+  "author": "Shammunul Islam",
+  "name": "landcover_phoenix_paper_atlas"
+ },
+ "numbers": {
+  "years": [
+   2017,
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024,
+   2025
+  ],
+  "source": "esri",
+  "product": "Esri | Impact Observatory annual land use / land cover",
+  "route": "gee",
+  "data_versions": "Esri | Impact Observatory annual land use / land cover 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025 (newest year asked at run time: 2025)",
+  "years_left_out": [],
+  "cell_m": 80.0,
+  "grid_shape": [
+   968,
+   1573
+  ],
+  "mapped_km2": 9745.01,
+  "focus": "Built-up",
+  "hidden_classes": [],
+  "hidden_note": null,
+  "areas_km2": {
+   "2017": {
+    "Water": 54.371,
+    "Trees": 45.322,
+    "Shrub and grass": 5891.25,
+    "Flooded vegetation": 1.36,
+    "Crops": 573.855,
+    "Built-up": 3052.142,
+    "Bare ground": 126.708,
+    "Snow and ice": 0.0
+   },
+   "2018": {
+    "Water": 50.188,
+    "Trees": 29.644,
+    "Shrub and grass": 5925.079,
+    "Flooded vegetation": 0.892,
+    "Crops": 561.075,
+    "Built-up": 3079.482,
+    "Bare ground": 98.648,
+    "Snow and ice": 0.0
+   },
+   "2019": {
+    "Water": 55.637,
+    "Trees": 41.733,
+    "Shrub and grass": 5916.759,
+    "Flooded vegetation": 1.097,
+    "Crops": 571.691,
+    "Built-up": 3102.225,
+    "Bare ground": 55.865,
+    "Snow and ice": 0.0
+   },
+   "2020": {
+    "Water": 56.074,
+    "Trees": 51.23,
+    "Shrub and grass": 5873.533,
+    "Flooded vegetation": 1.649,
+    "Crops": 568.666,
+    "Built-up": 3159.342,
+    "Bare ground": 34.515,
+    "Snow and ice": 0.0
+   },
+   "2021": {
+    "Water": 53.105,
+    "Trees": 29.413,
+    "Shrub and grass": 5889.031,
+    "Flooded vegetation": 1.892,
+    "Crops": 522.859,
+    "Built-up": 3208.647,
+    "Bare ground": 40.062,
+    "Snow and ice": 0.0
+   },
+   "2022": {
+    "Water": 52.748,
+    "Trees": 22.112,
+    "Shrub and grass": 5900.056,
+    "Flooded vegetation": 1.988,
+    "Crops": 483.44,
+    "Built-up": 3256.596,
+    "Bare ground": 28.069,
+    "Snow and ice": 0.0
+   },
+   "2023": {
+    "Water": 56.965,
+    "Trees": 24.995,
+    "Shrub and grass": 5840.789,
+    "Flooded vegetation": 1.553,
+    "Crops": 472.693,
+    "Built-up": 3324.831,
+    "Bare ground": 23.182,
+    "Snow and ice": 0.0
+   },
+   "2024": {
+    "Water": 54.437,
+    "Trees": 23.331,
+    "Shrub and grass": 5815.248,
+    "Flooded vegetation": 0.782,
+    "Crops": 446.494,
+    "Built-up": 3381.455,
+    "Bare ground": 23.261,
+    "Snow and ice": 0.0
+   },
+   "2025": {
+    "Water": 51.068,
+    "Trees": 15.493,
+    "Shrub and grass": 5796.319,
+    "Flooded vegetation": 1.596,
+    "Crops": 429.284,
+    "Built-up": 3420.826,
+    "Bare ground": 30.421,
+    "Snow and ice": 0.0
+   }
+  },
+  "focus_change_km2": 368.684,
+  "transitions_km2": {
+   "Water": {
+    "Water": 45.521,
+    "Trees": 0.077,
+    "Shrub and grass": 4.959,
+    "Flooded vegetation": 0.045,
+    "Crops": 0.8,
+    "Built-up": 1.685,
+    "Bare ground": 1.285
+   },
+   "Trees": {
+    "Water": 0.096,
+    "Trees": 11.892,
+    "Shrub and grass": 32.307,
+    "Flooded vegetation": 0.154,
+    "Crops": 0.725,
+    "Built-up": 0.147
+   },
+   "Shrub and grass": {
+    "Water": 2.785,
+    "Trees": 1.038,
+    "Shrub and grass": 5617.064,
+    "Flooded vegetation": 0.173,
+    "Crops": 32.584,
+    "Built-up": 233.932,
+    "Bare ground": 3.674
+   },
+   "Flooded vegetation": {
+    "Water": 0.141,
+    "Shrub and grass": 0.712,
+    "Flooded vegetation": 0.43,
+    "Crops": 0.026,
+    "Built-up": 0.051
+   },
+   "Crops": {
+    "Water": 0.705,
+    "Trees": 2.473,
+    "Shrub and grass": 62.345,
+    "Flooded vegetation": 0.364,
+    "Crops": 386.016,
+    "Built-up": 119.381,
+    "Bare ground": 2.57
+   },
+   "Built-up": {
+    "Water": 1.006,
+    "Trees": 0.013,
+    "Shrub and grass": 33.009,
+    "Flooded vegetation": 0.424,
+    "Crops": 3.992,
+    "Built-up": 3007.934,
+    "Bare ground": 5.765
+   },
+   "Bare ground": {
+    "Water": 0.814,
+    "Shrub and grass": 45.923,
+    "Flooded vegetation": 0.006,
+    "Crops": 5.141,
+    "Built-up": 57.696,
+    "Bare ground": 17.127
+   }
+  },
+  "changed_km2": 659.025
+ },
+ "title": "Phoenix grows into the desert",
+ "subtitle": "Esri | Impact Observatory annual land use / land cover, 2017–2025 (9 maps), eight common classes, grid 80 m. Built-up: 3,052 km² in 2017, 3,421 km² in 2025.",
+ "story": "The Phoenix metropolitan area in the Sonoran Desert keeps adding new housing at its edges, on former farmland and desert scrub; the maps show where, year by year.",
+ "facts": [],
+ "credits": [
+  "Land cover: Esri | Impact Observatory 10 m annual land use/land cover (Karra et al. 2021), CC BY 4.0 (2017–2025; read through Google Earth Engine)",
+  "Borders: Natural Earth; district lines and names: geoBoundaries (USA ADM2 Public Domain)"
+ ],
+ "author_line": "Map created by Shammunul Islam",
+ "sources": [
+  {
+   "name": "Esri | Impact Observatory annual land use / land cover",
+   "url": "https://livingatlas.arcgis.com/landcoverexplorer",
+   "licence": "CC BY 4.0"
+  }
+ ],
+ "files": {
+  "slider_poster": "landcover_phoenix_paper_atlas_slider_poster.png",
+  "pair": "landcover_phoenix_paper_atlas_pair.png"
+ }
+}

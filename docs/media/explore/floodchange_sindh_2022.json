@@ -1,0 +1,215 @@
+{
+ "explorer": "floodchange",
+ "made": "2026-11-20T17:55:35",
+ "command": "python -m gismaps.floodchange --preset sindh_2022 --outputs slider_poster,pair,page --full",
+ "place": {
+  "label": "Sindh, Pakistan, 2022",
+  "box": [
+   66.68579,
+   26.3,
+   69.31421,
+   27.75
+  ],
+  "isos": [
+   "PAK"
+  ]
+ },
+ "parameters": {
+  "preset": "sindh_2022",
+  "method": "s1",
+  "event": null,
+  "country": "Pakistan",
+  "region": null,
+  "lat": null,
+  "lon": null,
+  "radius_km": null,
+  "box": [
+   66.85,
+   26.3,
+   69.15,
+   27.75
+  ],
+  "before": [
+   "2022-06-01",
+   "2022-06-30"
+  ],
+  "after": [
+   "2022-08-25",
+   "2022-09-12"
+  ],
+  "theme": "paper_atlas",
+  "background": null,
+  "palette": null,
+  "view": "true",
+  "water_index": "mndwi",
+  "orientation": "landscape",
+  "divider": "vertical",
+  "outputs": [
+   "slider_poster",
+   "pair",
+   "page"
+  ],
+  "fast": false,
+  "route": "auto",
+  "author": "Shammunul Islam",
+  "algo": {}
+ },
+ "numbers": {
+  "flooded_km2": 5854.529,
+  "seen_km2": 40235.451,
+  "after_date": "2022-08-30",
+  "before_dates": [
+   "2022-06-07",
+   "2022-06-19"
+  ],
+  "cell_m": 100.0,
+  "route": "gee",
+  "detail": {
+   "date": "2022-08-30",
+   "flooded_km2": 5854.529185316386,
+   "seen_km2": 40235.4511984315,
+   "outline_km2": 41773.011366831524,
+   "share_of_seen": 0.14550673624717828,
+   "permanent_km2": 467.4212056927396,
+   "water_before_km2": 8335.157412448876,
+   "masked_km2": 15099.840672175393,
+   "threshold_db": -14.0,
+   "threshold_how": "split-based Otsu, median of 96 two-humped tiles of 97; moved into the limits -21 to -14 dB from -12.3",
+   "ashman_d": 2.806330385567795,
+   "cells_kept": {
+    "seen": 4023827,
+    "open_water": 1173810,
+    "change": 761306,
+    "candidates": 646005,
+    "not_permanent": 616333,
+    "terrain": 613582,
+    "sieve": 586331
+   },
+   "cell_m": 100.0,
+   "track": 78,
+   "orbit": "descending",
+   "polarisation": "VV",
+   "before_dates": [
+    "2022-06-07",
+    "2022-06-19"
+   ],
+   "after_dates": [
+    "2022-08-30",
+    "2022-09-11"
+   ],
+   "by_date": [
+    {
+     "date": "2022-08-30",
+     "km2": 5854.53,
+     "threshold_db": -14.0
+    },
+    {
+     "date": "2022-09-11",
+     "km2": 4834.24,
+     "threshold_db": -14.0
+    }
+   ],
+   "districts": [
+    {
+     "name": "Qambar Shahdadkot",
+     "km2": 2609.962,
+     "share": 0.4269
+    },
+    {
+     "name": "Dadu",
+     "km2": 1585.006,
+     "share": 0.2204
+    },
+    {
+     "name": "Khairpur",
+     "km2": 422.124,
+     "share": 0.0471
+    },
+    {
+     "name": "Naushehro Feroze",
+     "km2": 418.929,
+     "share": 0.1402
+    },
+    {
+     "name": "Nawabshah",
+     "km2": 241.47,
+     "share": 0.0995
+    },
+    {
+     "name": "Sukkur",
+     "km2": 220.869,
+     "share": 0.076
+    },
+    {
+     "name": "Jamshoro",
+     "km2": 195.79,
+     "share": 0.3019
+    },
+    {
+     "name": "Shikarpur",
+     "km2": 140.616,
+     "share": 0.4404
+    },
+    {
+     "name": "Ghotki",
+     "km2": 17.521,
+     "share": 0.1455
+    },
+    {
+     "name": "Sanghar",
+     "km2": 2.022,
+     "share": 0.0162
+    },
+    {
+     "name": "Lasbela",
+     "km2": 0.221,
+     "share": 0.0001
+    },
+    {
+     "name": "Khuzdar",
+     "km2": 0.0,
+     "share": 0.0
+    }
+   ],
+   "district_level": "admin2"
+  }
+ },
+ "measured": "new water",
+ "method_steps": [
+  "Orbit: track 78 (descending), the track with pictures in both windows that covers most of the map (96 %). 8 passes after and 12 before were on offer.",
+  "Reference: the median of 2 passes, 7 Jun to 19 Jun 2022.",
+  "Speckle: lee filter, 5 x 5 cells, on linear power; each 100 m cell is already the mean of 100 cells of 10 m. Then decibels.",
+  "Open water: darker than -14.0 dB in VV (split-based Otsu, median of 96 two-humped tiles of 97; moved into the limits -21 to -14 dB from -12.3).",
+  "Change: at least 3 dB darker than the reference.",
+  "Masks: permanent water (JRC Global Surface Water, water in at least 10 months of the year), slopes steeper than 5°, cells more than 20 m above the nearest permanent water.",
+  "Minimum mapping unit: groups of fewer than 8 cells dropped (8.0 ha)."
+ ],
+ "title": "Sindh, Pakistan: the Indus plain as a lake, 2022",
+ "subtitle": "Sentinel-1 radar VV, track 78 (descending); change detection (dark after and ≥ 3 dB darker than before). Before · 7 Jun to 19 Jun 2022; After · 30 Aug 2022. Grid 100 m. Radar sees through cloud; water under trees and between buildings is not seen.",
+ "story": "The 2022 monsoon floods affected 33 million people in Pakistan and more than 1,730 lost their lives (World Bank, 28 October 2022). West of the Indus in Sindh the water could not drain back to the river and stood for months around Dadu, Larkana and Lake Manchar.",
+ "facts": [
+  {
+   "text": "\"The floods affected 33 million people and more than 1730 lost their lives\"",
+   "source": "World Bank press release, 28 October 2022 (post-disaster needs assessment)",
+   "url": "https://www.worldbank.org/en/news/press-release/2022/10/28/pakistan-flood-damages-and-economic-losses-over-usd-30-billion-and-reconstruction-needs-over-usd-16-billion-new-assessme"
+  },
+  {
+   "text": "\"about 75,000 km2 of lands appear to be affected with flood waters\" (all Pakistan, 1 to 29 August 2022, from VIIRS)",
+   "source": "UNOSAT, FL20220808PAK, through the Humanitarian Data Exchange",
+   "url": "https://data.humdata.org/dataset/satellite-detected-water-extents-between-01-and-29-august-2022-over-pakistan"
+  }
+ ],
+ "note": null,
+ "credits": [
+  "Contains modified Copernicus Sentinel data 2022 (Sentinel-1 GRD, processed in Google Earth Engine)",
+  "Permanent water: JRC Global Surface Water, source EC JRC/Google (Pekel et al. 2016)",
+  "Heights: Copernicus DEM © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA",
+  "Borders: Natural Earth; district lines and names: geoBoundaries (PAK ADM2 Public Domain)"
+ ],
+ "author_line": "Map created by Shammunul Islam",
+ "files": {
+  "slider_poster": "floodchange_sindh_2022_slider_poster.png",
+  "pair": "floodchange_sindh_2022_pair.png",
+  "page": "floodchange_sindh_2022.html"
+ }
+}
