@@ -1,0 +1,32 @@
+{
+ "explorer": "river",
+ "theme": "nordic_light",
+ "background": "vignette",
+ "palette": "sea",
+ "chart": "area_stack",
+ "icon": "river",
+ "orientation": "landscape",
+ "title": "The Jamuna never stays put",
+ "subtitle": "Water in the dry seasons of 2019 to 2026 along 54 km of the river. Left: the water of each year in turn. Right: in how many of the years each place was water.",
+ "credits": [
+  "Contains modified Copernicus Sentinel data 2019-2026 (Sentinel-2 L2A, ESA), read from Element 84 Earth Search (AWS open data)",
+  "Land, coast and borders: Natural Earth (public domain)"
+ ],
+ "years": "2019-2026",
+ "outputs": [
+  "poster",
+  "gif"
+ ],
+ "size": "poster FULL (3840 x 2160), GIF from the FAST film",
+ "made": "2026-11-20",
+ "package": "gismaps 0.1.0",
+ "files": {
+  "poster": "look_jamuna_sand_terracotta__nordic_light.png",
+  "gif": "look_jamuna_sand_terracotta__nordic_light.gif"
+ },
+ "command": "python -m gismaps.studio make --explorer river --years 2019-2026 --theme nordic_light --chart area_stack --icon river --outputs poster --full",
+ "python": "from gismaps import studio\n\nmade = studio.studio(\n    explorer=\"river\",\n    years=\"2019-2026\",\n    theme=\"nordic_light\",\n    chart=\"area_stack\",\n    icon=\"river\",\n    outputs=(\"poster\",),\n    fast=False,\n)\nprint(made[\"poster\"] or made[\"video\"] or made[\"gif\"])",
+ "variant": "jamuna_sand_terracotta",
+ "look": "nordic_light",
+ "variant_command": "python -m gismaps.look make --variant jamuna_sand_terracotta --look nordic_light --outputs poster,gif --full"
+}

@@ -1,0 +1,35 @@
+{
+ "explorer": "quakes",
+ "theme": "night_satellite",
+ "background": "stars",
+ "palette": "ember",
+ "chart": "beeswarm",
+ "icon": "earthquake",
+ "orientation": "landscape",
+ "title": "Where the Earth quakes: the world",
+ "subtitle": "8 991 earthquakes of magnitude 6 and above, 1960 to 2025. Each one appears on its day; a bigger dot is a bigger earthquake.",
+ "credits": [
+  "Earthquakes: ANSS Comprehensive Earthquake Catalog (ComCat), U.S. Geological Survey (public domain)",
+  "Land, coast and borders: Natural Earth (public domain)"
+ ],
+ "region": "world",
+ "years": "1960-2025",
+ "min_mag": 6.0,
+ "outputs": [
+  "poster",
+  "video",
+  "gif"
+ ],
+ "size": "FULL",
+ "made": "2026-11-19",
+ "package": "gismaps 0.1.0",
+ "files": {
+  "poster": "look_quakes_night_satellite.png",
+  "video": "look_quakes_night_satellite.mp4",
+  "gif": "look_quakes_night_satellite.gif"
+ },
+ "command": "python -m gismaps.studio make --explorer quakes --region world --years 1960-2025 --min-mag 6.0 --theme night_satellite --chart beeswarm --icon earthquake --outputs poster,video,gif --full",
+ "python": "from gismaps import studio\n\nmade = studio.studio(\n    explorer=\"quakes\",\n    region=\"world\",\n    years=\"1960-2025\",\n    min_mag=6.0,\n    theme=\"night_satellite\",\n    chart=\"beeswarm\",\n    icon=\"earthquake\",\n    outputs=(\"poster\", \"video\", \"gif\"),\n    fast=False,\n)\nprint(made[\"poster\"] or made[\"video\"] or made[\"gif\"])",
+ "variant": "quakes_night_satellite",
+ "variant_command": "python -m gismaps.look make --variant quakes_night_satellite --outputs poster,gif,video --full"
+}

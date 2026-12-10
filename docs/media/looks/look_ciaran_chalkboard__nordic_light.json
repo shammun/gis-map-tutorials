@@ -1,0 +1,30 @@
+{
+ "explorer": "pressure",
+ "theme": "nordic_light",
+ "background": "vignette",
+ "palette": "sea",
+ "chart": "gauge",
+ "icon": "cyclone_nh",
+ "orientation": "landscape",
+ "title": "Storm Ciarán crosses north-west Europe",
+ "subtitle": "Sea-level pressure (lines every 4 hPa) and 10-m wind, every hour of 1-2 November 2023. Lowest pressure of the storm 954 hPa at 03 UTC on 2 Nov 2023. The path of the low draws as it moves.",
+ "credits": [
+  "Pressure and wind: ERA5 hourly single levels, Copernicus Climate Change Service / ECMWF (contains modified Copernicus Climate Change Service information)",
+  "Land, coast and borders: Natural Earth (public domain)"
+ ],
+ "hours": "0-47",
+ "outputs": [
+  "poster"
+ ],
+ "size": "poster FULL (3840 x 2160)",
+ "made": "2026-11-20",
+ "package": "gismaps 0.1.0",
+ "files": {
+  "poster": "look_ciaran_chalkboard__nordic_light.png"
+ },
+ "command": "python -m gismaps.studio make --explorer pressure --hours 0-47 --theme nordic_light --chart gauge --icon cyclone_nh --outputs poster --full",
+ "python": "from gismaps import studio\n\nmade = studio.studio(\n    explorer=\"pressure\",\n    hours=\"0-47\",\n    theme=\"nordic_light\",\n    chart=\"gauge\",\n    icon=\"cyclone_nh\",\n    outputs=(\"poster\",),\n    fast=False,\n)\nprint(made[\"poster\"] or made[\"video\"] or made[\"gif\"])",
+ "variant": "ciaran_chalkboard",
+ "look": "nordic_light",
+ "variant_command": "python -m gismaps.look make --variant ciaran_chalkboard --look nordic_light --outputs poster --full"
+}

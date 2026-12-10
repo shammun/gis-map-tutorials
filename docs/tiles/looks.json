@@ -1,0 +1,122 @@
+[
+ {
+  "href": "studio.html",
+  "img": "media/looks/theme_blueprint.jpg",
+  "title": "Map Studio",
+  "sub": "Choose the kind of map, the data, the place, the years, a theme, a chart and an icon: the code for your choices is written as you choose.",
+  "kicker": "Explorer",
+  "id": "studio"
+ },
+ {
+  "href": "looks.html",
+  "img": "media/looks/theme_paper_atlas.jpg",
+  "title": "Looks: themes, charts, icons",
+  "sub": "Thirteen themes, fifteen kinds of chart and twenty-eight icons for every map of the studio.",
+  "kicker": "Gallery",
+  "id": "looks"
+ },
+ {
+  "href": "item-look-whales_ocean_deep.html",
+  "img": "media/looks/look_whales_ocean_deep_thumb.jpg",
+  "title": "Where the humpbacks go",
+  "sub": "Ocean deep · year clock · whale icon",
+  "kicker": "Looks · animals",
+  "id": "item-look-whales_ocean_deep"
+ },
+ {
+  "href": "item-look-ospreys_tropical.html",
+  "img": "media/looks/look_ospreys_tropical_thumb.jpg",
+  "title": "The ospreys' flyway",
+  "sub": "Tropical · ridgeline · bird icon",
+  "kicker": "Looks · animals",
+  "id": "item-look-ospreys_tropical"
+ },
+ {
+  "href": "item-look-bay_of_bengal_paper_atlas.html",
+  "img": "media/looks/look_bay_of_bengal_paper_atlas_thumb.jpg",
+  "title": "Storms of the Bay of Bengal",
+  "sub": "Paper atlas · ridgeline · cyclone nh icon",
+  "kicker": "Looks · cyclones",
+  "id": "item-look-bay_of_bengal_paper_atlas"
+ },
+ {
+  "href": "item-look-amphan_blueprint.html",
+  "img": "media/looks/look_amphan_blueprint_thumb.jpg",
+  "title": "Cyclone Amphan, 2020",
+  "sub": "Blueprint · gauge · cyclone nh icon",
+  "kicker": "Looks · storm",
+  "id": "item-look-amphan_blueprint"
+ },
+ {
+  "href": "item-look-freddy_ocean_deep.html",
+  "img": "media/looks/look_freddy_ocean_deep_thumb.jpg",
+  "title": "Cyclone Freddy, 2023",
+  "sub": "Ocean deep · timeline · cyclone sh icon",
+  "kicker": "Looks · storm",
+  "id": "item-look-freddy_ocean_deep"
+ },
+ {
+  "href": "item-look-bangladesh_risograph.html",
+  "img": "media/looks/look_bangladesh_risograph_thumb.jpg",
+  "title": "Bangladesh fills up",
+  "sub": "Risograph · bump · building icon",
+  "kicker": "Looks · population",
+  "id": "item-look-bangladesh_risograph"
+ },
+ {
+  "href": "item-look-electricity_mono_newspaper.html",
+  "img": "media/looks/look_electricity_mono_newspaper_thumb.jpg",
+  "title": "People with electricity: Africa",
+  "sub": "Mono newspaper · dumbbell",
+  "kicker": "Looks · economy",
+  "id": "item-look-electricity_mono_newspaper"
+ },
+ {
+  "href": "item-look-vortex_ink_wash.html",
+  "img": "media/looks/look_vortex_ink_wash_thumb.jpg",
+  "title": "The polar vortex, winter 2020/21",
+  "sub": "Ink & wash · horizon",
+  "kicker": "Looks · vortex",
+  "id": "item-look-vortex_ink_wash"
+ },
+ {
+  "href": "item-look-quakes_night_satellite.html",
+  "img": "media/looks/look_quakes_night_satellite_thumb.jpg",
+  "title": "Where the Earth quakes",
+  "sub": "Night satellite · beeswarm · earthquake icon",
+  "kicker": "Looks · quakes",
+  "id": "item-look-quakes_night_satellite"
+ },
+ {
+  "href": "item-look-dhaka_air_pastel_morning.html",
+  "img": "media/looks/look_dhaka_air_pastel_morning_thumb.jpg",
+  "title": "Where Dhaka's monsoon air comes from",
+  "sub": "Pastel morning · rose · wind icon",
+  "kicker": "Looks · air",
+  "id": "item-look-dhaka_air_pastel_morning"
+ },
+ {
+  "href": "item-look-jamuna_sand_terracotta.html",
+  "img": "media/looks/look_jamuna_sand_terracotta_thumb.jpg",
+  "title": "The Jamuna never stays put",
+  "sub": "Sand & terracotta · area stack · river icon",
+  "kicker": "Looks · river",
+  "id": "item-look-jamuna_sand_terracotta"
+ },
+ {
+  "href": "item-look-ciaran_chalkboard.html",
+  "img": "media/looks/look_ciaran_chalkboard_thumb.jpg",
+  "title": "Storm Ciarán crosses north-west Europe",
+  "sub": "Chalkboard · timeline · cyclone nh icon",
+  "kicker": "Looks · pressure",
+  "id": "item-look-ciaran_chalkboard"
+ },
+ {
+  "href": "item-look-sea_ice_nordic_light.html",
+  "img": "media/looks/look_sea_ice_nordic_light_thumb.jpg",
+  "title": "Arctic sea ice, every September",
+  "sub": "Nordic light · calendar · snowflake icon",
+  "kicker": "Looks · sea ice",
+  "id": "item-look-sea_ice_nordic_light"
+ }
+]

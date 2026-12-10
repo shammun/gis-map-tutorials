@@ -1,0 +1,32 @@
+{
+ "explorer": "cyclones",
+ "theme": "pastel_morning",
+ "background": "gradient",
+ "palette": "plum",
+ "chart": "ridgeline",
+ "icon": "cyclone_nh",
+ "orientation": "landscape",
+ "title": "Storms of the Bay of Bengal",
+ "subtitle": "171 tropical cyclones, 1980 to 2025. Each track draws along the storm's path when its date comes; the colour is the storm's highest wind.",
+ "credits": [
+  "Storm tracks: IBTrACS v04r01, NOAA NCEI (Knapp et al. 2010)",
+  "Land, coast and borders: Natural Earth (public domain)"
+ ],
+ "area": "bay_of_bengal",
+ "years": "1980-2025",
+ "min_wind": 34.0,
+ "outputs": [
+  "poster"
+ ],
+ "size": "poster FULL (3840 x 2160)",
+ "made": "2026-11-20",
+ "package": "gismaps 0.1.0",
+ "files": {
+  "poster": "look_bay_of_bengal_paper_atlas__pastel_morning.png"
+ },
+ "command": "python -m gismaps.studio make --explorer cyclones --area bay_of_bengal --years 1980-2025 --min-wind 34.0 --theme pastel_morning --chart ridgeline --icon cyclone_nh --outputs poster --full",
+ "python": "from gismaps import studio\n\nmade = studio.studio(\n    explorer=\"cyclones\",\n    area=\"bay_of_bengal\",\n    years=\"1980-2025\",\n    min_wind=34.0,\n    theme=\"pastel_morning\",\n    chart=\"ridgeline\",\n    icon=\"cyclone_nh\",\n    outputs=(\"poster\",),\n    fast=False,\n)\nprint(made[\"poster\"] or made[\"video\"] or made[\"gif\"])",
+ "variant": "bay_of_bengal_paper_atlas",
+ "look": "pastel_morning",
+ "variant_command": "python -m gismaps.look make --variant bay_of_bengal_paper_atlas --look pastel_morning --outputs poster --full"
+}

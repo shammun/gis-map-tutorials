@@ -1,0 +1,31 @@
+{
+ "explorer": "population",
+ "theme": "sand_terracotta",
+ "background": "paper",
+ "palette": "terracotta",
+ "chart": "bump",
+ "icon": "building",
+ "orientation": "landscape",
+ "title": "Bangladesh fills up",
+ "subtitle": "People per square kilometre, 1975 to 2030, and the people living within 15 km of the centre of each large city.",
+ "credits": [
+  "Population: GHS-POP R2023A, European Commission Joint Research Centre (CC BY 4.0); 2025 and 2030 are projections",
+  "Land, coast and borders: Natural Earth (public domain)"
+ ],
+ "country": "BGD",
+ "years": "1975-2030",
+ "outputs": [
+  "poster"
+ ],
+ "size": "poster FULL (3840 x 2160)",
+ "made": "2026-11-20",
+ "package": "gismaps 0.1.0",
+ "files": {
+  "poster": "look_bangladesh_risograph__sand_terracotta.png"
+ },
+ "command": "python -m gismaps.studio make --explorer population --country BGD --years 1975-2030 --theme sand_terracotta --chart bump --icon building --outputs poster --full",
+ "python": "from gismaps import studio\n\nmade = studio.studio(\n    explorer=\"population\",\n    country=\"BGD\",\n    years=\"1975-2030\",\n    theme=\"sand_terracotta\",\n    chart=\"bump\",\n    icon=\"building\",\n    outputs=(\"poster\",),\n    fast=False,\n)\nprint(made[\"poster\"] or made[\"video\"] or made[\"gif\"])",
+ "variant": "bangladesh_risograph",
+ "look": "sand_terracotta",
+ "variant_command": "python -m gismaps.look make --variant bangladesh_risograph --look sand_terracotta --outputs poster --full"
+}

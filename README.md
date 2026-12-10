@@ -47,6 +47,20 @@ In the Colab notebook the same is a form (place or "lat, lon", tick boxes), a ta
 [web page](https://shammun.github.io/gis-map-tutorials/#your-city) has a map that writes the form values and the
 command for you.
 
+<!-- looks explorer: start -->
+## Looks and the Map Studio
+
+The same data as an old atlas plate, a blueprint, a two-ink print or lights on a night map: thirteen themes, fifteen
+kinds of chart and twenty-eight icons, and a studio that writes the code for the combination you choose
+(gallery: <https://shammun.github.io/gis-map-tutorials/looks.html> · studio: <https://shammun.github.io/gis-map-tutorials/studio.html>;
+details in [README_LOOKS.md](README_LOOKS.md)).
+
+| | What it is | Notebook |
+|---|---|---|
+| **Looks** | The themes, the chart kinds and the icons, then one map in the look you choose | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/shammun/gis-map-tutorials/blob/main/tutorials/explorers/08_looks_colab.ipynb) · [page](https://shammun.github.io/gis-map-tutorials/tutorials/08_looks.html) · [notebook](tutorials/explorers/08_looks.ipynb) · [.py](tutorials/explorers/08_looks.py) |
+| **Map Studio** | Choose the explorer, the data, the place, the years and the look; the notebook prints the code, runs it and shows the poster, the GIF and the video | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/shammun/gis-map-tutorials/blob/main/tutorials/explorers/09_map_studio_colab.ipynb) · [page](https://shammun.github.io/gis-map-tutorials/tutorials/09_map_studio.html) · [notebook](tutorials/explorers/09_map_studio.ipynb) · [.py](tutorials/explorers/09_map_studio.py) |
+<!-- looks explorer: end -->
+
 ## How every notebook is laid out
 
 - **First cell:** what the notebook makes, and "Tap ▸ Runtime ▸ Run all".

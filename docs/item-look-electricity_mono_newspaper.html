@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>People with electricity: Africa · GIS map tutorials</title>
+<meta name="description" content="An economic indicator as a newspaper graphic: newsprint, black ink, grey steps instead of colour, and a dumbbell chart of then and now for the countries that moved most and least.">
+<meta name="author" content="Shammunul Islam">
+<meta property="og:title" content="People with electricity: Africa · GIS map tutorials">
+<meta property="og:description" content="An economic indicator as a newspaper graphic: newsprint, black ink, grey steps instead of colour, and a dumbbell chart of then and now for the countries that moved most and least.">
+<meta property="og:image" content="https://shammun.github.io/gis-map-tutorials/media/looks/look_electricity_mono_newspaper_thumb.jpg">
+<style>
+:root{--bg:#0b1020;--bg2:#0e1528;--panel:#111a30;--line:#24304f;--ink:#f1ede4;--soft:#d9d4c7;--muted:#9aa3b8;
+--amber:#f2b33d;--orange:#e8833a;--teal:#2aa198;--serif:Georgia,"DejaVu Serif","Times New Roman",serif;
+--sans:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,"DejaVu Sans",sans-serif;
+--mono:Consolas,"SFMono-Regular",Menlo,"DejaVu Sans Mono",monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;
+-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+img,video{max-width:100%;height:auto}
+a{color:var(--amber);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+nav{position:sticky;top:0;z-index:1000;background:rgba(11,16,32,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:6px;min-height:48px}
+nav .brand{font-family:var(--serif);font-weight:bold;font-size:17px;color:var(--ink);white-space:nowrap;padding:12px 8px 12px 0}
+nav .links{display:flex;gap:2px;margin-left:auto;min-width:0;font-size:15px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+nav .links::-webkit-scrollbar{display:none}
+nav .links a{color:var(--muted);padding:13px 10px;display:inline-block}
+nav .links a:hover,nav .links a.on{color:var(--ink);text-decoration:none}
+header.hero{padding:40px 0 30px;border-bottom:1px solid var(--line);
+background:radial-gradient(1100px 420px at 78% -10%,rgba(242,179,61,.13),transparent 60%),
+radial-gradient(900px 380px at 8% 0%,rgba(42,161,152,.10),transparent 60%)}
+.eyebrow{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
+h1{font-family:var(--serif);font-size:clamp(32px,5.6vw,64px);line-height:1.06;margin:0 0 16px;font-weight:bold;letter-spacing:-.01em}
+h1 em{color:var(--orange);font-style:italic}
+.lede{font-family:var(--serif);font-style:italic;font-size:clamp(18px,2.1vw,23px);color:var(--soft);max-width:880px;margin:0 0 14px}
+.intro{max-width:840px;color:var(--soft);margin:0 0 12px}
+section{padding:38px 0 8px}
+section h2{font-family:var(--serif);font-size:clamp(25px,3.4vw,38px);margin:0 0 8px;line-height:1.15}
+section .sub{color:var(--soft);max-width:860px;margin:0 0 14px}
+h3{font-family:var(--serif);font-size:21px;margin:0 0 6px;line-height:1.2}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));margin:18px 0}
+.grid.small{grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr))}
+.grid.icons{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+.cardx{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.cardx img,.cardx video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#05070d}
+.cardx.chart img{aspect-ratio:6/5}
+.cardx .body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.cardx p{margin:0;color:var(--soft);font-size:14.5px}
+.cardx .meta{font-size:13px;color:var(--muted)}
+a.cardx{color:inherit}
+a.cardx:hover{text-decoration:none;border-color:var(--amber)}
+.kicker{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin:0}
+.sw{display:flex;height:16px;border-radius:4px;overflow:hidden;border:1px solid var(--line)}
+.sw i{flex:1;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:2px 9px;color:var(--muted);white-space:nowrap}
+.icon{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 6px 8px;text-align:center;font-size:12.5px;color:var(--muted)}
+.icon svg{width:54px;height:54px;display:block;margin:0 auto 6px;fill:var(--ink)}
+.icon.acc svg{fill:var(--amber)}
+pre{background:#070b16;border:1px solid var(--line);border-radius:8px;padding:12px 14px;overflow-x:auto;font:13.5px/1.55 var(--mono);color:#e7e3d8;margin:8px 0;
+white-space:pre;max-width:100%}
+code{font-family:var(--mono);font-size:max(.92em,13px);color:#f4d9a0}
+pre code{color:inherit;font-size:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--line);
+background:var(--panel);color:var(--ink);font:600 15px var(--sans);cursor:pointer;gap:8px}
+.btn:hover{border-color:var(--amber);text-decoration:none}
+.btn.pri{background:var(--amber);color:#1b1407;border-color:var(--amber)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+select,input[type=text],input[type=number]{min-height:44px;background:#070b16;color:var(--ink);border:1px solid var(--line);border-radius:8px;
+padding:8px 10px;font:15px var(--sans);max-width:100%;width:100%}
+label{font-size:14px;color:var(--soft);display:block;margin:0 0 4px}
+.note{font-size:14px;color:var(--muted);margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:10px 0}
+td,th{border-bottom:1px solid var(--line);padding:8px 10px 8px 0;text-align:left;vertical-align:top;color:var(--soft)}
+th{color:var(--muted);font-weight:600;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase}
+.tablewrap{overflow-x:auto}
+.two{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;margin:16px 0}
+@media(min-width:980px){.two{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}}
+.media figure{margin:0 0 14px}
+.media img,.media video{width:100%;display:block;border-radius:10px;border:1px solid var(--line);background:#05070d;aspect-ratio:auto}
+.media figcaption{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.under{display:flex;flex-wrap:wrap;gap:0 6px;font-size:14.5px}
+.under a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px 0 0}
+ul.data{margin:0;padding:0;list-style:none;font-size:15px;color:var(--soft)}
+ul.data li{padding:7px 0;border-bottom:1px solid var(--line)}
+ul.data small{display:block;color:var(--muted)}
+footer{border-top:1px solid var(--line);margin-top:44px;padding:26px 0 40px;color:var(--muted);font-size:14px}
+footer b{color:var(--ink)}
+</style>
+<style>
+.looksrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:10px;margin:14px 0 6px}
+.lookbtn{min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);font:14px var(--sans);padding:6px;
+cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:4px;min-width:0}
+.lookbtn img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:5px;display:block}
+.lookbtn small{color:var(--muted);font-size:12.5px}
+.lookbtn.on{border-color:var(--amber);box-shadow:0 0 0 1px var(--amber) inset}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="brand" href="index.html">GIS map tutorials</a><div class="links"><a href="index.html">Gallery</a><a href="looks.html" class=on>Looks</a><a href="studio.html">Map Studio</a></div></div></nav>
+
+<header class="hero"><div class="wrap">
+<p class="eyebrow">Looks · economy</p>
+<h1>People with electricity: Africa</h1>
+<p class="lede">People with electricity (% of people), 2000 to 2023, for 49 countries. The chart shows the countries that changed most and least.</p>
+<p class="intro">An economic indicator as a newspaper graphic: newsprint, black ink, grey steps instead of colour, and a dumbbell chart of then and now for the countries that moved most and least.</p>
+</div></header>
+<main class="wrap">
+<section style="padding-top:22px"><h2>Choose a look of this map</h2>
+<p class="sub">The same map and the same data in 6 looks. Tap one: the pictures change, and so do the command and the code beside
+them. Only the look lines differ.</p>
+<div class="looksrow"><button type="button" class="lookbtn on" aria-pressed="true"><img loading="lazy" src="media/looks/look_electricity_mono_newspaper_thumb.jpg" width="640" height="360" alt="People with electricity: Africa in the look Mono newspaper"><span>Mono newspaper</span><small>dumbbell · film</small></button><button type="button" class="lookbtn" aria-pressed="false"><img loading="lazy" src="media/looks/look_electricity_mono_newspaper__sand_terracotta_thumb.jpg" width="640" height="360" alt="People with electricity: Africa in the look Sand &amp; terracotta"><span>Sand &amp; terracotta</span><small>slope · film</small></button><button type="button" class="lookbtn" aria-pressed="false"><img loading="lazy" src="media/looks/look_electricity_mono_newspaper__nordic_light_thumb.jpg" width="640" height="360" alt="People with electricity: Africa in the look Nordic light"><span>Nordic light</span><small>dumbbell · poster</small></button><button type="button" class="lookbtn" aria-pressed="false"><img loading="lazy" src="media/looks/look_electricity_mono_newspaper__ocean_deep_thumb.jpg" width="640" height="360" alt="People with electricity: Africa in the look Ocean deep"><span>Ocean deep</span><small>bump · film</small></button><button type="button" class="lookbtn" aria-pressed="false"><img loading="lazy" src="media/looks/look_electricity_mono_newspaper__classic_dark_thumb.jpg" width="640" height="360" alt="People with electricity: Africa in the look Classic dark"><span>Classic dark</span><small>dumbbell · poster</small></button><button type="button" class="lookbtn" aria-pressed="false"><img loading="lazy" src="media/looks/look_electricity_mono_newspaper__risograph_thumb.jpg" width="640" height="360" alt="People with electricity: Africa in the look Risograph"><span>Risograph</span><small>dumbbell · poster</small></button></div>
+<p class="note">Now showing: <b id="lookname">Mono newspaper</b></p>
+<div class="chips" id="chips"></div>
+</section>
+<div class="two">
+<div class="media">
+<figure id="filmfig"><figcaption>Film · 1920 × 1080, 30 frames a second</figcaption>
+<video id="film" controls muted loop playsinline preload="metadata" poster="media/looks/look_electricity_mono_newspaper_thumb.jpg" width="1280" height="720" src="media/looks/look_electricity_mono_newspaper.mp4"></video></figure>
+<figure id="giffig" style="display:none"><figcaption>Animation (GIF)</figcaption><img id="gifimg" src="media/looks/look_electricity_mono_newspaper_thumb.jpg" width="640" height="360"
+alt="People with electricity: Africa: the animation"></figure>
+<figure><figcaption>Poster</figcaption><a id="posterlink" href="media/looks/look_electricity_mono_newspaper.png"><img id="posterimg" loading="lazy" src="media/looks/look_electricity_mono_newspaper_1280.jpg" width="1280" height="720"
+alt="People with electricity: Africa: the poster"></a></figure>
+<div class="under"><a id="l_png" href="media/looks/look_electricity_mono_newspaper.png">Poster (PNG)</a><a id="l_mp4" href="media/looks/look_electricity_mono_newspaper.mp4">Film (MP4)</a>
+<a id="l_gif" href="media/looks/look_electricity_mono_newspaper.gif">GIF</a><a id="l_json" href="media/looks/look_electricity_mono_newspaper.json">Record of the choices (JSON)</a></div>
+</div>
+<div>
+<p class="kicker">Make it yourself</p>
+<h3>1. Install</h3>
+<pre><code>pip install git+https://github.com/shammun/gis-map-tutorials</code></pre>
+<h3>2. One line</h3>
+<pre><code id="code_one">python -m gismaps.look make --variant electricity_mono_newspaper --outputs poster,gif,video --full</code></pre>
+<p class="note">Without <code>--full</code> you get a quick small version (a 1920 × 1080 poster and a 960 × 540 film) in a minute or two.</p>
+<h3>3. Or the full call, to change anything</h3>
+<pre><code id="code_py">from gismaps import studio
+
+made = studio.studio(
+    explorer=&quot;economy&quot;,
+    indicator=&quot;electricity&quot;,
+    region=&quot;africa&quot;,
+    years=&quot;2000-2023&quot;,
+    theme=&quot;mono_newspaper&quot;,
+    chart=&quot;dumbbell&quot;,
+    icon=&quot;auto&quot;,
+    outputs=(&quot;poster&quot;, &quot;gif&quot;, &quot;video&quot;),
+    fast=False,
+)
+print(made[&quot;poster&quot;] or made[&quot;video&quot;] or made[&quot;gif&quot;])</code></pre>
+<pre><code id="code_cli">python -m gismaps.studio make --explorer economy --indicator electricity --region africa --years 2000-2023 --theme mono_newspaper --chart dumbbell --icon auto --outputs poster,gif,video --full</code></pre>
+<div class="row"><a class="btn pri" href="https://colab.research.google.com/github/shammun/gis-map-tutorials/blob/main/tutorials/explorers/09_map_studio_colab.ipynb" target="_blank" rel="noopener">Open in Colab (Map Studio)</a><a class="btn" href="tutorials/09_map_studio.html">Step by step (web page)</a><a class="btn" id="tostudio" href="studio.html?design=electricity_mono_newspaper">Change it in the Map Studio</a></div>
+<p class="note">On Colab: tap Runtime ▸ Run all, or set the form to the choices above. No key and no account are needed.</p>
+<h3>Still other looks</h3>
+<p class="note">Charts that fit this data: dumbbell, slope, bump, sparklines, none. Icons that fit: auto, coin, factory, person, none.
+Any of the <a href="looks.html#themes">thirteen themes</a> can be used: change <code>theme=</code> in the call.</p>
+<h3>Data</h3>
+<ul class="data"><li><a href="https://data.worldbank.org" target="_blank" rel="noopener">World Bank Open Data: World Development Indicators, read from the Indicators API</a><small>CC BY 4.0</small></li><li><a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth land, coast and borders</a><small>public domain</small></li></ul>
+<h3>Credit lines on the map</h3>
+<ul class="data"><li>Map created by Shammunul Islam <small>the default of <code>author=</code>; put your own name on your own map, or <code>author=None</code> for no line</small></li><li>People with electricity: World Bank, World Development Indicators, EG.ELC.ACCS.ZS (CC BY 4.0)</li><li>Land, coast and borders: Natural Earth (public domain)</li></ul>
+</div>
+</div>
+</main>
+<footer><div class="wrap"><p><b>Map created by Shammunul Islam</b>. Code: MIT licence. Fonts on the maps: open fonts under the SIL Open Font License 1.1. Land, coast and borders: Natural Earth (public domain). </p><p><a href="https://github.com/shammun/gis-map-tutorials">Repository</a> · <a href="index.html">Gallery</a> · <a href="looks.html">Looks</a> · <a href="studio.html">Map Studio</a></p></div></footer>
+<script>window.DESIGN="electricity_mono_newspaper";window.LOOKS=[{"key":"mono_newspaper","default":true,"title":"Mono newspaper","ground":"paper","palette":"ink","chart":"dumbbell","icon":"auto","thumb":"media/looks/look_electricity_mono_newspaper_thumb.jpg","poster":"media/looks/look_electricity_mono_newspaper_1280.jpg","full":"media/looks/look_electricity_mono_newspaper.png","gif":"media/looks/look_electricity_mono_newspaper.gif","mp4":"media/looks/look_electricity_mono_newspaper.mp4","record":"media/looks/look_electricity_mono_newspaper.json","python":"from gismaps import studio\n\nmade = studio.studio(\n    explorer=\"economy\",\n    indicator=\"electricity\",\n    region=\"africa\",\n    years=\"2000-2023\",\n    theme=\"mono_newspaper\",\n    chart=\"dumbbell\",\n    icon=\"auto\",\n    outputs=(\"poster\", \"gif\", \"video\"),\n    fast=False,\n)\nprint(made[\"poster\"] or made[\"video\"] or made[\"gif\"])","cli":"python -m gismaps.studio make --explorer economy --indicator electricity --region africa --years 2000-2023 --theme mono_newspaper --chart dumbbell --icon auto --outputs poster,gif,video --full","one":"python -m gismaps.look make --variant electricity_mono_newspaper --outputs poster,gif,video --full","theme":"mono_newspaper","look":{"theme":"mono_newspaper","background":"theme","palette":"theme","chart":"dumbbell","icon":"auto"}},{"key":"sand_terracotta","default":false,"title":"Sand & terracotta","ground":"paper","palette":"terracotta","chart":"slope","icon":"auto","thumb":"media/looks/look_electricity_mono_newspaper__sand_terracotta_thumb.jpg","poster":"media/looks/look_electricity_mono_newspaper__sand_terracotta_1280.jpg","full":"media/looks/look_electricity_mono_newspaper__sand_terracotta.jpg","gif":"","mp4":"media/looks/look_electricity_mono_newspaper__sand_terracotta.mp4","record":"media/looks/look_electricity_mono_newspaper__sand_terracotta.json","python":"from gismaps import studio\n\nmade = studio.studio(\n    explorer=\"economy\",\n    indicator=\"electricity\",\n    region=\"africa\",\n    years=\"2000-2023\",\n    theme=\"sand_terracotta\",\n    chart=\"slope\",\n    icon=\"auto\",\n    outputs=(\"poster\", \"gif\", \"video\"),\n    fast=False,\n)\nprint(made[\"poster\"] or made[\"video\"] or made[\"gif\"])","cli":"python -m gismaps.studio make --explorer economy --indicator electricity --region africa --years 2000-2023 --theme sand_terracotta --chart slope --icon auto --outputs poster,gif,video --full","one":"python -m gismaps.look make --variant electricity_mono_newspaper --look sand_terracotta --outputs poster,gif,video --full","theme":"sand_terracotta","look":{"theme":"sand_terracotta","background":"theme","palette":"theme","chart":"slope","icon":"auto"}},{"key":"nordic_light","default":false,"title":"Nordic light","ground":"vignette","palette":"sea","chart":"dumbbell","icon":"auto","thumb":"media/looks/look_electricity_mono_newspaper__nordic_light_thumb.jpg","poster":"media/looks/look_electricity_mono_newspaper__nordic_light_1280.jpg","full":"media/looks/look_electricity_mono_newspaper__nordic_light.jpg","gif":"","mp4":"","record":"media/looks/look_electricity_mono_newspaper__nordic_light.json","python":"from gismaps import studio\n\nmade = studio.studio(\n    explorer=\"economy\",\n    indicator=\"electricity\",\n    region=\"africa\",\n    years=\"2000-2023\",\n    theme=\"nordic_light\",\n    chart=\"dumbbell\",\n    icon=\"auto\",\n    outputs=(\"poster\",),\n    fast=False,\n)\nprint(made[\"poster\"] or made[\"video\"] or made[\"gif\"])","cli":"python -m gismaps.studio make --explorer economy --indicator electricity --region africa --years 2000-2023 --theme nordic_light --chart dumbbell --icon auto --outputs poster --full","one":"python -m gismaps.look make --variant electricity_mono_newspaper --look nordic_light --outputs poster --full","theme":"nordic_light","look":{"theme":"nordic_light","background":"theme","palette":"theme","chart":"dumbbell","icon":"auto"}},{"key":"ocean_deep","default":false,"title":"Ocean deep","ground":"gradient","palette":"mako","chart":"bump","icon":"auto","thumb":"media/looks/look_electricity_mono_newspaper__ocean_deep_thumb.jpg","poster":"media/looks/look_electricity_mono_newspaper__ocean_deep_1280.jpg","full":"media/looks/look_electricity_mono_newspaper__ocean_deep.jpg","gif":"","mp4":"media/looks/look_electricity_mono_newspaper__ocean_deep.mp4","record":"media/looks/look_electricity_mono_newspaper__ocean_deep.json","python":"from gismaps import studio\n\nmade = studio.studio(\n    explorer=\"economy\",\n    indicator=\"electricity\",\n    region=\"africa\",\n    years=\"2000-2023\",\n    theme=\"ocean_deep\",\n    chart=\"bump\",\n    icon=\"auto\",\n    outputs=(\"poster\", \"gif\", \"video\"),\n    fast=False,\n)\nprint(made[\"poster\"] or made[\"video\"] or made[\"gif\"])","cli":"python -m gismaps.studio make --explorer economy --indicator electricity --region africa --years 2000-2023 --theme ocean_deep --chart bump --icon auto --outputs poster,gif,video --full","one":"python -m gismaps.look make --variant electricity_mono_newspaper --look ocean_deep --outputs poster,gif,video --full","theme":"ocean_deep","look":{"theme":"ocean_deep","background":"theme","palette":"theme","chart":"bump","icon":"auto"}},{"key":"classic_dark","default":false,"title":"Classic dark","ground":"flat","palette":"ember","chart":"dumbbell","icon":"auto","thumb":"media/looks/look_electricity_mono_newspaper__classic_dark_thumb.jpg","poster":"media/looks/look_electricity_mono_newspaper__classic_dark_1280.jpg","full":"media/looks/look_electricity_mono_newspaper__classic_dark.jpg","gif":"","mp4":"","record":"media/looks/look_electricity_mono_newspaper__classic_dark.json","python":"from gismaps import studio\n\nmade = studio.studio(\n    explorer=\"economy\",\n    indicator=\"electricity\",\n    region=\"africa\",\n    years=\"2000-2023\",\n    theme=\"classic_dark\",\n    chart=\"dumbbell\",\n    icon=\"auto\",\n    outputs=(\"poster\",),\n    fast=False,\n)\nprint(made[\"poster\"] or made[\"video\"] or made[\"gif\"])","cli":"python -m gismaps.studio make --explorer economy --indicator electricity --region africa --years 2000-2023 --theme classic_dark --chart dumbbell --icon auto --outputs poster --full","one":"python -m gismaps.look make --variant electricity_mono_newspaper --look classic_dark --outputs poster --full","theme":"classic_dark","look":{"theme":"classic_dark","background":"theme","palette":"theme","chart":"dumbbell","icon":"auto"}},{"key":"risograph","default":false,"title":"Risograph","ground":"halftone","palette":"plum","chart":"dumbbell","icon":"auto","thumb":"media/looks/look_electricity_mono_newspaper__risograph_thumb.jpg","poster":"media/looks/look_electricity_mono_newspaper__risograph_1280.jpg","full":"media/looks/look_electricity_mono_newspaper__risograph.jpg","gif":"","mp4":"","record":"media/looks/look_electricity_mono_newspaper__risograph.json","python":"from gismaps import studio\n\nmade = studio.studio(\n    explorer=\"economy\",\n    indicator=\"electricity\",\n    region=\"africa\",\n    years=\"2000-2023\",\n    theme=\"risograph\",\n    chart=\"dumbbell\",\n    icon=\"auto\",\n    outputs=(\"poster\",),\n    fast=False,\n)\nprint(made[\"poster\"] or made[\"video\"] or made[\"gif\"])","cli":"python -m gismaps.studio make --explorer economy --indicator electricity --region africa --years 2000-2023 --theme risograph --chart dumbbell --icon auto --outputs poster --full","one":"python -m gismaps.look make --variant electricity_mono_newspaper --look risograph --outputs poster --full","theme":"risograph","look":{"theme":"risograph","background":"theme","palette":"theme","chart":"dumbbell","icon":"auto"}}];</script>
+<script>
+(function(){
+var R=window.LOOKS, cur=0;
+function $(id){return document.getElementById(id);}
+function show(i){
+ var q=R[i];cur=i;
+ document.querySelectorAll('.lookbtn').forEach(function(b,k){b.classList.toggle('on',k===i);b.setAttribute('aria-pressed',k===i?'true':'false');});
+ var film=$('filmfig'), gif=$('giffig'), v=$('film');
+ if(q.mp4){film.style.display='';gif.style.display='none';v.poster=q.thumb;v.src=q.mp4;v.load();}
+ else if(q.gif){film.style.display='none';gif.style.display='';try{v.pause();}catch(e){}$('gifimg').src=q.gif;}
+ else{film.style.display='none';gif.style.display='none';try{v.pause();}catch(e){}}
+ $('posterimg').src=q.poster;$('posterlink').href=q.full;
+ $('l_png').href=q.full;$('l_png').textContent=q.full.slice(-3)==='png'?'Poster (PNG)':'Poster (JPEG)';
+ $('l_mp4').style.display=q.mp4?'':'none';if(q.mp4)$('l_mp4').href=q.mp4;
+ $('l_gif').style.display=q.gif?'':'none';if(q.gif)$('l_gif').href=q.gif;$('l_json').href=q.record;
+ $('code_one').textContent=q.one;$('code_py').textContent=q.python;$('code_cli').textContent=q.cli;
+ $('chips').innerHTML=['theme: '+q.title,'ground: '+q.ground,'data colours: '+q.palette,'chart: '+q.chart,'icon: '+q.icon].map(function(t){
+  var s=document.createElement('span');s.className='chip';s.textContent=t;return s.outerHTML;}).join('');
+ $('lookname').textContent=q.title+(q.default?' (the design\'s own look)':'');
+ $('tostudio').href='studio.html?design='+window.DESIGN+'&look='+q.key;
+ try{history.replaceState(null,'',i?('?look='+q.key):location.pathname);}catch(e){}
+}
+document.querySelectorAll('.lookbtn').forEach(function(b,k){b.addEventListener('click',function(){show(k);});});
+var want=new URLSearchParams(location.search).get('look'), start=0;
+R.forEach(function(q,k){if(q.key===want)start=k;});
+show(start);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+{
+ "explorer": "sea_ice",
+ "theme": "nordic_light",
+ "background": "vignette",
+ "palette": "sea",
+ "chart": "calendar",
+ "icon": "snowflake",
+ "orientation": "landscape",
+ "title": "Arctic sea ice, every September",
+ "subtitle": "Ice cover in September from 1979 to 2025. The line is the ice edge of 1979. Smallest September extent: 3.57 million km² in 2012.",
+ "credits": [
+  "Sea ice: Sea Ice Index, Version 4 (G02135), NSIDC / NOAA (Fetterer et al.)",
+  "Land, coast and borders: Natural Earth (public domain)"
+ ],
+ "month": 9,
+ "years": "1979-2025",
+ "outputs": [
+  "poster",
+  "video",
+  "gif"
+ ],
+ "size": "FULL",
+ "made": "2026-11-19",
+ "package": "gismaps 0.1.0",
+ "files": {
+  "poster": "look_sea_ice_nordic_light.png",
+  "video": "look_sea_ice_nordic_light.mp4",
+  "gif": "look_sea_ice_nordic_light.gif"
+ },
+ "command": "python -m gismaps.studio make --explorer sea_ice --month 9 --years 1979-2025 --theme nordic_light --chart calendar --icon snowflake --outputs poster,video,gif --full",
+ "python": "from gismaps import studio\n\nmade = studio.studio(\n    explorer=\"sea_ice\",\n    month=9,\n    years=\"1979-2025\",\n    theme=\"nordic_light\",\n    chart=\"calendar\",\n    icon=\"snowflake\",\n    outputs=(\"poster\", \"video\", \"gif\"),\n    fast=False,\n)\nprint(made[\"poster\"] or made[\"video\"] or made[\"gif\"])",
+ "variant": "sea_ice_nordic_light",
+ "variant_command": "python -m gismaps.look make --variant sea_ice_nordic_light --outputs poster,gif,video --full"
+}

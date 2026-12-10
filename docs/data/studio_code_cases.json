@@ -1,0 +1,717 @@
+[
+{
+"choices": {
+"explorer": "animals",
+"theme": "sand_terracotta",
+"chart": "none",
+"icon": "none",
+"outputs": [
+"video"
+],
+"fast": true
+},
+"python": "from gismaps import studio\n\nmade = studio.studio(\n    explorer=\"animals\",\n    dataset=\"humpback_whales\",\n    years=\"all\",\n    theme=\"sand_terracotta\",\n    chart=\"none\",\n    icon=\"none\",\n    outputs=(\"video\",),\n)\nprint(made[\"poster\"] or made[\"video\"] or made[\"gif\"])",
+"cli": "python -m gismaps.studio make --explorer animals --dataset humpback_whales --years all --theme sand_terracotta --chart none --icon none --outputs video"
+},
+{
+"choices": {
+"explorer": "animals",
+"theme": "sand_terracotta",
+"chart": "none",
+"icon": "none",
+"outputs": [
+"poster",
+"gif"
+],
+"dataset": "humpback_whales",
+"background": "stars",
+"palette": "mako",
+"fast": true
+},
+"python": "from gismaps import studio\n\nmade = studio.studio(\n    explorer=\"animals\",\n    dataset=\"humpback_whales\",\n    years=\"all\",\n    theme=\"sand_terracotta\",\n    background=\"stars\",\n    palette=\"mako\",\n    chart=\"none\",\n    icon=\"none\",\n    outputs=(\"poster\", \"gif\"),\n)\nprint(made[\"poster\"] or made[\"video\"] or made[\"gif\"])",
+"cli": "python -m gismaps.studio make --explorer animals --dataset humpback_whales --years all --theme sand_terracotta --background stars --palette mako --chart none --icon none --outputs poster,gif"
+},
+{
+"choices": {
+"explorer": "animals",
+"theme": "mono_newspaper",
+"chart": "ridgeline",
+"icon": "whale",
+"outputs": [
+"video"
+],
+"orientation": "portrait",
+"author": "Ada O'Neil",
+"fast": false
+},
+"python": "from gismaps import studio\n\nmade = studio.studio(\n    explorer=\"animals\",\n    dataset=\"humpback_whales\",\n    years=\"all\",\n    theme=\"mono_newspaper\",\n    chart=\"ridgeline\",\n    icon=\"whale\",\n    orientation=\"portrait\",\n    outputs=(\"video\",),\n    author=\"Ada O'Neil\",\n    fast=False,\n)\nprint(made[\"poster\"] or made[\"video\"] or made[\"gif\"])",
+"cli": "python -m gismaps.studio make --explorer animals --dataset humpback_whales --years all --theme mono_newspaper --chart ridgeline --icon whale --orientation portrait --outputs video --author \"Ada O'Neil\" --full"
+},
+{
+"choices": {
+"explorer": "animals",
+"theme": "risograph",
+"chart": "ridgeline",
+"icon": "whale",
+"outputs": [
+"poster"
+],
+"dataset": "turkey_vultures",
+"author": "",
+"fast": true
+},
+"python": "from gismaps import studio\n\nmade = studio.studio(\n    explorer=\"animals\",\n    dataset=\"turkey_vultures\",\n    years=\"all\",\n    theme=\"risograph\",\n    chart=\"ridgeline\",\n    icon=\"whale\",\n    outputs=(\"poster\",),\n    author=\"\",\n)\nprint(made[\"poster\"] or made[\"video\"] or made[\"gif\"])",
+"cli": "python -m gismaps.studio make --explorer animals --dataset turkey_vultures --years all --theme risograph --chart ridgeline --icon whale --outputs poster --no-author"
+},
+{
+"choices": {
+"explorer": "cyclones",
+"theme": "nordic_light",
+"chart": "calendar",
+"icon": "cyclone_nh",
+"outputs": [
+"poster"
+],
+"fast": true
+},
+"python": "from gismaps import studio\n\nmade = studio.studio(\n    explorer=\"cyclones\",\n    area=\"bay_of_bengal\",\n    years=\"1980-2025\",\n    min_wind=34.0,\n    theme=\"nordic_light\",\n    chart=\"calendar\",\n    icon=\"cyclone_nh\",\n    outputs=(\"poster\",),\n)\nprint(made[\"poster\"] or made[\"video\"] or made[\"gif\"])",
+"cli": "python -m gismaps.studio make --explorer cyclones --area bay_of_bengal --years 1980-2025 --min-wind 34.0 --theme nordic_light --chart calendar --icon cyclone_nh --outputs poster"
+},
+{
+"choices": {
+"explorer": "cyclones",
+"theme": "night_satellite",
+"chart": "ridgeline",
+"icon": "auto",
+"outputs": [
+"poster"
+],
+"area": "west_pacific",
+"background": "grid",
+"palette": "cividis",
+"fast": true
+},
+"python": "from gismaps import studio\n\nmade = studio.studio(\n    explorer=\"cyclones\",\n    area=\"west_pacific\",\n    years=\"1980-2025\",\n    min_wind=34.0,\n    theme=\"night_satellite\",\n    background=\"grid\",\n    palette=\"cividis\",\n    chart=\"ridgeline\",\n    icon=\"auto\",\n    outputs=(\"poster\",),\n)\nprint(made[\"poster\"] or made[\"video\"] or made[\"gif\"])",
+"cli": "python -m gismaps.studio make --explorer cyclones --area west_pacific --years 1980-2025 --min-wind 34.0 --theme night_satellite --background grid --palette cividis --chart ridgeline --icon auto --outputs poster"
+},
+{
+"choices": {
+"explorer": "cyclones",
+"theme": "classic_dark",
+"chart": "calendar",
+"icon": "cyclone_sh",
+"outputs": [
+"video"
+],
+"orientation": "portrait",
+"author": "Ada O'Neil",
+"fast": false
+},
+"python": "from gismaps import studio\n\nmade = studio.studio(\n    explorer=\"cyclones\",\n    area=\"bay_of_bengal\",\n    years=\"1980-2025\",\n    min_wind=34.0,\n    theme=\"classic_dark\",\n    chart=\"calendar\",\n    icon=\"cyclone_sh\",\n    orientation=\"portrait\",\n    outputs=(\"video\",),\n    author=\"Ada O'Neil\",\n    fast=False,\n)\nprint(made[\"poster\"] or made[\"video\"] or made[\"gif\"])",
+"cli": "python -m gismaps.studio make --explorer cyclones --area bay_of_bengal --years 1980-2025 --min-wind 34.0 --theme classic_dark --chart calendar --icon cyclone_sh --orientation portrait --outputs video --author \"Ada O'Neil\" --full"
+},
+{
+"choices": {
+"explorer": "cyclones",
+"theme": "mono_newspaper",
+"chart": "year_clock",
+"icon": "cyclone_nh",
+"outputs": [
+"poster",
+"gif",
+"video"
+],
+"area": "south_pacific",
+"author": "",
+"fast": true
+},
+"python": "from gismaps import studio\n\nmade = studio.studio(\n    explorer=\"cyclones\",\n    area=\"south_pacific\",\n    years=\"1980-2025\",\n    min_wind=34.0,\n    theme=\"mono_newspaper\",\n    chart=\"year_clock\",\n    icon=\"cyclone_nh\",\n    outputs=(\"poster\", \"gif\", \"video\"),\n    author=\"\",\n)\nprint(made[\"poster\"] or made[\"video\"] or made[\"gif\"])",
+"cli": "python -m gismaps.studio make --explorer cyclones --area south_pacific --years 1980-2025 --min-wind 34.0 --theme mono_newspaper --chart year_clock --icon cyclone_nh --outputs poster,gif,video --no-author"
+},
+{
+"choices": {
+"explorer": "storm",
+"theme": "classic_dark",
+"chart": "none",
+"icon": "auto",
+"outputs": [
+"video"
+],
+"fast": true
+},
+"python": "from gismaps import studio\n\nmade = studio.studio(\n    explorer=\"storm\",\n    name=\"Amphan\",\n    year=0,\n    theme=\"classic_dark\",\n    chart=\"none\",\n    icon=\"auto\",\n    outputs=(\"video\",),\n)\nprint(made[\"poster\"] or made[\"video\"] or made[\"gif\"])",
+"cli": "python -m gismaps.studio make --explorer storm --name Amphan --year 0 --theme classic_dark --chart none --icon auto --outputs video"
+},
+{
+"choices": {
+"explorer": "storm",
+"theme": "tropical",
+"chart": "timeline",
+"icon": "none",
+"outputs": [
+"poster"
+],
+"background": "halftone",
+"palette": "plum",
+"fast": true
+},
+"python": "from gismaps import studio\n\nmade = studio.studio(\n    explorer=\"storm\",\n    name=\"Amphan\",\n    year=0,\n    theme=\"tropical\",\n    background=\"halftone\",\n    palette=\"plum\",\n    chart=\"timeline\",\n    icon=\"none\",\n    outputs=(\"poster\",),\n)\nprint(made[\"poster\"] or made[\"video\"] or made[\"gif\"])",
+"cli": "python -m gismaps.studio make --explorer storm --name Amphan --year 0 --theme tropical --background halftone --palette plum --chart timeline --icon none --outputs poster"
+},
+{
+"choices": {
+"explorer": "storm",
+"theme": "chalkboard",
+"chart": "gauge",
+"icon": "cyclone_sh",
+"outputs": [
+"poster"
+],
+"orientation": "portrait",
+"author": "Ada O'Neil",
+"fast": false
+},
+"python": "from gismaps import studio\n\nmade = studio.studio(\n    explorer=\"storm\",\n    name=\"Amphan\",\n    year=0,\n    theme=\"chalkboard\",\n    chart=\"gauge\",\n    icon=\"cyclone_sh\",\n    orientation=\"portrait\",\n    outputs=(\"poster\",),\n    author=\"Ada O'Neil\",\n    fast=False,\n)\nprint(made[\"poster\"] or made[\"video\"] or made[\"gif\"])",
+"cli": "python -m gismaps.studio make --explorer storm --name Amphan --year 0 --theme chalkboard --chart gauge --icon cyclone_sh --orientation portrait --outputs poster --author \"Ada O'Neil\" --full"
+},
+{
+"choices": {
+"explorer": "storm",
+"theme": "paper_atlas",
+"chart": "none",
+"icon": "auto",
+"outputs": [
+"video"
+],
+"author": "",
+"fast": true
+},
+"python": "from gismaps import studio\n\nmade = studio.studio(\n    explorer=\"storm\",\n    name=\"Amphan\",\n    year=0,\n    theme=\"paper_atlas\",\n    chart=\"none\",\n    icon=\"auto\",\n    outputs=(\"video\",),\n    author=\"\",\n)\nprint(made[\"poster\"] or made[\"video\"] or made[\"gif\"])",
+"cli": "python -m gismaps.studio make --explorer storm --name Amphan --year 0 --theme paper_atlas --chart none --icon auto --outputs video --no-author"
+},
+{
+"choices": {
+"explorer": "population",
+"theme": "paper_atlas",
+"chart": "sparklines",
+"icon": "none",
+"outputs": [
+"poster"
+],
+"fast": true
+},
+"python": "from gismaps import studio\n\nmade = studio.studio(\n    explorer=\"population\",\n    country=\"BGD\",\n    years=\"1975-2030\",\n    theme=\"paper_atlas\",\n    chart=\"sparklines\",\n    icon=\"none\",\n    outputs=(\"poster\",),\n)\nprint(made[\"poster\"] or made[\"video\"] or made[\"gif\"])",
+"cli": "python -m gismaps.studio make --explorer population --country BGD --years 1975-2030 --theme paper_atlas --chart sparklines --icon none --outputs poster"
+},
+{
+"choices": {
+"explorer": "population",
+"theme": "classic_dark",
+"chart": "bump",
+"icon": "building",
+"outputs": [
+"poster",
+"gif"
+],
+"country": "BGD",
+"background": "stars",
+"palette": "blueprint",
+"fast": true
+},
+"python": "from gismaps import studio\n\nmade = studio.studio(\n    explorer=\"population\",\n    country=\"BGD\",\n    years=\"1975-2030\",\n    theme=\"classic_dark\",\n    background=\"stars\",\n    palette=\"blueprint\",\n    chart=\"bump\",\n    icon=\"building\",\n    outputs=(\"poster\", \"gif\"),\n)\nprint(made[\"poster\"] or made[\"video\"] or made[\"gif\"])",
+"cli": "python -m gismaps.studio make --explorer population --country BGD --years 1975-2030 --theme classic_dark --background stars --palette blueprint --chart bump --icon building --outputs poster,gif"
+},
+{
+"choices": {
+"explorer": "population",
+"theme": "ink_wash",
+"chart": "dumbbell",
+"icon": "none",
+"outputs": [
+"poster"
+],
+"orientation": "portrait",
+"author": "Ada O'Neil",
+"fast": false
+},
+"python": "from gismaps import studio\n\nmade = studio.studio(\n    explorer=\"population\",\n    country=\"BGD\",\n    years=\"1975-2030\",\n    theme=\"ink_wash\",\n    chart=\"dumbbell\",\n    icon=\"none\",\n    orientation=\"portrait\",\n    outputs=(\"poster\",),\n    author=\"Ada O'Neil\",\n    fast=False,\n)\nprint(made[\"poster\"] or made[\"video\"] or made[\"gif\"])",
+"cli": "python -m gismaps.studio make --explorer population --country BGD --years 1975-2030 --theme ink_wash --chart dumbbell --icon none --orientation portrait --outputs poster --author \"Ada O'Neil\" --full"
+},
+{
+"choices": {
+"explorer": "population",
+"theme": "mono_newspaper",
+"chart": "slope",
+"icon": "person",
+"outputs": [
+"poster",
+"gif",
+"video"
+],
+"country": "BGD",
+"author": "",
+"fast": true
+},
+"python": "from gismaps import studio\n\nmade = studio.studio(\n    explorer=\"population\",\n    country=\"BGD\",\n    years=\"1975-2030\",\n    theme=\"mono_newspaper\",\n    chart=\"slope\",\n    icon=\"person\",\n    outputs=(\"poster\", \"gif\", \"video\"),\n    author=\"\",\n)\nprint(made[\"poster\"] or made[\"video\"] or made[\"gif\"])",
+"cli": "python -m gismaps.studio make --explorer population --country BGD --years 1975-2030 --theme mono_newspaper --chart slope --icon person --outputs poster,gif,video --no-author"
+},
+{
+"choices": {
+"explorer": "economy",
+"theme": "risograph",
+"chart": "bump",
+"icon": "auto",
+"outputs": [
+"video"
+],
+"fast": true
+},
+"python": "from gismaps import studio\n\nmade = studio.studio(\n    explorer=\"economy\",\n    indicator=\"electricity\",\n    region=\"africa\",\n    years=\"2000-2023\",\n    theme=\"risograph\",\n    chart=\"bump\",\n    icon=\"auto\",\n    outputs=(\"video\",),\n)\nprint(made[\"poster\"] or made[\"video\"] or made[\"gif\"])",
+"cli": "python -m gismaps.studio make --explorer economy --indicator electricity --region africa --years 2000-2023 --theme risograph --chart bump --icon auto --outputs video"
+},
+{
+"choices": {
+"explorer": "economy",
+"theme": "chalkboard",
+"chart": "dumbbell",
+"icon": "coin",
+"outputs": [
+"poster",
+"gif"
+],
+"indicator": "electricity",
+"region": "africa",
+"background": "flat",
+"palette": "terracotta",
+"fast": true
+},
+"python": "from gismaps import studio\n\nmade = studio.studio(\n    explorer=\"economy\",\n    indicator=\"electricity\",\n    region=\"africa\",\n    years=\"2000-2023\",\n    theme=\"chalkboard\",\n    background=\"flat\",\n    palette=\"terracotta\",\n    chart=\"dumbbell\",\n    icon=\"coin\",\n    outputs=(\"poster\", \"gif\"),\n)\nprint(made[\"poster\"] or made[\"video\"] or made[\"gif\"])",
+"cli": "python -m gismaps.studio make --explorer economy --indicator electricity --region africa --years 2000-2023 --theme chalkboard --background flat --palette terracotta --chart dumbbell --icon coin --outputs poster,gif"
+},
+{
+"choices": {
+"explorer": "economy",
+"theme": "chalkboard",
+"chart": "sparklines",
+"icon": "coin",
+"outputs": [
+"poster",
+"gif"
+],
+"orientation": "portrait",
+"author": "Ada O'Neil",
+"fast": false
+},
+"python": "from gismaps import studio\n\nmade = studio.studio(\n    explorer=\"economy\",\n    indicator=\"electricity\",\n    region=\"africa\",\n    years=\"2000-2023\",\n    theme=\"chalkboard\",\n    chart=\"sparklines\",\n    icon=\"coin\",\n    orientation=\"portrait\",\n    outputs=(\"poster\", \"gif\"),\n    author=\"Ada O'Neil\",\n    fast=False,\n)\nprint(made[\"poster\"] or made[\"video\"] or made[\"gif\"])",
+"cli": "python -m gismaps.studio make --explorer economy --indicator electricity --region africa --years 2000-2023 --theme chalkboard --chart sparklines --icon coin --orientation portrait --outputs poster,gif --author \"Ada O'Neil\" --full"
+},
+{
+"choices": {
+"explorer": "economy",
+"theme": "sand_terracotta",
+"chart": "none",
+"icon": "coin",
+"outputs": [
+"poster",
+"gif"
+],
+"indicator": "urban",
+"region": "middle_east",
+"author": "",
+"fast": true
+},
+"python": "from gismaps import studio\n\nmade = studio.studio(\n    explorer=\"economy\",\n    indicator=\"urban\",\n    region=\"middle_east\",\n    years=\"2000-2023\",\n    theme=\"sand_terracotta\",\n    chart=\"none\",\n    icon=\"coin\",\n    outputs=(\"poster\", \"gif\"),\n    author=\"\",\n)\nprint(made[\"poster\"] or made[\"video\"] or made[\"gif\"])",
+"cli": "python -m gismaps.studio make --explorer economy --indicator urban --region middle_east --years 2000-2023 --theme sand_terracotta --chart none --icon coin --outputs poster,gif --no-author"
+},
+{
+"choices": {
+"explorer": "vortex",
+"theme": "nordic_light",
+"chart": "horizon",
+"icon": "none",
+"outputs": [
+"video"
+],
+"fast": true
+},
+"python": "from gismaps import studio\n\nmade = studio.studio(\n    explorer=\"vortex\",\n    winter=2020,\n    theme=\"nordic_light\",\n    chart=\"horizon\",\n    icon=\"none\",\n    outputs=(\"video\",),\n)\nprint(made[\"poster\"] or made[\"video\"] or made[\"gif\"])",
+"cli": "python -m gismaps.studio make --explorer vortex --winter 2020 --theme nordic_light --chart horizon --icon none --outputs video"
+},
+{
+"choices": {
+"explorer": "vortex",
+"theme": "blueprint",
+"chart": "horizon",
+"icon": "wind",
+"outputs": [
+"poster",
+"gif",
+"video"
+],
+"winter": 2017,
+"background": "grid",
+"palette": "moss",
+"fast": true
+},
+"python": "from gismaps import studio\n\nmade = studio.studio(\n    explorer=\"vortex\",\n    winter=2017,\n    theme=\"blueprint\",\n    background=\"grid\",\n    palette=\"moss\",\n    chart=\"horizon\",\n    icon=\"wind\",\n    outputs=(\"poster\", \"gif\", \"video\"),\n)\nprint(made[\"poster\"] or made[\"video\"] or made[\"gif\"])",
+"cli": "python -m gismaps.studio make --explorer vortex --winter 2017 --theme blueprint --background grid --palette moss --chart horizon --icon wind --outputs poster,gif,video"
+},
+{
+"choices": {
+"explorer": "vortex",
+"theme": "nordic_light",
+"chart": "horizon",
+"icon": "auto",
+"outputs": [
+"poster",
+"gif"
+],
+"orientation": "portrait",
+"author": "Ada O'Neil",
+"fast": false
+},
+"python": "from gismaps import studio\n\nmade = studio.studio(\n    explorer=\"vortex\",\n    winter=2020,\n    theme=\"nordic_light\",\n    chart=\"horizon\",\n    icon=\"auto\",\n    orientation=\"portrait\",\n    outputs=(\"poster\", \"gif\"),\n    author=\"Ada O'Neil\",\n    fast=False,\n)\nprint(made[\"poster\"] or made[\"video\"] or made[\"gif\"])",
+"cli": "python -m gismaps.studio make --explorer vortex --winter 2020 --theme nordic_light --chart horizon --icon auto --orientation portrait --outputs poster,gif --author \"Ada O'Neil\" --full"
+},
+{
+"choices": {
+"explorer": "vortex",
+"theme": "blueprint",
+"chart": "none",
+"icon": "wind",
+"outputs": [
+"poster"
+],
+"winter": 2020,
+"author": "",
+"fast": true
+},
+"python": "from gismaps import studio\n\nmade = studio.studio(\n    explorer=\"vortex\",\n    winter=2020,\n    theme=\"blueprint\",\n    chart=\"none\",\n    icon=\"wind\",\n    outputs=(\"poster\",),\n    author=\"\",\n)\nprint(made[\"poster\"] or made[\"video\"] or made[\"gif\"])",
+"cli": "python -m gismaps.studio make --explorer vortex --winter 2020 --theme blueprint --chart none --icon wind --outputs poster --no-author"
+},
+{
+"choices": {
+"explorer": "quakes",
+"theme": "pastel_morning",
+"chart": "timeline",
+"icon": "earthquake",
+"outputs": [
+"poster"
+],
+"fast": true
+},
+"python": "from gismaps import studio\n\nmade = studio.studio(\n    explorer=\"quakes\",\n    region=\"world\",\n    years=\"1960-2025\",\n    min_mag=6.0,\n    theme=\"pastel_morning\",\n    chart=\"timeline\",\n    icon=\"earthquake\",\n    outputs=(\"poster\",),\n)\nprint(made[\"poster\"] or made[\"video\"] or made[\"gif\"])",
+"cli": "python -m gismaps.studio make --explorer quakes --region world --years 1960-2025 --min-mag 6.0 --theme pastel_morning --chart timeline --icon earthquake --outputs poster"
+},
+{
+"choices": {
+"explorer": "quakes",
+"theme": "paper_atlas",
+"chart": "beeswarm",
+"icon": "auto",
+"outputs": [
+"poster",
+"gif"
+],
+"region": "world",
+"background": "wash",
+"palette": "plum",
+"fast": true
+},
+"python": "from gismaps import studio\n\nmade = studio.studio(\n    explorer=\"quakes\",\n    region=\"world\",\n    years=\"1960-2025\",\n    min_mag=6.0,\n    theme=\"paper_atlas\",\n    background=\"wash\",\n    palette=\"plum\",\n    chart=\"beeswarm\",\n    icon=\"auto\",\n    outputs=(\"poster\", \"gif\"),\n)\nprint(made[\"poster\"] or made[\"video\"] or made[\"gif\"])",
+"cli": "python -m gismaps.studio make --explorer quakes --region world --years 1960-2025 --min-mag 6.0 --theme paper_atlas --background wash --palette plum --chart beeswarm --icon auto --outputs poster,gif"
+},
+{
+"choices": {
+"explorer": "quakes",
+"theme": "mono_newspaper",
+"chart": "calendar",
+"icon": "auto",
+"outputs": [
+"video"
+],
+"orientation": "portrait",
+"author": "Ada O'Neil",
+"fast": false
+},
+"python": "from gismaps import studio\n\nmade = studio.studio(\n    explorer=\"quakes\",\n    region=\"world\",\n    years=\"1960-2025\",\n    min_mag=6.0,\n    theme=\"mono_newspaper\",\n    chart=\"calendar\",\n    icon=\"auto\",\n    orientation=\"portrait\",\n    outputs=(\"video\",),\n    author=\"Ada O'Neil\",\n    fast=False,\n)\nprint(made[\"poster\"] or made[\"video\"] or made[\"gif\"])",
+"cli": "python -m gismaps.studio make --explorer quakes --region world --years 1960-2025 --min-mag 6.0 --theme mono_newspaper --chart calendar --icon auto --orientation portrait --outputs video --author \"Ada O'Neil\" --full"
+},
+{
+"choices": {
+"explorer": "quakes",
+"theme": "mono_newspaper",
+"chart": "waffle",
+"icon": "earthquake",
+"outputs": [
+"poster",
+"gif"
+],
+"region": "pacific_rim",
+"author": "",
+"fast": true
+},
+"python": "from gismaps import studio\n\nmade = studio.studio(\n    explorer=\"quakes\",\n    region=\"pacific_rim\",\n    years=\"1960-2025\",\n    min_mag=6.0,\n    theme=\"mono_newspaper\",\n    chart=\"waffle\",\n    icon=\"earthquake\",\n    outputs=(\"poster\", \"gif\"),\n    author=\"\",\n)\nprint(made[\"poster\"] or made[\"video\"] or made[\"gif\"])",
+"cli": "python -m gismaps.studio make --explorer quakes --region pacific_rim --years 1960-2025 --min-mag 6.0 --theme mono_newspaper --chart waffle --icon earthquake --outputs poster,gif --no-author"
+},
+{
+"choices": {
+"explorer": "air",
+"theme": "risograph",
+"chart": "ridgeline",
+"icon": "wind",
+"outputs": [
+"poster",
+"gif"
+],
+"fast": true
+},
+"python": "from gismaps import studio\n\nmade = studio.studio(\n    explorer=\"air\",\n    years=\"2018-2022\",\n    every=4,\n    theme=\"risograph\",\n    chart=\"ridgeline\",\n    icon=\"wind\",\n    outputs=(\"poster\", \"gif\"),\n)\nprint(made[\"poster\"] or made[\"video\"] or made[\"gif\"])",
+"cli": "python -m gismaps.studio make --explorer air --years 2018-2022 --every 4 --theme risograph --chart ridgeline --icon wind --outputs poster,gif"
+},
+{
+"choices": {
+"explorer": "air",
+"theme": "ocean_deep",
+"chart": "ridgeline",
+"icon": "none",
+"outputs": [
+"video"
+],
+"background": "gradient",
+"palette": "blueprint",
+"fast": true
+},
+"python": "from gismaps import studio\n\nmade = studio.studio(\n    explorer=\"air\",\n    years=\"2018-2022\",\n    every=4,\n    theme=\"ocean_deep\",\n    background=\"gradient\",\n    palette=\"blueprint\",\n    chart=\"ridgeline\",\n    icon=\"none\",\n    outputs=(\"video\",),\n)\nprint(made[\"poster\"] or made[\"video\"] or made[\"gif\"])",
+"cli": "python -m gismaps.studio make --explorer air --years 2018-2022 --every 4 --theme ocean_deep --background gradient --palette blueprint --chart ridgeline --icon none --outputs video"
+},
+{
+"choices": {
+"explorer": "air",
+"theme": "classic_dark",
+"chart": "rose",
+"icon": "auto",
+"outputs": [
+"poster"
+],
+"orientation": "portrait",
+"author": "Ada O'Neil",
+"fast": false
+},
+"python": "from gismaps import studio\n\nmade = studio.studio(\n    explorer=\"air\",\n    years=\"2018-2022\",\n    every=4,\n    theme=\"classic_dark\",\n    chart=\"rose\",\n    icon=\"auto\",\n    orientation=\"portrait\",\n    outputs=(\"poster\",),\n    author=\"Ada O'Neil\",\n    fast=False,\n)\nprint(made[\"poster\"] or made[\"video\"] or made[\"gif\"])",
+"cli": "python -m gismaps.studio make --explorer air --years 2018-2022 --every 4 --theme classic_dark --chart rose --icon auto --orientation portrait --outputs poster --author \"Ada O'Neil\" --full"
+},
+{
+"choices": {
+"explorer": "air",
+"theme": "night_satellite",
+"chart": "timeline",
+"icon": "wind",
+"outputs": [
+"video"
+],
+"author": "",
+"fast": true
+},
+"python": "from gismaps import studio\n\nmade = studio.studio(\n    explorer=\"air\",\n    years=\"2018-2022\",\n    every=4,\n    theme=\"night_satellite\",\n    chart=\"timeline\",\n    icon=\"wind\",\n    outputs=(\"video\",),\n    author=\"\",\n)\nprint(made[\"poster\"] or made[\"video\"] or made[\"gif\"])",
+"cli": "python -m gismaps.studio make --explorer air --years 2018-2022 --every 4 --theme night_satellite --chart timeline --icon wind --outputs video --no-author"
+},
+{
+"choices": {
+"explorer": "river",
+"theme": "risograph",
+"chart": "none",
+"icon": "none",
+"outputs": [
+"poster",
+"gif",
+"video"
+],
+"fast": true
+},
+"python": "from gismaps import studio\n\nmade = studio.studio(\n    explorer=\"river\",\n    years=\"2019-2026\",\n    theme=\"risograph\",\n    chart=\"none\",\n    icon=\"none\",\n    outputs=(\"poster\", \"gif\", \"video\"),\n)\nprint(made[\"poster\"] or made[\"video\"] or made[\"gif\"])",
+"cli": "python -m gismaps.studio make --explorer river --years 2019-2026 --theme risograph --chart none --icon none --outputs poster,gif,video"
+},
+{
+"choices": {
+"explorer": "river",
+"theme": "night_satellite",
+"chart": "timeline",
+"icon": "auto",
+"outputs": [
+"poster",
+"gif"
+],
+"background": "grid",
+"palette": "terracotta",
+"fast": true
+},
+"python": "from gismaps import studio\n\nmade = studio.studio(\n    explorer=\"river\",\n    years=\"2019-2026\",\n    theme=\"night_satellite\",\n    background=\"grid\",\n    palette=\"terracotta\",\n    chart=\"timeline\",\n    icon=\"auto\",\n    outputs=(\"poster\", \"gif\"),\n)\nprint(made[\"poster\"] or made[\"video\"] or made[\"gif\"])",
+"cli": "python -m gismaps.studio make --explorer river --years 2019-2026 --theme night_satellite --background grid --palette terracotta --chart timeline --icon auto --outputs poster,gif"
+},
+{
+"choices": {
+"explorer": "river",
+"theme": "night_satellite",
+"chart": "area_stack",
+"icon": "wave",
+"outputs": [
+"poster",
+"gif"
+],
+"orientation": "portrait",
+"author": "Ada O'Neil",
+"fast": false
+},
+"python": "from gismaps import studio\n\nmade = studio.studio(\n    explorer=\"river\",\n    years=\"2019-2026\",\n    theme=\"night_satellite\",\n    chart=\"area_stack\",\n    icon=\"wave\",\n    orientation=\"portrait\",\n    outputs=(\"poster\", \"gif\"),\n    author=\"Ada O'Neil\",\n    fast=False,\n)\nprint(made[\"poster\"] or made[\"video\"] or made[\"gif\"])",
+"cli": "python -m gismaps.studio make --explorer river --years 2019-2026 --theme night_satellite --chart area_stack --icon wave --orientation portrait --outputs poster,gif --author \"Ada O'Neil\" --full"
+},
+{
+"choices": {
+"explorer": "river",
+"theme": "blueprint",
+"chart": "area_stack",
+"icon": "auto",
+"outputs": [
+"poster",
+"gif",
+"video"
+],
+"author": "",
+"fast": true
+},
+"python": "from gismaps import studio\n\nmade = studio.studio(\n    explorer=\"river\",\n    years=\"2019-2026\",\n    theme=\"blueprint\",\n    chart=\"area_stack\",\n    icon=\"auto\",\n    outputs=(\"poster\", \"gif\", \"video\"),\n    author=\"\",\n)\nprint(made[\"poster\"] or made[\"video\"] or made[\"gif\"])",
+"cli": "python -m gismaps.studio make --explorer river --years 2019-2026 --theme blueprint --chart area_stack --icon auto --outputs poster,gif,video --no-author"
+},
+{
+"choices": {
+"explorer": "pressure",
+"theme": "nordic_light",
+"chart": "gauge",
+"icon": "wind",
+"outputs": [
+"poster"
+],
+"fast": true
+},
+"python": "from gismaps import studio\n\nmade = studio.studio(\n    explorer=\"pressure\",\n    hours=\"0-47\",\n    theme=\"nordic_light\",\n    chart=\"gauge\",\n    icon=\"wind\",\n    outputs=(\"poster\",),\n)\nprint(made[\"poster\"] or made[\"video\"] or made[\"gif\"])",
+"cli": "python -m gismaps.studio make --explorer pressure --hours 0-47 --theme nordic_light --chart gauge --icon wind --outputs poster"
+},
+{
+"choices": {
+"explorer": "pressure",
+"theme": "classic_dark",
+"chart": "timeline",
+"icon": "cyclone_nh",
+"outputs": [
+"poster",
+"gif",
+"video"
+],
+"background": "paper",
+"palette": "sea",
+"fast": true
+},
+"python": "from gismaps import studio\n\nmade = studio.studio(\n    explorer=\"pressure\",\n    hours=\"0-47\",\n    theme=\"classic_dark\",\n    background=\"paper\",\n    palette=\"sea\",\n    chart=\"timeline\",\n    icon=\"cyclone_nh\",\n    outputs=(\"poster\", \"gif\", \"video\"),\n)\nprint(made[\"poster\"] or made[\"video\"] or made[\"gif\"])",
+"cli": "python -m gismaps.studio make --explorer pressure --hours 0-47 --theme classic_dark --background paper --palette sea --chart timeline --icon cyclone_nh --outputs poster,gif,video"
+},
+{
+"choices": {
+"explorer": "pressure",
+"theme": "pastel_morning",
+"chart": "timeline",
+"icon": "none",
+"outputs": [
+"poster",
+"gif",
+"video"
+],
+"orientation": "portrait",
+"author": "Ada O'Neil",
+"fast": false
+},
+"python": "from gismaps import studio\n\nmade = studio.studio(\n    explorer=\"pressure\",\n    hours=\"0-47\",\n    theme=\"pastel_morning\",\n    chart=\"timeline\",\n    icon=\"none\",\n    orientation=\"portrait\",\n    outputs=(\"poster\", \"gif\", \"video\"),\n    author=\"Ada O'Neil\",\n    fast=False,\n)\nprint(made[\"poster\"] or made[\"video\"] or made[\"gif\"])",
+"cli": "python -m gismaps.studio make --explorer pressure --hours 0-47 --theme pastel_morning --chart timeline --icon none --orientation portrait --outputs poster,gif,video --author \"Ada O'Neil\" --full"
+},
+{
+"choices": {
+"explorer": "pressure",
+"theme": "tropical",
+"chart": "none",
+"icon": "wind",
+"outputs": [
+"poster"
+],
+"author": "",
+"fast": true
+},
+"python": "from gismaps import studio\n\nmade = studio.studio(\n    explorer=\"pressure\",\n    hours=\"0-47\",\n    theme=\"tropical\",\n    chart=\"none\",\n    icon=\"wind\",\n    outputs=(\"poster\",),\n    author=\"\",\n)\nprint(made[\"poster\"] or made[\"video\"] or made[\"gif\"])",
+"cli": "python -m gismaps.studio make --explorer pressure --hours 0-47 --theme tropical --chart none --icon wind --outputs poster --no-author"
+},
+{
+"choices": {
+"explorer": "sea_ice",
+"theme": "classic_dark",
+"chart": "timeline",
+"icon": "snowflake",
+"outputs": [
+"poster",
+"gif",
+"video"
+],
+"fast": true
+},
+"python": "from gismaps import studio\n\nmade = studio.studio(\n    explorer=\"sea_ice\",\n    month=9,\n    years=\"1979-2025\",\n    theme=\"classic_dark\",\n    chart=\"timeline\",\n    icon=\"snowflake\",\n    outputs=(\"poster\", \"gif\", \"video\"),\n)\nprint(made[\"poster\"] or made[\"video\"] or made[\"gif\"])",
+"cli": "python -m gismaps.studio make --explorer sea_ice --month 9 --years 1979-2025 --theme classic_dark --chart timeline --icon snowflake --outputs poster,gif,video"
+},
+{
+"choices": {
+"explorer": "sea_ice",
+"theme": "classic_dark",
+"chart": "calendar",
+"icon": "none",
+"outputs": [
+"poster"
+],
+"background": "stars",
+"palette": "sea",
+"fast": true
+},
+"python": "from gismaps import studio\n\nmade = studio.studio(\n    explorer=\"sea_ice\",\n    month=9,\n    years=\"1979-2025\",\n    theme=\"classic_dark\",\n    background=\"stars\",\n    palette=\"sea\",\n    chart=\"calendar\",\n    icon=\"none\",\n    outputs=(\"poster\",),\n)\nprint(made[\"poster\"] or made[\"video\"] or made[\"gif\"])",
+"cli": "python -m gismaps.studio make --explorer sea_ice --month 9 --years 1979-2025 --theme classic_dark --background stars --palette sea --chart calendar --icon none --outputs poster"
+},
+{
+"choices": {
+"explorer": "sea_ice",
+"theme": "ink_wash",
+"chart": "timeline",
+"icon": "snowflake",
+"outputs": [
+"poster",
+"gif"
+],
+"orientation": "portrait",
+"author": "Ada O'Neil",
+"fast": false
+},
+"python": "from gismaps import studio\n\nmade = studio.studio(\n    explorer=\"sea_ice\",\n    month=9,\n    years=\"1979-2025\",\n    theme=\"ink_wash\",\n    chart=\"timeline\",\n    icon=\"snowflake\",\n    orientation=\"portrait\",\n    outputs=(\"poster\", \"gif\"),\n    author=\"Ada O'Neil\",\n    fast=False,\n)\nprint(made[\"poster\"] or made[\"video\"] or made[\"gif\"])",
+"cli": "python -m gismaps.studio make --explorer sea_ice --month 9 --years 1979-2025 --theme ink_wash --chart timeline --icon snowflake --orientation portrait --outputs poster,gif --author \"Ada O'Neil\" --full"
+},
+{
+"choices": {
+"explorer": "sea_ice",
+"theme": "paper_atlas",
+"chart": "calendar",
+"icon": "snowflake",
+"outputs": [
+"poster",
+"gif",
+"video"
+],
+"author": "",
+"fast": true
+},
+"python": "from gismaps import studio\n\nmade = studio.studio(\n    explorer=\"sea_ice\",\n    month=9,\n    years=\"1979-2025\",\n    theme=\"paper_atlas\",\n    chart=\"calendar\",\n    icon=\"snowflake\",\n    outputs=(\"poster\", \"gif\", \"video\"),\n    author=\"\",\n)\nprint(made[\"poster\"] or made[\"video\"] or made[\"gif\"])",
+"cli": "python -m gismaps.studio make --explorer sea_ice --month 9 --years 1979-2025 --theme paper_atlas --chart calendar --icon snowflake --outputs poster,gif,video --no-author"
+}
+]

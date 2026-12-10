@@ -1,0 +1,31 @@
+{
+ "explorer": "vortex",
+ "theme": "ink_wash",
+ "background": "wash",
+ "palette": "ink",
+ "chart": "horizon",
+ "icon": "none",
+ "orientation": "landscape",
+ "title": "The polar vortex, winter 2020/21",
+ "subtitle": "Temperature and height of the 10 hPa level, every day from 1 November to 31 March. On 5 Jan 2021 the wind around 60°N turned from westerly to easterly: a sudden stratospheric warming.",
+ "credits": [
+  "10 hPa fields: ERA5 reanalysis, Copernicus Climate Change Service / ECMWF (contains modified Copernicus Climate Change Service information), via WeatherBench 2",
+  "Land, coast and borders: Natural Earth (public domain)"
+ ],
+ "winter": 2020,
+ "outputs": [
+  "poster",
+  "video",
+  "gif"
+ ],
+ "size": "FULL",
+ "made": "2026-11-25",
+ "package": "gismaps 0.1.0",
+ "files": {
+  "poster": "look_vortex_ink_wash.png",
+  "video": "look_vortex_ink_wash.mp4",
+  "gif": "look_vortex_ink_wash.gif"
+ },
+ "command": "python -m gismaps.studio make --explorer vortex --winter 2020 --theme ink_wash --chart horizon --icon auto --outputs poster,video,gif --full",
+ "python": "from gismaps import studio\n\nmade = studio.studio(\n    explorer=\"vortex\",\n    winter=2020,\n    theme=\"ink_wash\",\n    chart=\"horizon\",\n    icon=\"auto\",\n    outputs=(\"poster\", \"video\", \"gif\"),\n    fast=False,\n)\nprint(made[\"poster\"] or made[\"video\"] or made[\"gif\"])"
+}

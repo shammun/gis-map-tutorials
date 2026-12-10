@@ -1,0 +1,32 @@
+{
+ "explorer": "quakes",
+ "theme": "paper_atlas",
+ "background": "paper",
+ "palette": "sepia",
+ "chart": "timeline",
+ "icon": "earthquake",
+ "orientation": "landscape",
+ "title": "Where the Earth quakes: the world",
+ "subtitle": "8 991 earthquakes of magnitude 6 and above, 1960 to 2025. Each one appears on its day; a bigger dot is a bigger earthquake.",
+ "credits": [
+  "Earthquakes: ANSS Comprehensive Earthquake Catalog (ComCat), U.S. Geological Survey (public domain)",
+  "Land, coast and borders: Natural Earth (public domain)"
+ ],
+ "region": "world",
+ "years": "1960-2025",
+ "min_mag": 6.0,
+ "outputs": [
+  "poster"
+ ],
+ "size": "poster FULL (3840 x 2160)",
+ "made": "2026-11-20",
+ "package": "gismaps 0.1.0",
+ "files": {
+  "poster": "look_quakes_night_satellite__paper_atlas.png"
+ },
+ "command": "python -m gismaps.studio make --explorer quakes --region world --years 1960-2025 --min-mag 6.0 --theme paper_atlas --chart timeline --icon earthquake --outputs poster --full",
+ "python": "from gismaps import studio\n\nmade = studio.studio(\n    explorer=\"quakes\",\n    region=\"world\",\n    years=\"1960-2025\",\n    min_mag=6.0,\n    theme=\"paper_atlas\",\n    chart=\"timeline\",\n    icon=\"earthquake\",\n    outputs=(\"poster\",),\n    fast=False,\n)\nprint(made[\"poster\"] or made[\"video\"] or made[\"gif\"])",
+ "variant": "quakes_night_satellite",
+ "look": "paper_atlas",
+ "variant_command": "python -m gismaps.look make --variant quakes_night_satellite --look paper_atlas --outputs poster --full"
+}

@@ -1,0 +1,31 @@
+{
+ "explorer": "air",
+ "theme": "paper_atlas",
+ "background": "paper",
+ "palette": "sepia",
+ "chart": "rose",
+ "icon": "wind",
+ "orientation": "landscape",
+ "title": "Where Dhaka's monsoon air comes from",
+ "subtitle": "610 paths of the air that arrived 800 m above Dhaka, June to September 2018-2022: the five days before each arrival. Every path draws from its start to the city.",
+ "credits": [
+  "Trajectories: computed from ERA5 winds (ECMWF / Copernicus C3S, via WeatherBench 2; CC BY 4.0)",
+  "Land, coast and borders: Natural Earth (public domain)"
+ ],
+ "years": "2018-2022",
+ "every": 4,
+ "outputs": [
+  "poster"
+ ],
+ "size": "poster FULL (3840 x 2160)",
+ "made": "2026-11-20",
+ "package": "gismaps 0.1.0",
+ "files": {
+  "poster": "look_dhaka_air_pastel_morning__paper_atlas.png"
+ },
+ "command": "python -m gismaps.studio make --explorer air --years 2018-2022 --every 4 --theme paper_atlas --chart rose --icon wind --outputs poster --full",
+ "python": "from gismaps import studio\n\nmade = studio.studio(\n    explorer=\"air\",\n    years=\"2018-2022\",\n    every=4,\n    theme=\"paper_atlas\",\n    chart=\"rose\",\n    icon=\"wind\",\n    outputs=(\"poster\",),\n    fast=False,\n)\nprint(made[\"poster\"] or made[\"video\"] or made[\"gif\"])",
+ "variant": "dhaka_air_pastel_morning",
+ "look": "paper_atlas",
+ "variant_command": "python -m gismaps.look make --variant dhaka_air_pastel_morning --look paper_atlas --outputs poster --full"
+}

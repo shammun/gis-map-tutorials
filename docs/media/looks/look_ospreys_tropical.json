@@ -1,0 +1,34 @@
+{
+ "explorer": "animals",
+ "theme": "tropical",
+ "background": "gradient",
+ "palette": "moss",
+ "chart": "ridgeline",
+ "icon": "bird",
+ "orientation": "landscape",
+ "title": "The ospreys' flyway",
+ "subtitle": "105 tagged ospreys, 1995 to 2002: one position a day, between North and South America. Each path draws from its first day to its last.",
+ "credits": [
+  "Osprey positions: Martell and Douglas 2019, Movebank Data Repository, doi:10.5441/001/1.sv6335t3 (CC0 1.0)",
+  "Land, coast and borders: Natural Earth (public domain)"
+ ],
+ "dataset": "ospreys",
+ "years": "all",
+ "outputs": [
+  "poster",
+  "video",
+  "gif"
+ ],
+ "size": "FULL",
+ "made": "2026-11-19",
+ "package": "gismaps 0.1.0",
+ "files": {
+  "poster": "look_ospreys_tropical.png",
+  "video": "look_ospreys_tropical.mp4",
+  "gif": "look_ospreys_tropical.gif"
+ },
+ "command": "python -m gismaps.studio make --explorer animals --dataset ospreys --years all --theme tropical --chart ridgeline --icon bird --outputs poster,video,gif --full",
+ "python": "from gismaps import studio\n\nmade = studio.studio(\n    explorer=\"animals\",\n    dataset=\"ospreys\",\n    years=\"all\",\n    theme=\"tropical\",\n    chart=\"ridgeline\",\n    icon=\"bird\",\n    outputs=(\"poster\", \"video\", \"gif\"),\n    fast=False,\n)\nprint(made[\"poster\"] or made[\"video\"] or made[\"gif\"])",
+ "variant": "ospreys_tropical",
+ "variant_command": "python -m gismaps.look make --variant ospreys_tropical --outputs poster,gif,video --full"
+}

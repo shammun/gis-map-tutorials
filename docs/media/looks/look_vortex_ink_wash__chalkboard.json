@@ -1,0 +1,30 @@
+{
+ "explorer": "vortex",
+ "theme": "chalkboard",
+ "background": "vignette",
+ "palette": "cividis",
+ "chart": "horizon",
+ "icon": "none",
+ "orientation": "landscape",
+ "title": "The polar vortex, winter 2020/21",
+ "subtitle": "Temperature and height of the 10 hPa level, every day from 1 November to 31 March. On 5 Jan 2021 the wind around 60°N turned from westerly to easterly: a sudden stratospheric warming.",
+ "credits": [
+  "10 hPa fields: ERA5 reanalysis, Copernicus Climate Change Service / ECMWF (contains modified Copernicus Climate Change Service information), via WeatherBench 2",
+  "Land, coast and borders: Natural Earth (public domain)"
+ ],
+ "winter": 2020,
+ "outputs": [
+  "poster"
+ ],
+ "size": "poster FULL (3840 x 2160)",
+ "made": "2026-11-25",
+ "package": "gismaps 0.1.0",
+ "files": {
+  "poster": "look_vortex_ink_wash__chalkboard.png"
+ },
+ "command": "python -m gismaps.studio make --explorer vortex --winter 2020 --theme chalkboard --chart horizon --icon auto --outputs poster --full",
+ "python": "from gismaps import studio\n\nmade = studio.studio(\n    explorer=\"vortex\",\n    winter=2020,\n    theme=\"chalkboard\",\n    chart=\"horizon\",\n    icon=\"auto\",\n    outputs=(\"poster\",),\n    fast=False,\n)\nprint(made[\"poster\"] or made[\"video\"] or made[\"gif\"])",
+ "variant": "vortex_ink_wash",
+ "look": "chalkboard",
+ "variant_command": "python -m gismaps.look make --variant vortex_ink_wash --look chalkboard --outputs poster --full"
+}

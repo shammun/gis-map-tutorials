@@ -1,0 +1,31 @@
+{
+ "explorer": "animals",
+ "theme": "night_satellite",
+ "background": "stars",
+ "palette": "ember",
+ "chart": "ridgeline",
+ "icon": "bird",
+ "orientation": "landscape",
+ "title": "The ospreys' flyway",
+ "subtitle": "105 tagged ospreys, 1995 to 2002: one position a day, between North and South America. Each path draws from its first day to its last.",
+ "credits": [
+  "Osprey positions: Martell and Douglas 2019, Movebank Data Repository, doi:10.5441/001/1.sv6335t3 (CC0 1.0)",
+  "Land, coast and borders: Natural Earth (public domain)"
+ ],
+ "dataset": "ospreys",
+ "years": "all",
+ "outputs": [
+  "poster"
+ ],
+ "size": "poster FULL (3840 x 2160)",
+ "made": "2026-11-20",
+ "package": "gismaps 0.1.0",
+ "files": {
+  "poster": "look_ospreys_tropical__night_satellite.png"
+ },
+ "command": "python -m gismaps.studio make --explorer animals --dataset ospreys --years all --theme night_satellite --chart ridgeline --icon bird --outputs poster --full",
+ "python": "from gismaps import studio\n\nmade = studio.studio(\n    explorer=\"animals\",\n    dataset=\"ospreys\",\n    years=\"all\",\n    theme=\"night_satellite\",\n    chart=\"ridgeline\",\n    icon=\"bird\",\n    outputs=(\"poster\",),\n    fast=False,\n)\nprint(made[\"poster\"] or made[\"video\"] or made[\"gif\"])",
+ "variant": "ospreys_tropical",
+ "look": "night_satellite",
+ "variant_command": "python -m gismaps.look make --variant ospreys_tropical --look night_satellite --outputs poster --full"
+}

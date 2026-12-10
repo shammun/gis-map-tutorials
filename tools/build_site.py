@@ -149,6 +149,17 @@ footer strong{color:var(--ink)}
  .form .wide{grid-column:1 / -1}
  table{min-width:0}
 }
+.tiles{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin:22px 0 6px}
+.tile{display:block;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg2);color:var(--ink);min-width:0}
+.tile:hover{border-color:var(--amber);text-decoration:none}
+.tile .im{aspect-ratio:16/10;background:#05070d;overflow:hidden}
+.tile img{width:100%;height:100%;object-fit:cover;display:block}
+.tile .tx{padding:12px 14px 14px}
+.tile .k{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin:0 0 4px}
+.tile h3{font-family:var(--serif);font-size:20px;line-height:1.2;margin:0 0 4px}
+.tile p{margin:0;color:var(--soft);font-size:15px;line-height:1.45}
+@media (min-width:481px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:980px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
 """
 
 E = html.escape
@@ -406,7 +417,47 @@ def your_city() -> str:
 <script>{CITY_JS.replace("__PRESETS__", json.dumps(city_presets(), ensure_ascii=False)).replace("__LEAFLET__", LEAFLET)}</script>'''
 
 
+def tile(href: str, img: str, title: str, sub: str, kicker: str = "", ident: str = "") -> str:
+    from PIL import Image
+
+    with Image.open(DOCS / img) as im:
+        w, h = im.size
+    return (f'<a class="tile" href="{href}"{f" id={chr(34)}{ident}{chr(34)}" if ident else ""}>'
+            f'<div class="im"><img loading="lazy" width="{w}" height="{h}" src="{img}" alt="{E(title)}"></div>'
+            f'<div class="tx">{f"<p class={chr(34)}k{chr(34)}>{E(kicker)}</p>" if kicker else ""}<h3>{E(title)}</h3><p>{E(sub)}</p></div></a>')
+
+
+def extra_tiles() -> str:
+    """Tiles that other parts of the site hand in as ``docs/tiles/*.json`` (read in file-name order), so a new item
+    joins the front page without editing this file. Each file is a list of objects:
+
+        {"href": "item-my_map.html", "img": "media/my_map_thumb.jpg", "title": "...", "sub": "one line", "kicker": "optional", "id": "optional"}
+
+    ``href`` and ``img`` are relative to ``docs/``; a tile whose picture is missing is skipped with a note."""
+    out = []
+    for f in sorted((DOCS / "tiles").glob("*.json")) if (DOCS / "tiles").is_dir() else []:
+        try:
+            items = json.loads(f.read_text(encoding="utf-8"))
+        except ValueError as err:
+            print(f"docs/tiles/{f.name}: not read ({err})")
+            continue
+        for t in items if isinstance(items, list) else items.get("tiles", []):
+            if not (DOCS / t.get("img", "")).is_file():
+                print(f"docs/tiles/{f.name}: tile {t.get('title')!r} skipped (no picture {t.get('img')!r})")
+                continue
+            out.append(tile(t["href"], t["img"], t["title"], t.get("sub", ""), t.get("kicker", ""), ident=t.get("id", "")))
+    return "".join(out)
+
+
 def index() -> str:
+    more = extra_tiles()
+    more_section = "" if not more else f'''
+<section id="explorers"><div class="wrap">
+<h2>Explorers, looks and the Map Studio</h2>
+<p class="sub">Pick the data, the place, the years and the look; each tile opens a page with the pictures, the films, the code and both notebooks (the default one and a "make your own" one).</p>
+<div class="tiles">{more}</div>
+</div></section>'''
+    more_nav = '<a href="#explorers">Explorers</a>' if more else ""
     styles = "".join(card(c) for c in cat.CARDS if c["section"] == "styles")
     lens = "".join(card(c) for c in cat.CARDS if c["section"] == "lens")
     globe = "".join(card(c) for c in cat.CARDS if c["section"] == "globe")
@@ -434,7 +485,7 @@ def index() -> str:
 </head>
 <body>
 <nav><div class="wrap"><a class="brand" href="#top">GIS map tutorials</a>
-<div class="links"><a href="#styles">Maps</a><a href="#lens">Lens maps</a><a href="#your-city">Your city</a>{globe_nav}<a href="#tutorials">Recipes</a><a href="#run">Run</a><a href="{cat.GITHUB}" target="_blank" rel="noopener">GitHub</a></div></div></nav>
+<div class="links"><a href="#styles">Maps</a><a href="#lens">Lens maps</a><a href="#your-city">Your city</a>{globe_nav}{more_nav}<a href="#tutorials">Recipes</a><a href="#run">Run</a><a href="{cat.GITHUB}" target="_blank" rel="noopener">GitHub</a></div></div></nav>
 
 <header class="hero" id="top"><div class="wrap">
 <p class="eyebrow">Maps created by Shammunul Islam · Python · open data</p>
@@ -460,6 +511,7 @@ def index() -> str:
 </div></section>
 {your_city()}
 {globe_section}
+{more_section}
 <section id="tutorials"><div class="wrap">
 <h2>The recipes</h2>
 <p class="sub">Each recipe is one Python script, built into an executed notebook, a Colab notebook and a web page. Every notebook has one settings cell with checks that stop early with a plain message, a coloured banner on every step, a last cell that verifies the outputs (PASS or FAIL), and on Colab a download of the results.</p>

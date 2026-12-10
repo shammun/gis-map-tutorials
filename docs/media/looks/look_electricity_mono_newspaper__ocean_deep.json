@@ -1,0 +1,32 @@
+{
+ "explorer": "economy",
+ "theme": "ocean_deep",
+ "background": "gradient",
+ "palette": "mako",
+ "chart": "bump",
+ "icon": "none",
+ "orientation": "landscape",
+ "title": "People with electricity: Africa",
+ "subtitle": "People with electricity (% of people), 2000 to 2023, for 49 countries. The chart shows the countries that changed most and least.",
+ "credits": [
+  "People with electricity: World Bank, World Development Indicators, EG.ELC.ACCS.ZS (CC BY 4.0)",
+  "Land, coast and borders: Natural Earth (public domain)"
+ ],
+ "indicator": "electricity",
+ "region": "africa",
+ "years": "2000-2023",
+ "outputs": [
+  "poster"
+ ],
+ "size": "poster FULL (3840 x 2160)",
+ "made": "2026-11-20",
+ "package": "gismaps 0.1.0",
+ "files": {
+  "poster": "look_electricity_mono_newspaper__ocean_deep.png"
+ },
+ "command": "python -m gismaps.studio make --explorer economy --indicator electricity --region africa --years 2000-2023 --theme ocean_deep --chart bump --icon auto --outputs poster --full",
+ "python": "from gismaps import studio\n\nmade = studio.studio(\n    explorer=\"economy\",\n    indicator=\"electricity\",\n    region=\"africa\",\n    years=\"2000-2023\",\n    theme=\"ocean_deep\",\n    chart=\"bump\",\n    icon=\"auto\",\n    outputs=(\"poster\",),\n    fast=False,\n)\nprint(made[\"poster\"] or made[\"video\"] or made[\"gif\"])",
+ "variant": "electricity_mono_newspaper",
+ "look": "ocean_deep",
+ "variant_command": "python -m gismaps.look make --variant electricity_mono_newspaper --look ocean_deep --outputs poster --full"
+}

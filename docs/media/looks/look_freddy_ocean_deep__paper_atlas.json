@@ -1,0 +1,31 @@
+{
+ "explorer": "storm",
+ "theme": "paper_atlas",
+ "background": "paper",
+ "palette": "sepia",
+ "chart": "gauge",
+ "icon": "cyclone_sh",
+ "orientation": "landscape",
+ "title": "Cyclone Freddy, 2023",
+ "subtitle": "From 4 Feb 2023 to 14 Mar 2023 (38 days). Highest wind 140 knots on 19 Feb 2023. The track draws from its first position to its last.",
+ "credits": [
+  "Storm tracks: IBTrACS v04r01, NOAA NCEI (Knapp et al. 2010); wind: the highest wind listed for each position",
+  "Land, coast and borders: Natural Earth (public domain)"
+ ],
+ "name": "Freddy",
+ "year": 2023,
+ "outputs": [
+  "poster"
+ ],
+ "size": "poster FULL (3840 x 2160)",
+ "made": "2026-11-20",
+ "package": "gismaps 0.1.0",
+ "files": {
+  "poster": "look_freddy_ocean_deep__paper_atlas.png"
+ },
+ "command": "python -m gismaps.studio make --explorer storm --name Freddy --year 2023 --theme paper_atlas --chart gauge --icon cyclone_sh --outputs poster --full",
+ "python": "from gismaps import studio\n\nmade = studio.studio(\n    explorer=\"storm\",\n    name=\"Freddy\",\n    year=2023,\n    theme=\"paper_atlas\",\n    chart=\"gauge\",\n    icon=\"cyclone_sh\",\n    outputs=(\"poster\",),\n    fast=False,\n)\nprint(made[\"poster\"] or made[\"video\"] or made[\"gif\"])",
+ "variant": "freddy_ocean_deep",
+ "look": "paper_atlas",
+ "variant_command": "python -m gismaps.look make --variant freddy_ocean_deep --look paper_atlas --outputs poster --full"
+}

@@ -1,0 +1,34 @@
+{
+ "explorer": "storm",
+ "theme": "blueprint",
+ "background": "grid",
+ "palette": "blueprint",
+ "chart": "gauge",
+ "icon": "cyclone_nh",
+ "orientation": "landscape",
+ "title": "Cyclone Amphan, 2020",
+ "subtitle": "From 15 May 2020 to 21 May 2020 (6 days). Highest wind 145 knots on 18 May 2020. The track draws from its first position to its last.",
+ "credits": [
+  "Storm tracks: IBTrACS v04r01, NOAA NCEI (Knapp et al. 2010); wind: the highest wind listed for each position",
+  "Land, coast and borders: Natural Earth (public domain)"
+ ],
+ "name": "Amphan",
+ "year": 2020,
+ "outputs": [
+  "poster",
+  "video",
+  "gif"
+ ],
+ "size": "FULL",
+ "made": "2026-11-19",
+ "package": "gismaps 0.1.0",
+ "files": {
+  "poster": "look_amphan_blueprint.png",
+  "video": "look_amphan_blueprint.mp4",
+  "gif": "look_amphan_blueprint.gif"
+ },
+ "command": "python -m gismaps.studio make --explorer storm --name Amphan --year 2020 --theme blueprint --chart gauge --icon cyclone_nh --outputs poster,video,gif --full",
+ "python": "from gismaps import studio\n\nmade = studio.studio(\n    explorer=\"storm\",\n    name=\"Amphan\",\n    year=2020,\n    theme=\"blueprint\",\n    chart=\"gauge\",\n    icon=\"cyclone_nh\",\n    outputs=(\"poster\", \"video\", \"gif\"),\n    fast=False,\n)\nprint(made[\"poster\"] or made[\"video\"] or made[\"gif\"])",
+ "variant": "amphan_blueprint",
+ "variant_command": "python -m gismaps.look make --variant amphan_blueprint --outputs poster,gif,video --full"
+}

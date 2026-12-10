@@ -1,0 +1,31 @@
+{
+ "explorer": "animals",
+ "theme": "nordic_light",
+ "background": "vignette",
+ "palette": "sea",
+ "chart": "rose",
+ "icon": "whale",
+ "orientation": "landscape",
+ "title": "Where the humpbacks go",
+ "subtitle": "42 tagged humpback whales, 2008 to 2011: one position a day, from the Antarctic ice edge towards the tropics. Each path draws from its first day to its last.",
+ "credits": [
+  "Whale positions: Andrews-Goff et al. 2023, Movebank Data Repository, doi:10.5441/001/1.294 (CC0 1.0)",
+  "Land, coast and borders: Natural Earth (public domain)"
+ ],
+ "dataset": "humpback_whales",
+ "years": "all",
+ "outputs": [
+  "poster"
+ ],
+ "size": "poster FULL (3840 x 2160)",
+ "made": "2026-11-20",
+ "package": "gismaps 0.1.0",
+ "files": {
+  "poster": "look_whales_ocean_deep__nordic_light.png"
+ },
+ "command": "python -m gismaps.studio make --explorer animals --dataset humpback_whales --years all --theme nordic_light --chart rose --icon whale --outputs poster --full",
+ "python": "from gismaps import studio\n\nmade = studio.studio(\n    explorer=\"animals\",\n    dataset=\"humpback_whales\",\n    years=\"all\",\n    theme=\"nordic_light\",\n    chart=\"rose\",\n    icon=\"whale\",\n    outputs=(\"poster\",),\n    fast=False,\n)\nprint(made[\"poster\"] or made[\"video\"] or made[\"gif\"])",
+ "variant": "whales_ocean_deep",
+ "look": "nordic_light",
+ "variant_command": "python -m gismaps.look make --variant whales_ocean_deep --look nordic_light --outputs poster --full"
+}
